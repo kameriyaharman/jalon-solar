@@ -70,8 +70,8 @@ INSERT IGNORE INTO invalid_reasons (code,label_en,label_hi,sort) VALUES
 ('other','Other','अन्य',99);
 
 INSERT IGNORE INTO whatsapp_templates (tkey,lang,meta_template_name,body) VALUES
-('verified','hi','warranty_verified_hi','✅ वारंटी वेरिफाई हो गई\nनमस्ते {{name}} जी,\nआपका Jalon {{item}} {{capacity}} · {{volt}}\nS.N. {{sn}}\nवारंटी: {{months}} महीने — {{till}} तक\nडीलर: {{dealer}}\nवारंटी कार्ड: {{card_url}}'),
-('verified','en','warranty_verified_en','✅ Warranty verified\nDear {{name}},\nYour Jalon {{item}} {{capacity}} · {{volt}}\nS.N. {{sn}}\nWarranty: {{months}} months — valid till {{till}}\nDealer: {{dealer}}\nWarranty card: {{card_url}}'),
+('verified','hi','warranty_verified_hi','✅ वारंटी वेरिफाई हो गई\nनमस्ते {{name}} जी,\nआपका {{item}} {{capacity}} · {{volt}}\nS.N. {{sn}}\nवारंटी: {{months}} महीने — {{till}} तक\nडीलर: {{dealer}}\nवारंटी कार्ड: {{card_url}}'),
+('verified','en','warranty_verified_en','✅ Warranty verified\nDear {{name}},\nYour {{item}} {{capacity}} · {{volt}}\nS.N. {{sn}}\nWarranty: {{months}} months — valid till {{till}}\nDealer: {{dealer}}\nWarranty card: {{card_url}}'),
 ('invalid','hi','warranty_invalid_hi','❌ वारंटी इनवैलिड\nनमस्ते {{name}} जी,\nआपके {{item}} (S.N. {{sn}}) की वारंटी अभी मान्य नहीं हुई।\nकारण: {{reason}}\nकृपया अपने डीलर {{dealer}} से संपर्क करें।\nहेल्पलाइन: {{helpline}}'),
 ('invalid','en','warranty_invalid_en','❌ Warranty invalid\nDear {{name}},\nWarranty for your {{item}} (S.N. {{sn}}) is not valid yet.\nReason: {{reason}}\nPlease contact your dealer {{dealer}}.\nHelpline: {{helpline}}'),
 ('dealer_verified','hi','dealer_copy_verified','📋 Dealer copy\n{{wr_no}} वेरिफाई ✅\n{{name}} · {{capacity}} · {{volt}}\nS.N. {{sn}}\nWarranty till {{till}}'),

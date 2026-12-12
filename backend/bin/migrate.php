@@ -1,0 +1,78 @@
+<?php
+/**
+ * Installs / updates the database. Safe to run many times.
+ *   php bin/migrate.php            schema + master data + admin user
+ *   php bin/migrate.php --demo     also loads demo dealers, installers, serials and registrations
+ * On shared hosting without SSH, open /install?key=APP_KEY once instead.
+ */
+if (PHP_SAPI !== 'cli' && !defined('JALON_WEB_INSTALL')) {
+    exit('CLI only');
+}
+require_once dirname(__DIR__) . '/app/bootstrap.php';
+
+function migrate_log(string $m): void
+{
+    if (PHP_SAPI === 'cli') {
+        echo $m . PHP_EOL;
+    } else {
+        echo e($m) . '<br>';
+    }
+}
+
+function run_sql_file(string $file): void
+{
+    $sql = file_get_contents($file);
+    // strip comments, split on ; at line end
+    $sql = preg_replace('/^\s*--.*$/m', '', $sql);
+    foreach (preg_split('/;\s*$/m', $sql) as $stmt) {
+        $stmt = trim($stmt);
+        if ($stmt !== '') {
+            DB::pdo()->exec($stmt);
+        }
+    }
+}
+
+// wait for DB (containers start in parallel)
+for ($i = 0; $i < 30; $i++) {
+    try {
+        DB::pdo();
+        break;
+    } catch (Throwable $e) {
+        migrate_log('Waiting for database… ' . $e->getMessage());
+        sleep(2);
+    }
+}
+
+run_sql_file(APP_ROOT . '/database/schema.sql');
+migrate_log('Schema OK');
+run_sql_file(APP_ROOT . '/database/seed.sql');
+migrate_log('Master data OK');
+
+// Admin user
+$email = config('admin_email');
+$pass = config('admin_password');
+$admin = DB::one("SELECT id FROM users WHERE role = 'admin' LIMIT 1");
+if (!$admin) {
+    if (!$pass) {
+        $pass = bin2hex(random_bytes(6));
+        migrate_log("Generated admin password: $pass  (set ADMIN_PASSWORD to choose your own)");
+    }
+    DB::insert('users', ['role' => 'admin', 'name' => 'Admin — Head office', 'email' => $email, 'password_hash' => password_hash($pass, PASSWORD_DEFAULT), 'lang' => 'en']);
+    migrate_log("Admin created: $email");
+} elseif ($pass && getenv('ADMIN_PASSWORD_RESET') === '1') {
+    DB::run("UPDATE users SET password_hash = ?, email = ? WHERE id = ?", [password_hash($pass, PASSWORD_DEFAULT), $email, $admin['id']]);
+    migrate_log('Admin password reset');
+}
+
+if (!Settings::get('wa_verify_token')) {
+    Settings::set('wa_verify_token', bin2hex(random_bytes(8)));
+}
+
+$wantDemo = in_array('--demo', $argv ?? [], true) || getenv('SEED_DEMO') === '1' || !empty($GLOBALS['JALON_DEMO']);
+if ($wantDemo && !Settings::get('demo_seeded')) {
+    require __DIR__ . '/demo.php';
+    seed_demo();
+    Settings::set('demo_seeded', date('c'));
+    migrate_log('Demo data loaded');
+}
+migrate_log('Done.');

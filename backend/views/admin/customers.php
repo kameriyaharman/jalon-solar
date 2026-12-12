@@ -1,0 +1,5 @@
+<form class="filters"><input class="f" name="q" value="<?= e($q) ?>" placeholder="Name, mobile, email"><button class="btn sm">Search</button></form>
+<div class="card" style="padding:0"><div class="tw"><table class="t"><tr><th>Name</th><th>Mobile</th><th>City · pin</th><th>Property · bill</th><th>Orders</th><th>Devices</th><th>Tickets</th><th>Joined</th><th></th></tr>
+<?php foreach ($rows as $c): ?><tr><td class="b"><?= e($c['name'] ?: '—') ?></td><td><?= e($c['mobile']) ?><div class="small mut"><?= e($c['email']) ?></div></td><td><?= e($c['city']) ?> <?= e($c['pincode']) ?></td><td class="small"><?= e($c['property_type']) ?> · <?= e($c['monthly_bill']) ?></td><td><?= (int)$c['orders'] ?></td><td><?= (int)$c['devices'] ?></td><td><?= (int)$c['tickets'] ?></td><td class="small"><?= fmt_date($c['created_at'], 'd M y') ?></td>
+<td><a class="btn sm" href="/admin/search?q=<?= e(urlencode((string)$c['mobile'])) ?>">History</a></td></tr><?php endforeach ?>
+<?php if (!$rows): ?><tr><td colspan="9" class="empty">No customers yet.</td></tr><?php endif ?></table></div></div>
