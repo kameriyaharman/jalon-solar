@@ -10,7 +10,7 @@ final class Otp
         if ($recent >= 5) {
             throw new RuntimeException('Too many OTP requests. Please wait 15 minutes.');
         }
-        $code = (string)random_int(1000, 9999);
+        $code = self::isTestNumber($mobile) ? (string)setting('test_otp', '1234') : (string)random_int(1000, 9999);
         DB::insert('otps', [
             'mobile' => $mobile,
             'code_hash' => password_hash($code, PASSWORD_DEFAULT),
@@ -47,6 +47,13 @@ final class Otp
         }
         DB::run('UPDATE otps SET used_at = NOW() WHERE id = ?', [$row['id']]);
         return true;
+    }
+
+    /** Test / demo numbers (Settings → test_numbers) always get the fixed test OTP — for client testing and app-store review. */
+    public static function isTestNumber(string $mobile): bool
+    {
+        $list = array_filter(array_map(fn($m) => clean_mobile(trim($m)), explode(',', (string)setting('test_numbers', ''))));
+        return in_array($mobile, $list, true) && preg_match('/^\d{4}$/', (string)setting('test_otp', '1234'));
     }
 
     private static function sendMsg91(string $mobile, string $code): bool

@@ -18,6 +18,8 @@ INSERT IGNORE INTO settings (`key`,`value`) VALUES
 ('wa_verify_token',''),
 ('wa_mode','combined'),
 ('otp_dev_mode','1'),
+('test_otp','1234'),
+('test_numbers','9810004471,9810011001,9810002190,9999900001'),
 ('otp_provider','none'),
 ('google_client_id',''),
 ('razorpay_key_id',''),

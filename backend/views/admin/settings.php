@@ -31,7 +31,9 @@ $cb = fn($k, $d = '0') => '<input type="hidden" name="_has_' . $k . '" value="1"
     <div class="grid g2"><div><label>OTP delivery</label><select class="f" name="otp_provider"><option value="none">None (dev mode)</option><option value="whatsapp" <?= ($s['otp_provider'] ?? '') === 'whatsapp' ? 'selected' : '' ?>>WhatsApp authentication template</option><option value="msg91" <?= ($s['otp_provider'] ?? '') === 'msg91' ? 'selected' : '' ?>>SMS — MSG91</option></select></div>
       <div><label>WhatsApp OTP template name</label><input class="f" name="wa_otp_template" value="<?= $v('wa_otp_template', 'otp_login') ?>"></div>
       <div><label>MSG91 auth key</label><input class="f" name="msg91_authkey" value="<?= $secret('msg91_authkey') ?>"></div><div><label>MSG91 template ID</label><input class="f" name="msg91_template_id" value="<?= $v('msg91_template_id') ?>"></div>
-      <div><label>Google OAuth client ID</label><input class="f" name="google_client_id" value="<?= $v('google_client_id') ?>"></div></div>
+      <div><label>Google OAuth client ID</label><input class="f" name="google_client_id" value="<?= $v('google_client_id') ?>"></div>
+      <div><label>Test OTP (fixed, 4 digits)</label><input class="f" name="test_otp" maxlength="4" value="<?= $v('test_otp', '1234') ?>"></div>
+      <div style="grid-column:1/-1"><label>Test mobile numbers (comma separated — these always log in with the test OTP; clear before going live)</label><input class="f" name="test_numbers" value="<?= $v('test_numbers') ?>"></div></div>
     <label style="color:var(--ink)"><?= $cb('otp_dev_mode', '1') ?> Dev mode — show OTP on screen (turn OFF before going live)</label>
   </div>
 </div>
