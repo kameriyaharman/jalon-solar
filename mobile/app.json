@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Jalon Solar",
+    "slug": "jalon-solar",
+    "scheme": "jalonsolar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.jalonsolar.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png"
+      },
+      "permissions": ["android.permission.CAMERA", "android.permission.RECORD_AUDIO"],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-video",
+      "expo-web-browser",
+      ["expo-camera", { "cameraPermission": "Serial number scan karne aur installation video ke liye camera chahiye", "microphonePermission": "Installation video record karne ke liye", "recordAudioAndroid": true }],
+      ["expo-image-picker", { "cameraPermission": "Installation video record karne ke liye camera chahiye", "microphonePermission": "Installation video record karne ke liye", "photosPermission": "Gallery se video / bill photo chunne ke liye" }],
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 200, "backgroundColor": "#ffffff" }]
+    ],
+    "extra": {
+      "apiUrl": "https://web-production-25190a04.up.railway.app"
+    }
+  }
+}

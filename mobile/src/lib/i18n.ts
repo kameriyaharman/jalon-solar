@@ -1,0 +1,31 @@
+const hi: Record<string, string> = {
+  welcome: 'जालोन सोलर में आपका स्वागत है', choose_role: 'आप कौन हैं?', customer: 'ग्राहक', dealer: 'डीलर / डिस्ट्रीब्यूटर', installer: 'इंस्टॉलर / टेक्नीशियन',
+  mobile: 'मोबाइल नंबर', get_otp: 'OTP भेजें', enter_otp: 'OTP डालें', verify: 'वेरिफाई करें', resend: 'दोबारा भेजें', change_number: 'नंबर बदलें',
+  home: 'होम', shop: 'शॉप', cart: 'कार्ट', devices: 'मेरे प्रोडक्ट', account: 'अकाउंट', registrations: 'रजिस्ट्रेशन', new_reg: 'नया वारंटी रजिस्ट्रेशन', dashboard: 'डैशबोर्ड', orders: 'ऑर्डर', ledger: 'लेजर',
+  pending: 'बाकी', verified: 'वेरिफाइड', invalid: 'इनवैलिड', all: 'सभी', search: 'खोजें', add_to_cart: 'कार्ट में डालें', price_on_request: 'कीमत के लिए संपर्क करें',
+  step_lang: 'भाषा चुनें', step_sn: 'सीरियल नंबर', step_details: 'ग्राहक व प्रोडक्ट', step_check: 'चेक लिस्ट', step_video: 'इंस्टॉलेशन वीडियो', step_submit: 'जमा करें',
+  scan: 'स्कैन करें', check_sn: 'S.N. चेक करें', next: 'आगे', back: 'पीछे', submit: 'जमा करें', yes: 'हाँ', no: 'नहीं',
+  customer_name: 'ग्राहक का नाम', customer_address: 'ग्राहक का पता', pincode: 'पिनकोड', customer_wa: 'ग्राहक का WhatsApp', dealer_name: 'डीलर का नाम व जगह', dealer_wa: 'डीलर का WhatsApp', item: 'प्रोडक्ट',
+  check_block: 'सभी 5 चेक "हाँ" होने पर ही रजिस्ट्रेशन होगा। "नहीं" है तो पहले लगवाएं।', record_video: 'वीडियो रिकॉर्ड करें', pick_video: 'गैलरी से चुनें', video_min: 'वीडियो कम से कम 1 मिनट का होना चाहिए',
+  uploading: 'अपलोड हो रहा है', upload_paused: 'अपलोड रुका — नेटवर्क आने पर दोबारा कोशिश करें', retry: 'दोबारा कोशिश', submitted: 'जमा हो गया! वेरिफिकेशन बाकी है',
+  resubmit: 'दोबारा भेजें', reason: 'कारण', history: 'हिस्ट्री', warranty_card: 'वारंटी कार्ड', valid_till: 'वैध तक', logout: 'लॉग आउट', language: 'भाषा',
+  complaint: 'शिकायत', new_complaint: 'नई शिकायत', problem: 'समस्या', details: 'विवरण', support: 'सहायता', calculator: 'सोलर कैलकुलेटर', call: 'कॉल करें',
+  checkout: 'ऑर्डर करें', address: 'पता', city: 'शहर', name: 'नाम', place_order: 'ऑर्डर प्लेस करें', total: 'कुल', delivery: 'डिलीवरी', free: 'फ्री', empty_cart: 'कार्ट खाली है',
+  bulk_order: 'बल्क ऑर्डर', outstanding: 'बकाया', month_purchase: 'इस महीने की खरीद', open_orders: 'खुले ऑर्डर', no_items: 'कुछ नहीं मिला', register_product: 'प्रोडक्ट रजिस्टर करें', bill_photo: 'बिल की फोटो',
+};
+const en: Record<string, string> = {
+  welcome: 'Welcome to Jalon Solar', choose_role: 'Who are you?', customer: 'Customer', dealer: 'Dealer / Distributor', installer: 'Installer / Technician',
+  mobile: 'Mobile number', get_otp: 'Get OTP', enter_otp: 'Enter OTP', verify: 'Verify', resend: 'Resend', change_number: 'Change number',
+  home: 'Home', shop: 'Shop', cart: 'Cart', devices: 'My products', account: 'Account', registrations: 'Registrations', new_reg: 'New warranty registration', dashboard: 'Dashboard', orders: 'Orders', ledger: 'Ledger',
+  pending: 'Pending', verified: 'Verified', invalid: 'Invalid', all: 'All', search: 'Search', add_to_cart: 'Add to cart', price_on_request: 'Price on request',
+  step_lang: 'Language', step_sn: 'Serial number', step_details: 'Customer & product', step_check: 'Checklist', step_video: 'Installation video', step_submit: 'Submit',
+  scan: 'Scan', check_sn: 'Check S.N.', next: 'Next', back: 'Back', submit: 'Submit', yes: 'Yes', no: 'No',
+  customer_name: 'Customer name', customer_address: 'Customer address', pincode: 'Pincode', customer_wa: 'Customer WhatsApp', dealer_name: 'Dealer name & place', dealer_wa: 'Dealer WhatsApp', item: 'Product',
+  check_block: 'Registration is allowed only when all 5 checks are "Yes". If any is "No", install it first.', record_video: 'Record video', pick_video: 'Choose from gallery', video_min: 'Video must be at least 1 minute',
+  uploading: 'Uploading', upload_paused: 'Upload paused — retry when network is back', retry: 'Retry', submitted: 'Submitted! Verification pending',
+  resubmit: 'Resubmit', reason: 'Reason', history: 'History', warranty_card: 'Warranty card', valid_till: 'Valid till', logout: 'Log out', language: 'Language',
+  complaint: 'Complaint', new_complaint: 'New complaint', problem: 'Problem', details: 'Details', support: 'Support', calculator: 'Solar calculator', call: 'Call',
+  checkout: 'Checkout', address: 'Address', city: 'City', name: 'Name', place_order: 'Place order', total: 'Total', delivery: 'Delivery', free: 'Free', empty_cart: 'Your cart is empty',
+  bulk_order: 'Bulk order', outstanding: 'Outstanding', month_purchase: 'This month purchase', open_orders: 'Open orders', no_items: 'Nothing found', register_product: 'Register product', bill_photo: 'Bill photo',
+};
+export const dict = { hi, en };
