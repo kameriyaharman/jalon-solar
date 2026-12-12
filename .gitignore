@@ -1,0 +1,14 @@
+/backend/vendor/
+/backend/app/config.local.php
+/backend/storage/uploads/videos/*
+/backend/storage/uploads/chunks/*
+/backend/storage/uploads/files/*
+/backend/storage/pdf/*
+/backend/storage/logs/*
+!/backend/storage/**/.gitkeep
+node_modules/
+/mobile/.expo/
+/mobile/android/
+/mobile/dist/
+.DS_Store
+*.apk
