@@ -1,0 +1,9 @@
+backend/vendor
+mobile
+.git
+**/node_modules
+backend/storage/uploads/*
+backend/storage/pdf/*
+backend/storage/logs/*
+backend/app/config.local.php
+backend/storage/sessions/*

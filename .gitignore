@@ -12,3 +12,5 @@ node_modules/
 /mobile/dist/
 .DS_Store
 *.apk
+backend/storage/sessions/*
+!backend/storage/sessions/.gitkeep

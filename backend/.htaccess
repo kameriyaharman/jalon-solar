@@ -1,0 +1,12 @@
+# Used when the whole backend folder is uploaded into public_html (shared hosting).
+# Sends every request to public/ and blocks direct access to code, config and uploads.
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+  RewriteRule ^(app|bin|database|lang|storage|vendor|views)(/|$) - [F,L]
+  RewriteRule ^(composer\.(json|lock))$ - [F,L]
+  RewriteCond %{REQUEST_URI} !^/public/
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
