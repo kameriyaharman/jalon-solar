@@ -23,7 +23,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - run: npm ci
       - run: npx expo prebuild -p android --clean --no-install
       - name: Build release APK
