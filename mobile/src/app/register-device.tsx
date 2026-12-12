@@ -6,12 +6,13 @@ import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 import { Btn, Field, Mut, Row, Screen } from '../components/ui';
 import { Scanner } from '../components/Scanner';
+import { EwcHeader } from '../components/EwcHeader';
 
 export default function RegisterDevice() {
   const { t, lang, user } = useSession();
   const [f, setF] = useState({ serial_no: '', purchase_date: '', dealer_name_place: '', customer_name: user?.name || '', customer_address: '', customer_pincode: user?.pincode || '' });
   const [bill, setBill] = useState<ImagePicker.ImagePickerAsset | null>(null);
-  const [scan, setScan] = useState(false);
+  const [scan, setScan] = useState(true);
   const [busy, setBusy] = useState(false);
   const set = (k: string) => (v: string) => setF(p => ({ ...p, [k]: v }));
   const submit = async () => {
@@ -27,7 +28,8 @@ export default function RegisterDevice() {
   };
   return (
     <Screen>
-      <Stack.Screen options={{ title: t('register_product') }} />
+      <Stack.Screen options={{ title: 'E-Warranty Card' }} />
+      <EwcHeader sub={t('register_product')} />
       <Mut style={{ marginBottom: 12 }}>{lang === 'hi' ? 'आमतौर पर इंस्टॉलर वीडियो के साथ रजिस्टर करता है। अगर नहीं हुआ है तो बिल फोटो से यहाँ करें।' : 'Usually your installer registers it with the video. If not, register here with the bill photo.'}</Mut>
       <Row style={{ alignItems: 'flex-end' }}><Field label="S.N." value={f.serial_no} onChangeText={v => set('serial_no')(v.toUpperCase())} autoCapitalize="characters" style={{ minWidth: 200 }} /><Btn small kind="outline" title="📷" onPress={() => setScan(true)} style={{ marginBottom: 12 }} /></Row>
       <Field label={lang === 'hi' ? 'खरीद की तारीख (YYYY-MM-DD)' : 'Purchase date (YYYY-MM-DD)'} value={f.purchase_date} onChangeText={set('purchase_date')} placeholder="2026-12-01" />

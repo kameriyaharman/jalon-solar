@@ -14,6 +14,8 @@ $cb = fn($k, $d = '0') => '<input type="hidden" name="_has_' . $k . '" value="1"
   </div>
   <div class="card"><h3>Warranty rules</h3>
     <div class="grid g2"><div><label>Minimum video length (seconds)</label><input class="f" type="number" name="min_video_seconds" value="<?= $v('min_video_seconds', '60') ?>"></div><div><label>Maximum video size (MB)</label><input class="f" type="number" name="max_video_mb" value="<?= $v('max_video_mb', '500') ?>"></div></div>
+    <label>Warranty months by S.N. series (prefix:months, comma separated — overrides product master)</label><input class="f" name="warranty_prefix_rules" value="<?= $v('warranty_prefix_rules', 'JSEHBD:60, JSEINV:24, JSESD:12') ?>">
+    <p class="small mut">JSEHBD = 5 years · JSEINV = 2 years · JSESD = 1 year. Serials from these series are accepted even if not yet imported in the serial master.</p>
     <label style="color:var(--ink)"><?= $cb('block_unknown_serial', '1') ?> Block S.N. that is not in the serial master (recommended once serials are imported)</label>
     <h3 style="margin-top:16px">Store</h3>
     <div class="grid g3"><div><label>Free delivery above ₹</label><input class="f" name="delivery_free_above" value="<?= $v('delivery_free_above', '25000') ?>"></div><div><label>Delivery charge ₹</label><input class="f" name="delivery_charge" value="<?= $v('delivery_charge', '350') ?>"></div><div><label>Default dealer discount %</label><input class="f" name="dealer_discount_pct" value="<?= $v('dealer_discount_pct', '18') ?>"></div></div>

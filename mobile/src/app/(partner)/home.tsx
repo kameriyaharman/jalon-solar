@@ -27,11 +27,13 @@ export default function PartnerHome() {
       <Kicker>{user?.role === 'dealer' ? t('dealer').toUpperCase() : t('installer').toUpperCase()}</Kicker>
       <H1>{lang === 'hi' ? 'नमस्ते' : 'Hello'}, {user?.name || ''} 👋</H1>
       <Mut style={{ marginBottom: 14 }}>{user?.dealer?.business_name}{user?.dealer?.city ? ' · ' + user.dealer.city : ''}</Mut>
-      <Card style={{ backgroundColor: C.g800, borderColor: C.g800 }} onPress={() => router.push('/warranty/new')}>
-        <Text style={{ color: '#bbf7d0', fontWeight: '800', fontSize: 11, letterSpacing: 1.5 }}>WARRANTY</Text>
-        <Text style={{ color: '#fff', fontSize: 22, fontWeight: '800', marginVertical: 6 }}>＋ {t('new_reg')}</Text>
-        <Text style={{ color: '#d1fae5' }}>{lang === 'hi' ? 'S.N. → ग्राहक → 5 चेक → 1 मिनट वीडियो → जमा' : 'S.N. → customer → 5 checks → 1-min video → submit'}</Text>
+      <Card style={{ backgroundColor: C.g800, borderColor: C.g800 }} onPress={() => router.push({ pathname: '/warranty/new', params: { scan: '1' } })}>
+        <Text style={{ color: '#fff', fontSize: 26, fontWeight: '900', letterSpacing: 1 }}>E-WARRANTY CARD</Text>
+        <Text style={{ color: '#bbf7d0', fontWeight: '800', fontSize: 15 }}>ई-वारंटी कार्ड</Text>
+        <View style={{ backgroundColor: '#fff', borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 }}><Text style={{ color: C.g800, fontSize: 18, fontWeight: '900' }}>📷  {lang === 'hi' ? 'बारकोड स्कैन करें — शुरू करें' : 'Scan barcode to start'}</Text></View>
+        <Text style={{ color: '#d1fae5', marginTop: 10 }}>{lang === 'hi' ? 'S.N. → ग्राहक → जाँच → 5 चेक → 1 मिनट वीडियो → भेजें' : 'S.N. → customer → check → 5 checks → 1-min video → send'}</Text>
       </Card>
+      <Btn kind="outline" title={'＋ ' + t('new_reg') + (lang === 'hi' ? ' (भाषा चुनकर)' : ' (choose language)')} onPress={() => router.push('/warranty/new')} style={{ marginBottom: 12 }} />
       <Row style={{ gap: 8 }}>
         {[['pending', s.pending, C.amber], ['verified', s.verified, C.g700], ['invalid', s.invalid, C.red]].map(([k, v, col]) => (
           <Card key={k as string} style={{ flex: 1, alignItems: 'center', paddingVertical: 12 }} onPress={() => router.push({ pathname: '/(partner)/registrations', params: { status: k as string } })}>

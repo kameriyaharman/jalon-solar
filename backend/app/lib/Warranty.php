@@ -24,6 +24,25 @@ final class Warranty
         return strtoupper(preg_replace('/\s+/', '', trim($sn)));
     }
 
+    /**
+     * Warranty period by serial-number series (client rule, editable in CRM → Settings):
+     * JSEHBD… = 60 months (5 years), JSEINV… = 24 months (2 years), JSESD… = 12 months (1 year).
+     * Returns [prefix, months] for the longest matching prefix, or null.
+     */
+    public static function prefixRule(string $sn): ?array
+    {
+        $best = null;
+        foreach (preg_split('/[\s,;]+/', strtoupper((string)setting('warranty_prefix_rules', 'JSEHBD:60,JSEINV:24,JSESD:12'))) as $pair) {
+            if (!preg_match('/^([A-Z0-9-]+):(\d{1,3})$/', $pair, $m)) {
+                continue;
+            }
+            if (str_starts_with($sn, $m[1]) && (!$best || strlen($m[1]) > strlen($best[0]))) {
+                $best = [$m[1], (int)$m[2]];
+            }
+        }
+        return $best;
+    }
+
     /** Looks up a serial in the factory master and checks for an earlier registration. */
     public static function lookupSerial(string $sn, ?int $ignoreWrId = null): array
     {
@@ -67,16 +86,24 @@ final class Warranty
             $result['check'] = 'not_in_master';
         }
 
+        $rule = self::prefixRule($sn);
+        if ($rule) {
+            $result['product'] = ($result['product'] ?? ['product_id' => null, 'item_name' => null, 'model' => null, 'capacity' => null, 'volt' => null, 'batch' => null, 'dealer_id' => null]);
+            $result['product']['warranty_months'] = $rule[1];
+            $result['series'] = $rule[0];
+        }
+
         if ($existing) {
             $result['check'] = 'duplicate';
             $result['existing'] = ['wr_no' => $existing['wr_no'], 'status' => $existing['status']];
         }
 
         $blockUnknown = setting('block_unknown_serial', '1') === '1';
-        $result['blocked'] = $result['check'] === 'duplicate' || ($result['check'] === 'not_in_master' && $blockUnknown);
+        // A serial from a known series (prefix rule) is accepted even before the serial master is imported; the verifier still sees "not in master".
+        $result['blocked'] = $result['check'] === 'duplicate' || ($result['check'] === 'not_in_master' && $blockUnknown && !$rule);
         $result['message'] = match ($result['check']) {
             'duplicate' => 'Yeh S.N. pehle se register hai (' . $existing['wr_no'] . ') / This S.N. is already registered',
-            'not_in_master' => $blockUnknown ? 'Yeh S.N. company ke serial master me nahi hai / S.N. not found in company records' : 'S.N. company master me nahi mila — verifier check karega',
+            'not_in_master' => $rule ? 'S.N. series ' . $rule[0] . ' ✓ · warranty ' . $rule[1] . ' months (' . rtrim(rtrim(number_format($rule[1] / 12, 1), '0'), '.') . ' yr)' : ($blockUnknown ? 'Yeh S.N. company ke serial master me nahi hai / S.N. not found in company records' : 'S.N. company master me nahi mila — verifier check karega'),
             default => 'S.N. valid ✓',
         };
         return $result;

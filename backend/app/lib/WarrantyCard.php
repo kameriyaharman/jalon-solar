@@ -32,7 +32,7 @@ final class WarrantyCard
             'autoLangToFont' => true,
             'default_font' => 'freesans',
         ]);
-        $mpdf->SetTitle('Jalon Warranty Card ' . $wr['wr_no']);
+        $mpdf->SetTitle('Jalon E-Warranty Card ' . $wr['wr_no']);
         $mpdf->WriteHTML(self::html($wr));
         $mpdf->Output($file, \Mpdf\Output\Destination::FILE);
         return $file;
@@ -56,7 +56,8 @@ final class WarrantyCard
  .card { border: 1.4mm solid #1f7a3a; border-radius: 4mm; padding: 5mm; }
  .head td { vertical-align: middle; }
  .brand { font-size: 16pt; font-weight: bold; color:#0f3d22; }
- .sub { color:#1f7a3a; font-size: 10pt; }
+ .sub { color:#1f7a3a; font-size: 11pt; font-weight:bold; }
+ .ewc { font-size: 22pt; font-weight: bold; color:#1f7a3a; letter-spacing: 1pt; line-height: 1.1; }
  .badge { background:#1f7a3a; color:#fff; padding: 2mm 3mm; border-radius: 2mm; font-weight:bold; text-align:center; }
  table.grid { width:100%; border-collapse: collapse; margin-top: 3mm; }
  table.grid td { border: 0.3mm solid #cfe3d4; padding: 2mm; width: 50%; vertical-align: top; }
@@ -68,7 +69,7 @@ final class WarrantyCard
 <div class="card">
  <table class="head" width="100%"><tr>
   <td width="16%"><img src="' . $logo . '" width="22mm"></td>
-  <td width="54%"><div class="brand">JALON SOLAR ENERGY</div><div class="sub">वारंटी कार्ड · WARRANTY CARD</div></td>
+  <td width="54%"><div class="brand" style="font-size:11pt">JALON SOLAR ENERGY</div><div class="ewc">E-WARRANTY CARD</div><div class="sub">ई-वारंटी कार्ड</div></td>
   <td width="30%" align="right"><div class="badge"><span style="font-family:dejavusans">✓</span> VERIFIED<br>' . e($wr['wr_no']) . '</div></td>
  </tr></table>
  <table class="grid">

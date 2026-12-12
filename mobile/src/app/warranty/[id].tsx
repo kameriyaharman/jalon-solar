@@ -7,6 +7,7 @@ import { useSession } from '../../lib/session';
 import { C, dur, fmtDate } from '../../lib/theme';
 import { Btn, Card, H2, KV, Loading, Mut, Pill, Row, Screen } from '../../components/ui';
 import { VideoUploader } from '../../components/VideoPicker';
+import { EwcHeader } from '../../components/EwcHeader';
 
 export default function WarrantyDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -36,10 +37,12 @@ export default function WarrantyDetail() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: w.wr_no }} />
+      <Stack.Screen options={{ title: 'E-Warranty Card' }} />
+      {w.status !== 'verified' && <EwcHeader sub={w.wr_no} />}
       {w.status === 'verified' ? (
         <View style={{ backgroundColor: C.g800, borderRadius: 20, padding: 18, marginBottom: 12 }}>
-          <Text style={{ color: '#bbf7d0', fontSize: 11, letterSpacing: 2, fontWeight: '800' }}>DIGITAL WARRANTY CARD</Text>
+          <Text style={{ color: '#fff', fontSize: 26, letterSpacing: 1, fontWeight: '900' }}>E-WARRANTY CARD</Text>
+          <Text style={{ color: '#bbf7d0', fontSize: 15, fontWeight: '800' }}>ई-वारंटी कार्ड · {w.wr_no}</Text>
           <Text style={{ color: '#fff', fontSize: 20, fontWeight: '800', marginVertical: 6 }}>{w.item_name} {w.capacity}</Text>
           <Text style={{ color: '#d1fae5' }}>S.N. {w.serial_no} · {w.volt}</Text>
           <Row style={{ justifyContent: 'space-between', marginTop: 14 }}>
