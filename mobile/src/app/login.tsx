@@ -58,7 +58,7 @@ export default function Login() {
           </Row>
         </Row>
         {WARRANTY_ONLY ? <EwcHeader sub={lang === 'hi' ? 'इंस्टॉलर / डीलर लॉगिन' : 'Installer / dealer login'} /> : <H1 style={{ fontSize: 28 }}>{t('welcome')}</H1>}
-        <Mut style={{ marginBottom: 20 }}>{lang === 'hi' ? 'एक अकाउंट — शॉपिंग, वारंटी, शिकायत और डीलर काम' : 'One account — shop, warranty, complaints and dealer work'}</Mut>
+        <Mut style={{ marginBottom: 20 }}>{WARRANTY_ONLY ? (lang === 'hi' ? 'बारकोड स्कैन → जानकारी → 5 जाँच → 1 मिनट वीडियो → ई-वारंटी कार्ड' : 'Scan barcode → details → 5 checks → 1-min video → e-warranty card') : (lang === 'hi' ? 'एक अकाउंट — शॉपिंग, वारंटी, शिकायत और डीलर काम' : 'One account — shop, warranty, complaints and dealer work')}</Mut>
         <Text style={{ fontWeight: '700', marginBottom: 8 }}>{t('choose_role')}</Text>
         {ROLES.map(r => (
           <Card key={r.k} onPress={() => setRole(r.k)} style={{ borderWidth: 2, borderColor: role === r.k ? C.g700 : C.line, backgroundColor: role === r.k ? C.g50 : C.white, paddingVertical: 12 }}>

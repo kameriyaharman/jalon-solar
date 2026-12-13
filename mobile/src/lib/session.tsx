@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import * as SecureStore from 'expo-secure-store';
+import { kv } from './store';
 import { api, loadToken, saveToken, setApiLang } from './api';
 import { dict } from './i18n';
 
@@ -21,11 +21,11 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [config, setConfig] = useState<any>(null);
 
-  const setLang = useCallback((l: 'hi' | 'en') => { setLangState(l); setApiLang(l); SecureStore.setItemAsync('lang', l); }, []);
+  const setLang = useCallback((l: 'hi' | 'en') => { setLangState(l); setApiLang(l); kv.set('lang', l); }, []);
 
   useEffect(() => {
     (async () => {
-      const l = (await SecureStore.getItemAsync('lang')) as 'hi' | 'en' | null;
+      const l = (await kv.get('lang')) as 'hi' | 'en' | null;
       if (l) { setLangState(l); setApiLang(l); }
       api('/api/config').then(setConfig).catch(() => {});
       if (await loadToken()) {

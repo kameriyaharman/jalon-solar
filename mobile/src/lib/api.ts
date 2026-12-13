@@ -1,12 +1,12 @@
 import Constants from 'expo-constants';
-import * as SecureStore from 'expo-secure-store';
+import { kv } from './store';
 
 export const API_URL: string = ((Constants.expoConfig?.extra as any)?.apiUrl || 'http://10.0.2.2:8080').replace(/\/$/, '');
 let token: string | null = null;
 let lang: 'hi' | 'en' = 'hi';
 
-export async function loadToken() { token = await SecureStore.getItemAsync('token'); return token; }
-export async function saveToken(t: string | null) { token = t; if (t) await SecureStore.setItemAsync('token', t); else await SecureStore.deleteItemAsync('token'); }
+export async function loadToken() { token = await kv.get('token'); return token; }
+export async function saveToken(t: string | null) { token = t; if (t) await kv.set('token', t); else await kv.del('token'); }
 export function setApiLang(l: 'hi' | 'en') { lang = l; }
 export function getToken() { return token; }
 
