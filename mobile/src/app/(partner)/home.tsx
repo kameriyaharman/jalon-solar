@@ -6,6 +6,7 @@ import { useSession } from '../../lib/session';
 import { C, money } from '../../lib/theme';
 import { Btn, Card, H1, H2, Kicker, Mut, Row, Screen } from '../../components/ui';
 import { WrRow } from '../../components/WrRow';
+import { WARRANTY_ONLY } from '../../lib/variant';
 
 export default function PartnerHome() {
   const { user, t, lang } = useSession();
@@ -16,7 +17,7 @@ export default function PartnerHome() {
     setLoading(true);
     try {
       setData(await api('/api/warranty'));
-      if (user?.role === 'dealer') setDash(await api('/api/dealer/dashboard'));
+      if (user?.role === 'dealer' && !WARRANTY_ONLY) setDash(await api('/api/dealer/dashboard'));
     } catch {} finally { setLoading(false); }
   }, [user]);
   useFocusEffect(useCallback(() => { load(); }, [load]));

@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import { Redirect } from 'expo-router';
 import { useSession } from '../../lib/session';
 import { C } from '../../lib/theme';
+import { WARRANTY_ONLY } from '../../lib/variant';
 
 const icon = (e: string) => ({ focused }: { focused: boolean }) => <Text style={{ fontSize: 20, opacity: focused ? 1 : 0.55 }}>{e}</Text>;
 
@@ -14,7 +15,7 @@ export default function PartnerTabs() {
     <Tabs screenOptions={{ headerShown: false, tabBarActiveTintColor: C.g700, tabBarStyle: { height: 64, paddingBottom: 8 }, tabBarLabelStyle: { fontWeight: '700' } }}>
       <Tabs.Screen name="home" options={{ title: t('home'), tabBarIcon: icon('🏠') }} />
       <Tabs.Screen name="registrations" options={{ title: t('registrations'), tabBarIcon: icon('🛡') }} />
-      <Tabs.Screen name="business" options={{ title: t('orders'), tabBarIcon: icon('📦'), href: dealer ? undefined : null }} />
+      <Tabs.Screen name="business" options={{ title: t('orders'), tabBarIcon: icon('📦'), href: dealer && !WARRANTY_ONLY ? undefined : null }} />
       <Tabs.Screen name="account" options={{ title: t('account'), tabBarIcon: icon('👤') }} />
     </Tabs>
   );

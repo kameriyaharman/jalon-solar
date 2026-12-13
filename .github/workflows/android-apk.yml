@@ -24,20 +24,31 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
-      - run: npx expo prebuild -p android --clean --no-install
-      - name: Build release APK
-        working-directory: mobile/android
-        run: ./gradlew assembleRelease --no-daemon
-      - run: cp android/app/build/outputs/apk/release/app-release.apk jalon-solar.apk
+      - name: Build Jalon E-Warranty APK (installer / dealer warranty app)
+        env:
+          APP_VARIANT: warranty
+        run: |
+          npx expo prebuild -p android --clean --no-install
+          (cd android && ./gradlew assembleRelease --no-daemon)
+          cp android/app/build/outputs/apk/release/app-release.apk jalon-ewarranty.apk
+      - name: Build Jalon Solar APK (full app)
+        run: |
+          npx expo prebuild -p android --clean --no-install
+          (cd android && ./gradlew assembleRelease --no-daemon)
+          cp android/app/build/outputs/apk/release/app-release.apk jalon-solar.apk
       - uses: actions/upload-artifact@v4
         with:
           name: jalon-solar-apk
-          path: mobile/jalon-solar.apk
+          path: |
+            mobile/jalon-ewarranty.apk
+            mobile/jalon-solar.apk
       - name: Publish as "latest" release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: app-latest
           name: Jalon Solar Android app (latest)
-          body: Latest Android build of the Jalon Solar app, built from main.
-          files: mobile/jalon-solar.apk
+          body: "jalon-ewarranty.apk = Jalon E-Warranty (installer / dealer warranty app). jalon-solar.apk = full Jalon Solar app (customer shop + warranty)."
+          files: |
+            mobile/jalon-ewarranty.apk
+            mobile/jalon-solar.apk
           make_latest: true

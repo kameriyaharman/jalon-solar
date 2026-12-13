@@ -5,12 +5,14 @@ import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 import { C } from '../lib/theme';
 import { Btn, Card, H1, Mut, Row, Screen } from '../components/ui';
+import { EwcHeader } from '../components/EwcHeader';
+import { WARRANTY_ONLY } from '../lib/variant';
 
-const ROLES = [{ k: 'customer', ic: '🏠' }, { k: 'dealer', ic: '🏪' }, { k: 'installer', ic: '🔧' }] as const;
+const ROLES = WARRANTY_ONLY ? [{ k: 'installer', ic: '🔧' }, { k: 'dealer', ic: '🏪' }] as const : [{ k: 'customer', ic: '🏠' }, { k: 'dealer', ic: '🏪' }, { k: 'installer', ic: '🔧' }] as const;
 
 export default function Login() {
   const { t, lang, setLang, signIn } = useSession();
-  const [role, setRole] = useState<string>('customer');
+  const [role, setRole] = useState<string>(WARRANTY_ONLY ? 'installer' : 'customer');
   const [mobile, setMobile] = useState('');
   const [step, setStep] = useState<1 | 2>(1);
   const [otp, setOtp] = useState('');
@@ -55,7 +57,7 @@ export default function Login() {
             ))}
           </Row>
         </Row>
-        <H1 style={{ fontSize: 28 }}>{t('welcome')}</H1>
+        {WARRANTY_ONLY ? <EwcHeader sub={lang === 'hi' ? 'इंस्टॉलर / डीलर लॉगिन' : 'Installer / dealer login'} /> : <H1 style={{ fontSize: 28 }}>{t('welcome')}</H1>}
         <Mut style={{ marginBottom: 20 }}>{lang === 'hi' ? 'एक अकाउंट — शॉपिंग, वारंटी, शिकायत और डीलर काम' : 'One account — shop, warranty, complaints and dealer work'}</Mut>
         <Text style={{ fontWeight: '700', marginBottom: 8 }}>{t('choose_role')}</Text>
         {ROLES.map(r => (
