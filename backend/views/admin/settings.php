@@ -14,7 +14,8 @@ $cb = fn($k, $d = '0') => '<input type="hidden" name="_has_' . $k . '" value="1"
   </div>
   <div class="card"><h3>Warranty rules</h3>
     <div class="grid g2"><div><label>Minimum video length (seconds)</label><input class="f" type="number" name="min_video_seconds" value="<?= $v('min_video_seconds', '60') ?>"></div><div><label>Maximum video size (MB)</label><input class="f" type="number" name="max_video_mb" value="<?= $v('max_video_mb', '500') ?>"></div></div>
-    <label>Warranty months by S.N. series (prefix:months, comma separated — overrides product master)</label><input class="f" name="warranty_prefix_rules" value="<?= $v('warranty_prefix_rules', 'JSEHBD:60, JSEINV:24, JSESD:12') ?>">
+    <label>Allowed S.N. model codes → warranty months (code:months, comma separated — overrides product master)</label><textarea class="f" rows="4" name="warranty_prefix_rules"><?= $v('warranty_prefix_rules', Warranty::DEFAULT_SN_RULES) ?></textarea>
+    <label>Only these model codes are valid (any other S.N. shows "Invalid")</label><select class="f" name="warranty_sn_strict"><option value="1" <?= setting('warranty_sn_strict', '1') === '1' ? 'selected' : '' ?>>Yes</option><option value="0" <?= setting('warranty_sn_strict', '1') === '0' ? 'selected' : '' ?>>No</option></select>
     <p class="small mut">JSEHBD = 5 years · JSEINV = 2 years · JSESD = 1 year. Serials from these series are accepted even if not yet imported in the serial master.</p>
     <label style="color:var(--ink)"><?= $cb('block_unknown_serial', '1') ?> Block S.N. that is not in the serial master (recommended once serials are imported)</label>
     <h3 style="margin-top:16px">Store</h3>

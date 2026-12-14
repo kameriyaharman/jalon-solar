@@ -20,7 +20,7 @@ export default function Devices() {
       {rows.map(w => (
         <Card key={w.id} onPress={() => router.push(`/warranty/${w.id}`)} style={w.status === 'verified' ? { backgroundColor: C.g800, borderColor: C.g800 } : undefined}>
           <Row style={{ justifyContent: 'space-between' }}>
-            <Text style={{ color: w.status === 'verified' ? '#fff' : C.g700, fontWeight: '900', fontSize: w.status === 'verified' ? 20 : 13, letterSpacing: 1 }}>{w.status === 'verified' ? 'E-WARRANTY CARD' : w.wr_no}</Text>
+            <View>{w.status === 'verified' && <Text style={{ color: '#fde68a', fontWeight: '900', fontSize: 16, letterSpacing: 1 }}>JALON SOLAR ENERGY</Text>}<Text style={{ color: w.status === 'verified' ? '#fff' : C.g700, fontWeight: '900', fontSize: w.status === 'verified' ? 20 : 13, letterSpacing: 1 }}>{w.status === 'verified' ? 'E-WARRANTY CARD' : w.wr_no}</Text></View>
             <Pill status={w.validity?.key || w.status} label={w.status === 'verified' ? w.validity?.label : t(w.status)} />
           </Row>
           <Text style={{ fontSize: 18, fontWeight: '800', marginTop: 6, color: w.status === 'verified' ? '#fff' : C.ink }}>{w.item_name} {w.capacity}</Text>

@@ -41,6 +41,7 @@ export default function WarrantyDetail() {
       {w.status !== 'verified' && <EwcHeader sub={w.wr_no} />}
       {w.status === 'verified' ? (
         <View style={{ backgroundColor: C.g800, borderRadius: 20, padding: 18, marginBottom: 12 }}>
+          <Text style={{ color: '#fde68a', fontSize: 22, fontWeight: '900', letterSpacing: 1.5 }}>JALON SOLAR ENERGY</Text>
           <Text style={{ color: '#fff', fontSize: 26, letterSpacing: 1, fontWeight: '900' }}>E-WARRANTY CARD</Text>
           <Text style={{ color: '#bbf7d0', fontSize: 15, fontWeight: '800' }}>ई-वारंटी कार्ड · {w.wr_no}</Text>
           <Text style={{ color: '#fff', fontSize: 20, fontWeight: '800', marginVertical: 6 }}>{w.item_name} {w.capacity}</Text>

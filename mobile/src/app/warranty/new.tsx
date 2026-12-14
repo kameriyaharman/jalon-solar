@@ -19,9 +19,9 @@ const STEPS = [
   { hi: 'अनिवार्य जाँच', en: 'Mandatory checklist', page: 'पेज 2' },
   { hi: 'इंस्टॉलेशन वीडियो', en: 'Installation video', page: 'पेज 2' },
 ];
-const ITEMS = ['Jalon Hybrid Solar Inverter', 'Jalon Voltage Protector', 'Jalon VFD', 'Jalon Solar Inverter'];
-const CAPS = ['1.5 KW', '2.5 KW', '3 KW', '4.0 KW', '5.5 KW', '6.5 KW', '8 KW', '10 KW', '12 KW'];
-const VOLTS = ['12V', '24V', '48V', '96V', '230V'];
+const ITEMS = ['Jalon Hybrid Solar Inverter', 'Jalon Solar Inverter', 'Jalon Solar Inverter (Parallel)', 'Jalon Hybrid Solar Inverter IP65', 'Jalon Solar Inverter IP65'];
+const CAPS = ['2.5 KW', '3.3 KW', '4.2 KW', '5.5 KW', '6 KW', '6.5 KW', '12 KW'];
+const VOLTS = ['12V', '24V', '48V'];
 
 export default function NewWarranty() {
   const params = useLocalSearchParams<{ scan?: string }>();

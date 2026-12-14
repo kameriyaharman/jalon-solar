@@ -47,6 +47,10 @@ run_sql_file(APP_ROOT . '/database/schema.sql');
 migrate_log('Schema OK');
 run_sql_file(APP_ROOT . '/database/seed.sql');
 migrate_log('Master data OK');
+// Upgrade the old series-only S.N. rules to the client's model-code list (Dec 2026).
+if (DB::pdo()->exec("UPDATE settings SET value = " . DB::pdo()->quote(Warranty::DEFAULT_SN_RULES) . " WHERE `key` = 'warranty_prefix_rules' AND REPLACE(value, ' ', '') = 'JSEHBD:60,JSEINV:24,JSESD:12'")) {
+    migrate_log('S.N. model-code rules updated');
+}
 
 // Admin user
 $email = config('admin_email');

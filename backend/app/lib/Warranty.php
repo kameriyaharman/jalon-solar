@@ -24,23 +24,47 @@ final class Warranty
         return strtoupper(preg_replace('/\s+/', '', trim($sn)));
     }
 
+    public const DEFAULT_SN_RULES = 'JSEHBD1248:60, JSEHBD6548:60, JSEHBD5524:60, JSEHDD5524:60, JSEHBD4224:60, JSEHBD3324:60, JSEHBD2512:60, JSEINV1248:24, JSEINV6548:24, JSEINV5524:24, JSEINV4224:24, JSEINV3324:24, JSEINV2512:24, JSEINVP6548:24, JSEINVP1248:24, JSEHDDIP6048:60, JSEINVIP6048:24';
+
     /**
-     * Warranty period by serial-number series (client rule, editable in CRM → Settings):
-     * JSEHBD… = 60 months (5 years), JSEINV… = 24 months (2 years), JSESD… = 12 months (1 year).
-     * Returns [prefix, months] for the longest matching prefix, or null.
+     * Allowed S.N. model codes and their warranty months (client list, editable in CRM → Settings).
+     * Matching ignores spaces, dots and hyphens, so "JSEINVP-6548…" matches JSEINVP6548.
+     * Returns [code, months] for the longest matching code, or null.
      */
     public static function prefixRule(string $sn): ?array
     {
+        $plain = preg_replace('/[^A-Z0-9]/', '', strtoupper($sn));
         $best = null;
-        foreach (preg_split('/[\s,;]+/', strtoupper((string)setting('warranty_prefix_rules', 'JSEHBD:60,JSEINV:24,JSESD:12'))) as $pair) {
+        foreach (preg_split('/[\s,;]+/', strtoupper((string)setting('warranty_prefix_rules', self::DEFAULT_SN_RULES))) as $pair) {
             if (!preg_match('/^([A-Z0-9-]+):(\d{1,3})$/', $pair, $m)) {
                 continue;
             }
-            if (str_starts_with($sn, $m[1]) && (!$best || strlen($m[1]) > strlen($best[0]))) {
-                $best = [$m[1], (int)$m[2]];
+            $code = str_replace('-', '', $m[1]);
+            if (str_starts_with($plain, $code) && (!$best || strlen($code) > strlen($best[0]))) {
+                $best = [$code, (int)$m[2]];
             }
         }
         return $best;
+    }
+
+    /** Item / capacity / volt read from a model code like JSEHBD6548 (6.5 KW, 48V) or JSEINVIP6048. */
+    public static function decodeModel(string $code): array
+    {
+        $out = ['item_name' => null, 'capacity' => null, 'volt' => null];
+        if (preg_match('/^JSE([A-Z]+?)(\d{2})(\d{2})$/', $code, $m)) {
+            $series = $m[1];
+            $kw = (int)$m[2] === 12 ? 12 : (int)$m[2] / 10;
+            $out['capacity'] = rtrim(rtrim(number_format($kw, 1, '.', ''), '0'), '.') . ' KW';
+            $out['volt'] = (int)$m[3] . 'V';
+            $ip = str_ends_with($series, 'IP');
+            $base = $ip ? substr($series, 0, -2) : $series;
+            $name = in_array($base, ['HBD', 'HDD'], true) ? 'Jalon Hybrid Solar Inverter' : 'Jalon Solar Inverter';
+            if ($base === 'INVP') {
+                $name .= ' (Parallel)';
+            }
+            $out['item_name'] = $name . ($ip ? ' IP65' : '');
+        }
+        return $out;
     }
 
     /** Looks up a serial in the factory master and checks for an earlier registration. */
@@ -90,6 +114,12 @@ final class Warranty
         if ($rule) {
             $result['product'] = ($result['product'] ?? ['product_id' => null, 'item_name' => null, 'model' => null, 'capacity' => null, 'volt' => null, 'batch' => null, 'dealer_id' => null]);
             $result['product']['warranty_months'] = $rule[1];
+            $result['product']['model'] = $result['product']['model'] ?: $rule[0];
+            foreach (self::decodeModel($rule[0]) as $k => $v) {
+                if ($v !== null && empty($result['product'][$k])) {
+                    $result['product'][$k] = $v;
+                }
+            }
             $result['series'] = $rule[0];
         }
 
@@ -101,9 +131,15 @@ final class Warranty
         $blockUnknown = setting('block_unknown_serial', '1') === '1';
         // A serial from a known series (prefix rule) is accepted even before the serial master is imported; the verifier still sees "not in master".
         $result['blocked'] = $result['check'] === 'duplicate' || ($result['check'] === 'not_in_master' && $blockUnknown && !$rule);
+        // Client rule: only S.N.s that start with an allowed model code are valid — anything else is invalid.
+        if (!$rule && setting('warranty_sn_strict', '1') === '1' && $result['check'] !== 'duplicate') {
+            $result['check'] = 'invalid_series';
+            $result['blocked'] = true;
+        }
         $result['message'] = match ($result['check']) {
+            'invalid_series' => 'Invalid S.N. ✕ — yeh model code company list me nahi hai (JSEHBD…, JSEINV…, JSEINVP…, JSEHDDIP…, JSEINVIP…)',
             'duplicate' => 'Yeh S.N. pehle se register hai (' . $existing['wr_no'] . ') / This S.N. is already registered',
-            'not_in_master' => $rule ? 'S.N. series ' . $rule[0] . ' ✓ · warranty ' . $rule[1] . ' months (' . rtrim(rtrim(number_format($rule[1] / 12, 1), '0'), '.') . ' yr)' : ($blockUnknown ? 'Yeh S.N. company ke serial master me nahi hai / S.N. not found in company records' : 'S.N. company master me nahi mila — verifier check karega'),
+            'not_in_master' => $rule ? 'Model ' . $rule[0] . ' ✓ · warranty ' . $rule[1] . ' months (' . rtrim(rtrim(number_format($rule[1] / 12, 1), '0'), '.') . ' yr)' : ($blockUnknown ? 'Yeh S.N. company ke serial master me nahi hai / S.N. not found in company records' : 'S.N. company master me nahi mila — verifier check karega'),
             default => 'S.N. valid ✓',
         };
         return $result;
