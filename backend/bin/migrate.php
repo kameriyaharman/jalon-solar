@@ -52,6 +52,11 @@ $oldRules = implode(',', array_map(fn($r) => DB::pdo()->quote($r), Warranty::OLD
 if (DB::pdo()->exec("UPDATE settings SET value = " . DB::pdo()->quote(Warranty::DEFAULT_SN_RULES) . " WHERE `key` = 'warranty_prefix_rules' AND REPLACE(value, ' ', '') IN ($oldRules)")) {
     migrate_log('S.N. model-code rules updated');
 }
+// JSEINV registrations were first saved as "Jalon Solar Inverter"; the client wants "Jalon Solar Hybrid Inverter".
+$n = DB::pdo()->exec("UPDATE warranty_registrations SET item_name = 'Jalon Solar Hybrid Inverter' WHERE item_name = 'Jalon Solar Inverter' AND serial_no LIKE 'JSEINV%' AND serial_no NOT LIKE 'JSEINVP%'");
+if ($n) {
+    migrate_log("Renamed $n JSEINV registrations to Jalon Solar Hybrid Inverter");
+}
 
 // Admin user
 $email = config('admin_email');

@@ -74,11 +74,8 @@ final class Warranty
             $out['capacity'] = rtrim(rtrim(number_format($kw, 1, '.', ''), '0'), '.') . ' KW';
             $out['volt'] = (int)$m[3] . 'V';
             $base = str_ends_with($series, 'IP') ? substr($series, 0, -2) : $series;
-            $out['item_name'] = match ($base) {
-                'HBD', 'HDD' => 'Jalon Solar Hybrid Inverter',
-                'INVP' => 'Jalon Solar Hybrid Inverter Parallel',
-                default => 'Jalon Solar Inverter',
-            };
+            // Client: every inverter code (HBD, HDD, INV) is named "Jalon Solar Hybrid Inverter"; INVP adds "Parallel".
+            $out['item_name'] = $base === 'INVP' ? 'Jalon Solar Hybrid Inverter Parallel' : 'Jalon Solar Hybrid Inverter';
         }
         return $out;
     }
