@@ -57,6 +57,10 @@ $n = DB::pdo()->exec("UPDATE warranty_registrations SET item_name = 'Jalon Solar
 if ($n) {
     migrate_log("Renamed $n JSEINV registrations to Jalon Solar Hybrid Inverter");
 }
+$n = DB::pdo()->exec("UPDATE warranty_registrations SET item_name = 'Jalon Solar Hybrid Inverter IP65' WHERE item_name IN ('Jalon Solar Hybrid Inverter', 'Jalon Solar Inverter', 'Jalon Hybrid Solar Inverter IP65', 'Jalon Solar Inverter IP65') AND (REPLACE(serial_no, '-', '') LIKE 'JSEHBDIP%' OR REPLACE(serial_no, '-', '') LIKE 'JSEINVIP%' OR REPLACE(serial_no, '-', '') LIKE 'JSEHDDIP%')");
+if ($n) {
+    migrate_log("Renamed $n IP registrations to Jalon Solar Hybrid Inverter IP65");
+}
 
 // Admin user
 $email = config('admin_email');
