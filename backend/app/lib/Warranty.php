@@ -24,7 +24,9 @@ final class Warranty
         return strtoupper(preg_replace('/\s+/', '', trim($sn)));
     }
 
-    public const DEFAULT_SN_RULES = 'JSEHBD1248:60, JSEHBD6548:60, JSEHBD5524:60, JSEHDD5524:60, JSEHBD4224:60, JSEHBD3324:60, JSEHBD2512:60, JSEINV1248:24, JSEINV6548:24, JSEINV5524:24, JSEINV4224:24, JSEINV3324:24, JSEINV2512:24, JSEINVP6548:24, JSEINVP1248:24, JSEHDDIP6048:60, JSEINVIP6048:24';
+    public const DEFAULT_SN_RULES = 'JSEHBD1248:60, JSEHBD6548:60, JSEHBD5524:60, JSEHDD5524:60, JSEHBD4224:60, JSEHBD3324:60, JSEHBD2512:60, JSEHBDIP6048:60, JSEINV1248:24, JSEINV6548:24, JSEINV5524:24, JSEINV4224:24, JSEINV3324:24, JSEINV2512:24, JSEINVP6548:24, JSEINVP1248:24, JSEINVIP6048:24, JSESD10:12, JSESD15:12, JSESD25:12, JSESD40:12, JSESD50:12, JSESD100:12';
+    /** Earlier defaults — migrate replaces these with the current list. */
+    public const OLD_SN_RULES = ['JSEHBD:60,JSEINV:24,JSESD:12', 'JSEHBD1248:60,JSEHBD6548:60,JSEHBD5524:60,JSEHDD5524:60,JSEHBD4224:60,JSEHBD3324:60,JSEHBD2512:60,JSEINV1248:24,JSEINV6548:24,JSEINV5524:24,JSEINV4224:24,JSEINV3324:24,JSEINV2512:24,JSEINVP6548:24,JSEINVP1248:24,JSEHDDIP6048:60,JSEINVIP6048:24'];
 
     /**
      * Allowed S.N. model codes and their warranty months (client list, editable in CRM → Settings).
@@ -40,29 +42,43 @@ final class Warranty
                 continue;
             }
             $code = str_replace('-', '', $m[1]);
-            if (str_starts_with($plain, $code) && (!$best || strlen($code) > strlen($best[0]))) {
-                $best = [$code, (int)$m[2]];
+            if (!str_starts_with($plain, $code)) {
+                continue;
+            }
+            // A code followed by a separator (JSESD10-0001) beats a longer code that only matches without it (JSESD100…).
+            $bounded = (bool)preg_match('/^' . implode('[^A-Z0-9]*', str_split($code)) . '(?![A-Z0-9])/', strtoupper(trim($sn)));
+            if (!$best || [$bounded, strlen($code)] > [$best[2], strlen($best[0])]) {
+                $best = [$code, (int)$m[2], $bounded];
             }
         }
-        return $best;
+        return $best ? [$best[0], $best[1]] : null;
     }
 
-    /** Item / capacity / volt read from a model code like JSEHBD6548 (6.5 KW, 48V) or JSEINVIP6048. */
+    /** JSESD solar drive: code → HP and drive rating (client list). */
+    public const SOLAR_DRIVES = [
+        '10' => ['10 HP', '5.5G / 7.5P'], '15' => ['15 HP', '7.5G / 11P'], '25' => ['25 HP', '15G / 18.5P'],
+        '40' => ['40 HP', '22G / 30P'], '50' => ['50 HP', '30G / 37P'], '100' => ['100 HP', '55G / 75P'],
+    ];
+
+    /** Item / capacity / volt read from a model code like JSEHBD6548 (6.5 KW, 48V), JSEINVP1248 or JSESD25. */
     public static function decodeModel(string $code): array
     {
         $out = ['item_name' => null, 'capacity' => null, 'volt' => null];
+        if (preg_match('/^JSESD(\d+)$/', $code, $m) && isset(self::SOLAR_DRIVES[$m[1]])) {
+            [$hp, $rating] = self::SOLAR_DRIVES[$m[1]];
+            return ['item_name' => 'Jalon Solar Drive', 'capacity' => $hp . ' (' . $rating . ')', 'volt' => '415V'];
+        }
         if (preg_match('/^JSE([A-Z]+?)(\d{2})(\d{2})$/', $code, $m)) {
             $series = $m[1];
             $kw = (int)$m[2] === 12 ? 12 : (int)$m[2] / 10;
             $out['capacity'] = rtrim(rtrim(number_format($kw, 1, '.', ''), '0'), '.') . ' KW';
             $out['volt'] = (int)$m[3] . 'V';
-            $ip = str_ends_with($series, 'IP');
-            $base = $ip ? substr($series, 0, -2) : $series;
-            $name = in_array($base, ['HBD', 'HDD'], true) ? 'Jalon Hybrid Solar Inverter' : 'Jalon Solar Inverter';
-            if ($base === 'INVP') {
-                $name .= ' (Parallel)';
-            }
-            $out['item_name'] = $name . ($ip ? ' IP65' : '');
+            $base = str_ends_with($series, 'IP') ? substr($series, 0, -2) : $series;
+            $out['item_name'] = match ($base) {
+                'HBD', 'HDD' => 'Jalon Solar Hybrid Inverter',
+                'INVP' => 'Jalon Solar Hybrid Inverter Parallel',
+                default => 'Jalon Solar Inverter',
+            };
         }
         return $out;
     }
@@ -137,7 +153,7 @@ final class Warranty
             $result['blocked'] = true;
         }
         $result['message'] = match ($result['check']) {
-            'invalid_series' => 'Invalid S.N. ✕ — yeh model code company list me nahi hai (JSEHBD…, JSEINV…, JSEINVP…, JSEHDDIP…, JSEINVIP…)',
+            'invalid_series' => 'Invalid S.N. — yeh model code company list me nahi hai (JSEHBD…, JSEINV…, JSEINVP…, JSEHBDIP…, JSEINVIP…, JSESD…)',
             'duplicate' => 'Yeh S.N. pehle se register hai (' . $existing['wr_no'] . ') / This S.N. is already registered',
             'not_in_master' => $rule ? 'Model ' . $rule[0] . ' ✓ · warranty ' . $rule[1] . ' months (' . rtrim(rtrim(number_format($rule[1] / 12, 1), '0'), '.') . ' yr)' : ($blockUnknown ? 'Yeh S.N. company ke serial master me nahi hai / S.N. not found in company records' : 'S.N. company master me nahi mila — verifier check karega'),
             default => 'S.N. valid ✓',

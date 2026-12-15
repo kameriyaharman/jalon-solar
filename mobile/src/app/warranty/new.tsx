@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Alert, Pressable, Text, View } from 'react-native';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { api } from '../../lib/api';
 import { useSession } from '../../lib/session';
 import { C, dur } from '../../lib/theme';
 import { Btn, Card, Chips, Field, H2, KV, Mut, Row, Screen } from '../../components/ui';
-import { Scanner } from '../../components/Scanner';
 import { VideoUploader } from '../../components/VideoPicker';
 import { EwcHeader } from '../../components/EwcHeader';
 import { PickedVideo } from '../../lib/upload';
@@ -19,9 +18,6 @@ const STEPS = [
   { hi: 'अनिवार्य जाँच', en: 'Mandatory checklist', page: 'पेज 2' },
   { hi: 'इंस्टॉलेशन वीडियो', en: 'Installation video', page: 'पेज 2' },
 ];
-const ITEMS = ['Jalon Hybrid Solar Inverter', 'Jalon Solar Inverter', 'Jalon Solar Inverter (Parallel)', 'Jalon Hybrid Solar Inverter IP65', 'Jalon Solar Inverter IP65'];
-const CAPS = ['2.5 KW', '3.3 KW', '4.2 KW', '5.5 KW', '6 KW', '6.5 KW', '12 KW'];
-const VOLTS = ['12V', '24V', '48V'];
 
 export default function NewWarranty() {
   const params = useLocalSearchParams<{ scan?: string }>();
@@ -31,10 +27,9 @@ export default function NewWarranty() {
   const [lang, setLang] = useState<'hi' | 'en'>(appLang);
   const [sn, setSn] = useState('');
   const [lookup, setLookup] = useState<any>(null);
-  const [scan, setScan] = useState(direct);
   const [busy, setBusy] = useState(false);
   const d0 = user?.dealer;
-  const [f, setF] = useState<Record<string, string>>({ customer_name: '', customer_address: '', customer_pincode: '', customer_whatsapp: '', item_name: ITEMS[0], capacity: '', volt: '', dealer_name_place: d0 ? `${d0.business_name}, ${d0.place || d0.city || ''}` : '', dealer_pincode: d0?.pincode || '', dealer_whatsapp: d0?.whatsapp || '' });
+  const [f, setF] = useState<Record<string, string>>({ customer_name: '', customer_address: '', customer_pincode: '', customer_whatsapp: '', item_name: '', capacity: '', volt: '', dealer_name_place: d0 ? `${d0.business_name}, ${d0.place || d0.city || ''}` : '', dealer_pincode: d0?.pincode || '', dealer_whatsapp: d0?.whatsapp || '' });
   const [checks, setChecks] = useState<Record<string, boolean | null>>({});
   const [uploadId, setUploadId] = useState<string | null>(null);
   const [video, setVideo] = useState<PickedVideo | null>(null);
@@ -44,9 +39,6 @@ export default function NewWarranty() {
   const checklist: { key: string; hi: string; en: string }[] = config?.checklist || [
     { key: 'chk_acdb', hi: 'ACDB बॉक्स लगा हुआ है?', en: 'ACDB box installed?' }, { key: 'chk_dcdb', hi: 'DCDB बॉक्स लगा हुआ है?', en: 'DCDB box installed?' },
     { key: 'chk_protector', hi: 'वोल्टेज प्रोटेक्टर लगा हुआ है?', en: 'Voltage protector installed?' }, { key: 'chk_dc_mcb', hi: 'DC MCB लगा हुआ है?', en: 'DC MCB installed?' }, { key: 'chk_earthing', hi: 'अर्थिंग किट लगा हुआ है?', en: 'Earthing kit installed?' }];
-
-  // Open the barcode scanner straight away whenever the product page is reached without an S.N.
-  useEffect(() => { if (step === 1 && !sn) setScan(true); }, [step]);
 
   const doLookup = async (val = sn) => {
     const v = val.trim().toUpperCase();
@@ -75,9 +67,7 @@ export default function NewWarranty() {
     } catch (e: any) { Alert.alert('', e.message); } finally { setBusy(false); }
   };
 
-  const Choice = ({ value, opts, onPick }: { value: string; opts: string[]; onPick: (v: string) => void }) => (
-    <Chips value={value} onChange={onPick} items={(opts.includes(value) || !value ? opts : [value, ...opts]).map(o => ({ key: o, label: o }))} />
-  );
+  const yrs = months ? (months % 12 === 0 ? `${months / 12} ${L('वर्ष', months === 12 ? 'year' : 'years')}` : `${months} ${L('महीने', 'months')}`) : '—';
 
   return (
     <Screen>
@@ -96,26 +86,25 @@ export default function NewWarranty() {
 
       {step === 1 && <>
         <H2>① {L('प्रोडक्ट की जानकारी', 'Product details')}</H2>
-        <Btn title={'📷  ' + L('बारकोड स्कैन करें', 'Scan barcode')} onPress={() => setScan(true)} style={{ marginBottom: 12 }} />
-        <Field label={L('आइटम का S.N. (सीरियल नंबर)', 'Serial no. (S.N.)')} value={sn} onChangeText={v => { setSn(v.toUpperCase()); setLookup(null); }} autoCapitalize="characters" placeholder="JSEHBD… / JSEINV… / JSESD…" onSubmitEditing={() => doLookup()} />
-        {!lookup && <Btn kind="outline" title={t('check_sn')} onPress={() => doLookup()} loading={busy} disabled={!sn.trim()} />}
-        {lookup && (
-          <Card style={{ borderWidth: 2, borderColor: lookup.blocked ? C.red : lookup.check === 'valid' || lookup.series ? C.g600 : C.amber, backgroundColor: lookup.blocked ? C.redBg : C.g50 }}>
-            <Text style={{ fontWeight: '800', fontSize: 15, color: lookup.blocked ? C.red : C.g700 }}>{lookup.blocked ? '✕ ' : '✓ '}{lookup.message}</Text>
+        <Field label={L('आइटम का S.N. (सीरियल नंबर)', 'Serial no. (S.N.)')} value={sn} onChangeText={v => { setSn(v.toUpperCase()); setLookup(null); }} autoCapitalize="characters" placeholder="JSEHBD1248-…  /  JSEINV…  /  JSESD…" onSubmitEditing={() => doLookup()} autoFocus />
+        {!lookup && <Btn title={t('check_sn')} onPress={() => doLookup()} loading={busy} disabled={!sn.trim()} />}
+        {lookup && lookup.blocked && (
+          <Card style={{ borderWidth: 2, borderColor: C.red, backgroundColor: C.redBg }}>
+            <Text style={{ fontWeight: '800', fontSize: 16, color: C.red }}>✕ {lookup.message}</Text>
             {lookup.existing && <Mut>{L('पहले से रजिस्टर्ड', 'Already registered')}: {lookup.existing.wr_no}</Mut>}
           </Card>
         )}
-        {lookup && !lookup.blocked && <>
-          <Text style={{ fontWeight: '700', marginBottom: 6 }}>{L('आइटम का नाम', 'Item name')}</Text>
-          <Choice value={f.item_name} opts={ITEMS} onPick={set('item_name')} />
-          <Text style={{ fontWeight: '700', marginBottom: 6 }}>{L('कैपेसिटी', 'Capacity')}</Text>
-          <Choice value={f.capacity} opts={CAPS} onPick={set('capacity')} />
-          <Text style={{ fontWeight: '700', marginBottom: 6 }}>{L('वोल्ट (VOLT)', 'Volt')}</Text>
-          <Choice value={f.volt} opts={VOLTS} onPick={set('volt')} />
-          <Card style={{ backgroundColor: C.g50 }}><Row style={{ justifyContent: 'space-between' }}><Text style={{ fontWeight: '700' }}>{L('वारंटी (महीने)', 'Warranty')}</Text><Text style={{ fontWeight: '900', fontSize: 18, color: C.g700 }}>{months ? `${months} ${L('महीने', 'months')} — ${L('अपने आप', 'auto')}` : '—'}</Text></Row></Card>
-        </>}
-        <Mut>{L('S.N. स्कैन करते ही आइटम, कैपेसिटी, वोल्ट और वारंटी अपने आप भर जाएंगे।', 'Scanning the S.N. fills item, capacity, volt and warranty automatically.')}</Mut>
-        <Scanner visible={scan} onClose={() => setScan(false)} onCode={c => { const v = c.trim().toUpperCase(); setSn(v); doLookup(v); }} />
+        {lookup && !lookup.blocked && (
+          <Card style={{ borderWidth: 2, borderColor: C.g600, backgroundColor: C.g50 }}>
+            <Text style={{ color: C.g700, fontWeight: '800' }}>✓ S.N. OK · {lookup.series || sn}</Text>
+            <Text style={{ fontSize: 22, fontWeight: '900', color: C.g800, marginTop: 4 }}>{(f.item_name || '—').toUpperCase()}</Text>
+            <Text style={{ fontSize: 26, fontWeight: '900', color: '#111', marginTop: 6 }}>{f.capacity || '—'}  ·  {f.volt || '—'}</Text>
+            <View style={{ backgroundColor: C.g800, borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginTop: 10 }}>
+              <Text style={{ color: '#fff', fontSize: 20, fontWeight: '900' }}>{L('वारंटी', 'Warranty')}: {yrs}{months ? ` (${months} ${L('महीने', 'months')})` : ''}</Text>
+            </View>
+          </Card>
+        )}
+        {!lookup && <Mut>{L('S.N. डालते ही इन्वर्टर का नाम, kW, वोल्ट और वारंटी अपने आप आ जाएंगे।', 'Enter the S.N. — inverter name, kW, volt and warranty fill in automatically.')}</Mut>}
       </>}
 
       {step === 2 && <>

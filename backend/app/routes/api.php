@@ -22,7 +22,20 @@ $router->get('/api/config', function () {
         'google_client_id' => setting('google_client_id'),
         'razorpay_key_id' => setting('razorpay_key_id'),
         'block_unknown_serial' => setting('block_unknown_serial', '1') === '1',
+        'app_download_url' => config('app_download_url') ?: url('/app'),
+        'website_url' => url('/'),
+        'qr' => ['app' => url('/api/qr.png?t=app'), 'web' => url('/api/qr.png?t=web')],
     ]);
+});
+
+// QR codes for "scan to download the app / open the company website" (only these two links, never arbitrary text).
+$router->get('/api/qr.png', function () {
+    $link = ($_GET['t'] ?? '') === 'app' ? (config('app_download_url') ?: url('/app')) : url('/');
+    $png = (new Mpdf\QrCode\Output\Png())->output(new Mpdf\QrCode\QrCode($link, 'M'), 480);
+    header('Content-Type: image/png');
+    header('Cache-Control: public, max-age=3600');
+    echo $png;
+    exit;
 });
 
 $router->get('/api/categories', function () {

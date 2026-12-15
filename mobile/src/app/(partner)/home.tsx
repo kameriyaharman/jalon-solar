@@ -7,6 +7,7 @@ import { C, money } from '../../lib/theme';
 import { Btn, Card, H1, H2, Kicker, Mut, Row, Screen } from '../../components/ui';
 import { WrRow } from '../../components/WrRow';
 import { WARRANTY_ONLY } from '../../lib/variant';
+import { AppQrCard } from '../../components/AppQrCard';
 
 export default function PartnerHome() {
   const { user, t, lang } = useSession();
@@ -32,7 +33,7 @@ export default function PartnerHome() {
         <Text style={{ color: '#fde68a', fontSize: 22, fontWeight: '900', letterSpacing: 1.5 }}>JALON SOLAR ENERGY</Text>
         <Text style={{ color: '#fff', fontSize: 26, fontWeight: '900', letterSpacing: 1 }}>E-WARRANTY CARD</Text>
         <Text style={{ color: '#bbf7d0', fontWeight: '800', fontSize: 15 }}>ई-वारंटी कार्ड</Text>
-        <View style={{ backgroundColor: '#fff', borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 }}><Text style={{ color: C.g800, fontSize: 18, fontWeight: '900' }}>📷  {lang === 'hi' ? 'बारकोड स्कैन करें — शुरू करें' : 'Scan barcode to start'}</Text></View>
+        <View style={{ backgroundColor: '#fff', borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 }}><Text style={{ color: C.g800, fontSize: 18, fontWeight: '900' }}>✍  {lang === 'hi' ? 'S.N. नंबर डालें — शुरू करें' : 'Enter S.N. to start'}</Text></View>
         <Text style={{ color: '#d1fae5', marginTop: 10 }}>{lang === 'hi' ? 'S.N. → ग्राहक → जाँच → 5 चेक → 1 मिनट वीडियो → भेजें' : 'S.N. → customer → check → 5 checks → 1-min video → send'}</Text>
       </Card>
       <Btn kind="outline" title={'＋ ' + t('new_reg') + (lang === 'hi' ? ' (भाषा चुनकर)' : ' (choose language)')} onPress={() => router.push('/warranty/new')} style={{ marginBottom: 12 }} />
@@ -43,6 +44,7 @@ export default function PartnerHome() {
           </Card>
         ))}
       </Row>
+      <AppQrCard />
       {invalid.length > 0 && <>
         <H2 style={{ marginTop: 8, color: C.red }}>⚠ {lang === 'hi' ? 'सुधार करके दोबारा भेजें' : 'Fix and resubmit'}</H2>
         {invalid.slice(0, 3).map((r: any) => <WrRow key={r.id} r={r} />)}
