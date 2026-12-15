@@ -20,7 +20,7 @@ $end = date('Y-m-d', strtotime($start . ' +' . (int)$wr['warranty_months'] . ' m
     <div class="watch"><div id="watchBar"></div></div>
     <div class="marks" id="marks"></div>
     <div class="row wrapflex" style="margin-top:8px"><span class="small mut">Mark at current time:</span>
-      <?php foreach (['S.N. sticker', 'ACDB box', 'DCDB box', 'Protector + DC MCB', 'Earthing kit', 'Full setup on'] as $l): ?><button type="button" class="btn sm" data-mark="<?= e($l) ?>">+ <?= e($l) ?></button><?php endforeach ?>
+      <?php foreach (['S.N. sticker', 'ACDB box', 'DCDB box', 'Protector + battery DC MCB', 'Earthing kit', 'Full setup on'] as $l): ?><button type="button" class="btn sm" data-mark="<?= e($l) ?>">+ <?= e($l) ?></button><?php endforeach ?>
     </div>
     <p class="small mut">Installer video me jo dikhata hai, admin uske timestamp mark kar sakta hai. Mark par click karke wahan jump karein.</p>
     <?php elseif ($wr['bill_photo']): ?>

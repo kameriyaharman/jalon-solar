@@ -58,7 +58,7 @@ export function VideoUploader({ onUploaded }: { onUploaded: (uploadId: string | 
         <>
           <Card style={{ backgroundColor: C.g50, borderColor: C.g100 }}>
             <Text style={{ fontWeight: '700', marginBottom: 6 }}>🎥 {lang === 'hi' ? 'वीडियो में यह दिखाएं:' : 'Show in the video:'}</Text>
-            <Mut>{lang === 'hi' ? '• इन्वर्टर का S.N. स्टिकर\n• ACDB, DCDB, वोल्टेज प्रोटेक्टर, DC MCB, अर्थिंग\n• पूरी वायरिंग और चालू डिस्प्ले\n• कम से कम 1 मिनट' : '• Inverter S.N. sticker\n• ACDB, DCDB, voltage protector, DC MCB, earthing\n• Full wiring and running display\n• At least 1 minute'}</Mut>
+            <Mut>{lang === 'hi' ? '• इन्वर्टर का S.N. स्टिकर\n• ACDB, DCDB, वोल्टेज प्रोटेक्टर, बैटरी पर DC MCB, अर्थिंग\n• पूरी वायरिंग और चालू डिस्प्ले\n• कम से कम 1 मिनट' : '• Inverter S.N. sticker\n• ACDB, DCDB, voltage protector, battery DC MCB, earthing\n• Full wiring and running display\n• At least 1 minute'}</Mut>
           </Card>
           <Btn title={'⏺  ' + t('record_video')} onPress={() => take(true)} />
           <Btn title={'🖼  ' + t('pick_video')} kind="outline" onPress={() => take(false)} style={{ marginTop: 10 }} />
