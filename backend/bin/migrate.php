@@ -61,6 +61,11 @@ $n = DB::pdo()->exec("UPDATE warranty_registrations SET item_name = 'Jalon Solar
 if ($n) {
     migrate_log("Renamed $n IP registrations to Jalon Solar Hybrid Inverter IP65");
 }
+// Solar drive capacity: keep only "10 HP" (drop the "(5.5G / 7.5P)" rating).
+$n = DB::pdo()->exec("UPDATE warranty_registrations SET capacity = TRIM(SUBSTRING_INDEX(capacity, '(', 1)) WHERE serial_no LIKE 'JSESD%' AND capacity LIKE '%HP (%'");
+if ($n) {
+    migrate_log("Trimmed capacity on $n solar drive registrations");
+}
 
 // Admin user
 $email = config('admin_email');

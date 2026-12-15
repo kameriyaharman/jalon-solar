@@ -65,8 +65,8 @@ final class Warranty
     {
         $out = ['item_name' => null, 'capacity' => null, 'volt' => null];
         if (preg_match('/^JSESD(\d+)$/', $code, $m) && isset(self::SOLAR_DRIVES[$m[1]])) {
-            [$hp, $rating] = self::SOLAR_DRIVES[$m[1]];
-            return ['item_name' => 'Jalon Solar Drive', 'capacity' => $hp . ' (' . $rating . ')', 'volt' => '415V'];
+            // Client: show only HP and volt (no G / P kW rating).
+            return ['item_name' => 'Jalon Solar Drive', 'capacity' => self::SOLAR_DRIVES[$m[1]][0], 'volt' => '415V'];
         }
         if (preg_match('/^JSE([A-Z]+?)(\d{2})(\d{2})$/', $code, $m)) {
             $series = $m[1];
