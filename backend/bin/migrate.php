@@ -52,6 +52,8 @@ $oldRules = implode(',', array_map(fn($r) => DB::pdo()->quote($r), Warranty::OLD
 if (DB::pdo()->exec("UPDATE settings SET value = " . DB::pdo()->quote(Warranty::DEFAULT_SN_RULES) . " WHERE `key` = 'warranty_prefix_rules' AND REPLACE(value, ' ', '') IN ($oldRules)")) {
     migrate_log('S.N. model-code rules updated');
 }
+// Client: WhatsApp support number is 9286800954 (was 9286800955).
+DB::run("UPDATE settings SET value = '919286800954' WHERE `key` = 'company_whatsapp' AND value = '919286800955'");
 // Password login (Dec 2026): give the client's test numbers a known password so testers can log in.
 $testPw = (string)setting('test_password', 'Jalon@123');
 foreach (array_filter(array_map('clean_mobile', explode(',', (string)setting('test_numbers', '')))) as $tn) {

@@ -4,7 +4,7 @@ $specs = $p['specs'] ? json_decode($p['specs'], true) : [];
 $features = $p['features'] ? json_decode($p['features'], true) : [];
 $isVfd = $p['category_slug'] === 'vfd';
 $catUrl = '/' . $p['category_slug'];
-$wa = wa_link(setting('company_whatsapp', '919286800955'), 'Hello, I want to know about ' . $p['name_en'] . ' — ' . url('/product/' . $p['slug']));
+$wa = wa_link(setting('company_whatsapp', '919286800954'), 'Hello, I want to know about ' . $p['name_en'] . ' — ' . url('/product/' . $p['slug']));
 $downloads = DB::all('SELECT * FROM downloads WHERE dealer_only = 0 ORDER BY sort LIMIT 4');
 ?>
 <div class="container"><div class="crumb"><a href="/"><?= t('nav_home') ?></a> / <a href="<?= $catUrl ?>"><?= e(tr(['name_en' => $p['category_en'], 'name_hi' => $p['category_hi']], 'name')) ?></a> / <?= e($p['name_en']) ?></div>

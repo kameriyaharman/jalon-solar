@@ -8,7 +8,7 @@ INSERT IGNORE INTO settings (`key`,`value`) VALUES
 ('tech_support','92868 00955'),
 ('sales_phones','92868 00952 · 92868 00953 · 92868 00954'),
 ('company_email','jalonsolarenergyindiacompany@gmail.com'),
-('company_whatsapp','919286800955'),
+('company_whatsapp','919286800954'),
 ('company_gstin',''),
 ('min_video_seconds','60'),
 ('max_video_mb','500'),

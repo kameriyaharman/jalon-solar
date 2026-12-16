@@ -8,6 +8,6 @@
   </div>
   <div class="grid4" style="grid-template-columns:repeat(5,1fr)"><?php foreach ($products as $p): partial('web/_pcard', ['p' => $p, 'compact' => true]); endforeach ?></div>
   <?php if (!$products): ?><p class="mut">—</p><?php endif ?>
-  <div class="panel soft mt" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><b style="font-size:18px">🧰 <?= t('installer_kit') ?></b><div class="mut small"><?= t('installer_kit_d') ?></div></div><a class="btn btn-g" target="_blank" href="<?= e(wa_link(setting('company_whatsapp', '919286800955'), 'Installer kit price please')) ?>"><?= t('view_kit') ?></a></div>
+  <div class="panel soft mt" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><b style="font-size:18px">🧰 <?= t('installer_kit') ?></b><div class="mut small"><?= t('installer_kit_d') ?></div></div><a class="btn btn-g" target="_blank" href="<?= e(wa_link(setting('company_whatsapp', '919286800954'), 'Installer kit price please')) ?>"><?= t('view_kit') ?></a></div>
 </div></section>
 <style>@media(max-width:1000px){.grid4[style]{grid-template-columns:repeat(2,1fr)!important}}</style>

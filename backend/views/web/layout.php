@@ -5,7 +5,7 @@ $cur = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $on = fn($p) => ($p === '/' ? $cur === '/' : str_starts_with($cur, $p)) ? 'on' : '';
 $f = flash();
 $cartN = cart_count();
-$wa = setting('company_whatsapp', '919286800955');
+$wa = setting('company_whatsapp', '919286800954');
 ?><!doctype html>
 <html lang="<?= $lang ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= e(($title ?? '') !== t('meta_title') ? ($title . ' · Jalon Solar Energy') : t('meta_title')) ?></title>

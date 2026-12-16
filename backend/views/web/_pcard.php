@@ -16,7 +16,7 @@ $isOn = isset($wl[(int)$p['id']]);
   <div class="sub"><?= e(tr($p, 'tagline')) ?></div>
   <div class="row">
     <div class="price"><?php if ($price === null): ?><span style="font-size:15px"><?= t('on_request') ?></span><?php else: ?><?= money($price) ?><?= $p['unit'] ? '<span class="small mut" style="font-weight:400"> / ' . e($p['unit']) . '</span>' : '' ?><?php if ($u && $u['role'] === 'dealer'): ?><span class="mrp"><?= money($p['mrp']) ?></span><?php endif ?><?php endif ?></div>
-    <?php if ($price === null): ?><a class="btn btn-o btn-sm" href="<?= e(wa_link(setting('company_whatsapp', '919286800955'), 'Price for ' . $p['name_en'] . '?')) ?>" target="_blank"><?= t('get_quote') ?></a>
+    <?php if ($price === null): ?><a class="btn btn-o btn-sm" href="<?= e(wa_link(setting('company_whatsapp', '919286800954'), 'Price for ' . $p['name_en'] . '?')) ?>" target="_blank"><?= t('get_quote') ?></a>
     <?php else: ?><form class="add-cart" method="post" action="/cart/add"><input type="hidden" name="product_id" value="<?= $p['id'] ?>"><button class="btn btn-d btn-sm"><?= !empty($compact) ? t('add') : t('add_to_cart') ?></button></form><?php endif ?>
   </div>
 </div>

@@ -35,7 +35,7 @@ export default function Product() {
         </Row>
         <Row style={{ gap: 8 }}><Btn kind="dark" title={t('add_to_cart')} style={{ flex: 1 }} onPress={() => add(false)} /><Btn title={lang === 'hi' ? 'अभी खरीदें' : 'Buy now'} style={{ flex: 1 }} onPress={() => add(true)} /></Row>
       </> : null}
-      <Btn kind="wa" title="💬 WhatsApp" style={{ marginTop: 10 }} onPress={() => Linking.openURL(`https://wa.me/${config?.company?.whatsapp || '919286800955'}?text=${encodeURIComponent('Hello, I want to know about ' + p.name)}`)} />
+      <Btn kind="wa" title="💬 WhatsApp" style={{ marginTop: 10 }} onPress={() => Linking.openURL(`https://wa.me/${config?.company?.whatsapp || '919286800954'}?text=${encodeURIComponent('Hello, I want to know about ' + p.name)}`)} />
       <Card style={{ marginTop: 14 }}>
         <KV k={lang === 'hi' ? 'डिलीवरी' : 'Delivery'} v="3–5 days" />
         {p.warranty_months ? <KV k={lang === 'hi' ? 'वारंटी' : 'Warranty'} v={`${p.warranty_months} ${lang === 'hi' ? 'महीने' : 'months'}`} /> : null}
