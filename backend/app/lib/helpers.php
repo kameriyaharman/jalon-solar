@@ -249,3 +249,15 @@ function wa_link(string $number, string $text = ''): string
     if (strlen($n) === 10) $n = '91' . $n;
     return 'https://wa.me/' . $n . ($text ? '?text=' . rawurlencode($text) : '');
 }
+
+/** Terms / privacy text: CRM → Settings, or the default below. */
+function legal_text(string $kind): string
+{
+    $t = trim((string)setting($kind === 'privacy' ? 'privacy_text' : 'terms_text', ''));
+    if ($t !== '') {
+        return $t;
+    }
+    return $kind === 'privacy'
+        ? "Jalon Solar Energy collects your name, mobile number, address and product details to process orders, register warranties and provide service. Warranty registrations include an installation video recorded by your installer, which is used only to verify the installation.\n\nWe send order, warranty and service updates on WhatsApp / SMS to the number you provide. We do not sell your data. You can ask us to delete your account by writing to " . setting('company_email') . '.'
+        : "Prices include GST unless stated. Delivery charges depend on pincode. Warranty is as per company warranty policy and starts from the verified installation date. Warranty registration requires the mandatory installation checklist (ACDB, DCDB, voltage protector, DC MCB on battery, earthing kit) and an installation video of at least 1 minute.";
+}

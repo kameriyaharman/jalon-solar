@@ -239,7 +239,8 @@ $router->get('/admin/dealers', function () {
         FROM dealers d WHERE d.status IN ('active','blocked') ORDER BY regs DESC, d.business_name", [$m0, $m0, $m0]);
     $sel = !empty($_GET['id']) ? DB::one('SELECT * FROM dealers WHERE id = ?', [(int)$_GET['id']]) : ($rows[0] ?? null);
     $installers = $sel ? DB::all("SELECT u.*, (SELECT COUNT(*) FROM warranty_registrations w WHERE w.installer_id = u.id) regs, (SELECT COUNT(*) FROM warranty_registrations w WHERE w.installer_id = u.id AND w.status='invalid') inv FROM users u WHERE u.dealer_id = ? ORDER BY u.role, u.name", [$sel['id']]) : [];
-    view('admin/dealers', compact('rows', 'sel', 'installers') + ['title' => 'Dealers & installers', 'topRight' => '<a class="btn pri" href="#add" onclick="document.getElementById(\'addType\').focus()">+ Add dealer</a>'], 'admin/layout');
+    $independent = DB::all("SELECT u.*, (SELECT COUNT(*) FROM warranty_registrations w WHERE w.installer_id = u.id) regs, (SELECT COUNT(*) FROM warranty_registrations w WHERE w.installer_id = u.id AND w.status='invalid') inv FROM users u WHERE u.role = 'installer' AND u.dealer_id IS NULL ORDER BY u.created_at DESC LIMIT 100");
+    view('admin/dealers', compact('rows', 'sel', 'installers', 'independent') + ['title' => 'Dealers & installers', 'topRight' => '<a class="btn pri" href="#add" onclick="document.getElementById(\'addType\').focus()">+ Add dealer</a>'], 'admin/layout');
 });
 
 $router->post('/admin/dealers/add', function () {
@@ -257,6 +258,12 @@ $router->post('/admin/dealers/add', function () {
         flash('A login with this mobile number already exists', 'err');
         redirect('/admin/dealers');
     }
+    $pw = (string)($_POST['password'] ?? '');
+    if ($pw !== '' && strlen($pw) < 6) {
+        flash('Password must be at least 6 characters', 'err');
+        redirect('/admin/dealers');
+    }
+    $pwHash = $pw !== '' ? password_hash($pw, PASSWORD_DEFAULT) : null;
     if ($type === 'dealer') {
         $did = DB::insert('dealers', ['business_name' => $name, 'owner_name' => trim($_POST['owner'] ?? '') ?: null, 'place' => trim($_POST['place'] ?? '') ?: null, 'city' => trim($_POST['place'] ?? '') ?: null, 'pincode' => trim($_POST['pincode'] ?? '') ?: null, 'whatsapp' => $mobile, 'gstin' => strtoupper(trim($_POST['gstin'] ?? '')) ?: null, 'lang' => $lang, 'status' => 'active']);
         $existing = DB::one('SELECT id FROM users WHERE mobile = ?', [$mobile]);
@@ -275,6 +282,9 @@ $router->post('/admin/dealers/add', function () {
             DB::insert('users', ['role' => 'installer', 'name' => $name, 'mobile' => $mobile, 'dealer_id' => $did, 'city' => $_POST['place'] ?? null, 'pincode' => $_POST['pincode'] ?? null, 'lang' => $lang]);
         }
         $redirect = '/admin/dealers' . ($did ? '?id=' . $did : '');
+    }
+    if ($pwHash) {
+        DB::run('UPDATE users SET password_hash = ? WHERE mobile = ?', [$pwHash, $mobile]);
     }
     if (!empty($_POST['send_link'])) {
         WhatsApp::sendBilingual(null, $mobile, $name, $type === 'dealer' ? 'dealer' : 'installer', 'app_link', ['name' => $name, 'mobile' => $mobile, 'app_link' => config('app_download_url') ?: url('/app')], null, $lang);
@@ -303,6 +313,21 @@ $router->post('/admin/users/{id}/toggle', function ($id) {
     DB::run("UPDATE users SET status = IF(status='active','blocked','active') WHERE id = ?", [(int)$id]);
     DB::run('DELETE FROM api_tokens WHERE user_id = ? AND (SELECT status FROM users WHERE id = ?) = "blocked"', [(int)$id, (int)$id]);
     flash('Login updated');
+    redirect($_SERVER['HTTP_REFERER'] ?? '/admin/dealers');
+});
+
+$router->post('/admin/users/{id}/password', function ($id) {
+    Auth::requireStaff(['admin']);
+    csrf_check();
+    $pw = (string)($_POST['password'] ?? '');
+    $u = DB::one('SELECT id, role FROM users WHERE id = ?', [(int)$id]);
+    if (!$u || in_array($u['role'], ['admin', 'verifier'], true) || strlen($pw) < 6) {
+        flash('Password must be at least 6 characters', 'err');
+    } else {
+        DB::run('UPDATE users SET password_hash = ? WHERE id = ?', [password_hash($pw, PASSWORD_DEFAULT), (int)$id]);
+        DB::run('DELETE FROM api_tokens WHERE user_id = ?', [(int)$id]);
+        flash('App password updated');
+    }
     redirect($_SERVER['HTTP_REFERER'] ?? '/admin/dealers');
 });
 

@@ -16,16 +16,14 @@
     <div id="dealerPick" style="display:none"><label>Dealer (installer works under)</label><select class="f" name="dealer_id"><option value="">— independent —</option><?php foreach ($rows as $d): ?><option value="<?= $d['id'] ?>" <?= ($sel['id'] ?? 0) == $d['id'] ? 'selected' : '' ?>><?= e($d['business_name']) ?></option><?php endforeach ?></select></div>
     <div class="grid g2"><div><label>Place</label><input class="f" name="place" placeholder="City / area"></div><div><label>Pin code</label><input class="f" name="pincode" maxlength="6"></div></div>
     <div class="grid g2"><div><label>WhatsApp no. (login mobile)</label><input class="f" name="whatsapp" required placeholder="+91"></div><div><label>Preferred language</label><select class="f" name="lang"><option value="hi">हिंदी</option><option value="en">English</option></select></div></div>
+    <label>App login password (min 6 — share it with the dealer / installer)</label><input class="f" name="password" minlength="6" placeholder="e.g. Jalon@123">
     <label style="color:var(--ink)"><input type="checkbox" name="send_link" value="1" checked> Send app link on WhatsApp</label>
     <button class="btn pri" style="margin-top:10px">Create &amp; send app link on WhatsApp</button>
   </form>
 
   <?php if ($sel): ?>
   <div class="card"><div class="row sb"><h3><?= e($sel['business_name']) ?> — logins</h3><span class="pill p-<?= e($sel['status']) ?>"><?= e($sel['status']) ?></span></div>
-    <?php foreach ($installers as $i): ?><div class="chk"><span><?= $i['role'] === 'dealer' ? '🏪' : '🔧' ?> <b><?= e($i['name']) ?></b> <span class="small mut"><?= e($i['mobile']) ?> · <?= e($i['role']) ?></span></span>
-      <span class="row"><span class="small"><?= (int)$i['regs'] ?> regs · <?= (int)$i['inv'] ?> invalid</span>
-        <form method="post" action="/admin/users/<?= $i['id'] ?>/applink"><?= csrf_field() ?><button class="btn sm" title="Send app link">💬</button></form>
-        <form method="post" action="/admin/users/<?= $i['id'] ?>/toggle"><?= csrf_field() ?><button class="btn sm"><?= $i['status'] === 'active' ? 'Block' : 'Unblock' ?></button></form></span></div><?php endforeach ?>
+    <?php foreach ($installers as $i): include __DIR__ . '/_loginrow.php'; endforeach ?>
     <?php if (!$installers): ?><div class="small mut">No logins yet.</div><?php endif ?>
     <p class="small mut">Jis dealer / installer ke invalid zyada hon, unhe training ya warning.</p>
     <details><summary class="btn sm">Edit dealer</summary>
@@ -46,5 +44,11 @@
 <div class="card" id="ledger"><div class="row sb"><h3>Ledger — <?= e($sel['business_name']) ?></h3><b>Outstanding <?= money($out) ?></b></div>
   <div class="grid g2"><table class="t"><tr><th>Date</th><th>Type</th><th>Ref</th><th>Amount</th></tr><?php foreach ($ledger as $l): ?><tr><td><?= fmt_date($l['entry_date'], 'd M y') ?></td><td><?= e(str_replace('_', ' ', $l['type'])) ?></td><td><?= e($l['ref']) ?></td><td><?= money($l['amount']) ?></td></tr><?php endforeach ?></table>
   <form class="form" method="post" action="/admin/dealers/<?= $sel['id'] ?>/ledger"><?= csrf_field() ?><div class="grid g2"><div><label>Type</label><select class="f" name="type"><option value="invoice">Invoice</option><option value="payment">Payment</option><option value="credit_note">Credit note</option><option value="opening">Opening balance</option></select></div><div><label>Date</label><input class="f" type="date" name="entry_date" value="<?= date('Y-m-d') ?>"></div><div><label>Ref / invoice no.</label><input class="f" name="ref"></div><div><label>Amount (₹)</label><input class="f" name="amount" type="number" step="0.01" required></div></div><label>Note</label><input class="f" name="note"><button class="btn pri sm" style="margin-top:8px">Add entry</button></form></div>
+</div>
+<?php endif ?>
+<?php if (!empty($independent)): ?>
+<div class="card"><h3>Self-registered / independent installers</h3>
+  <?php foreach ($independent as $i): include __DIR__ . '/_loginrow.php'; endforeach ?>
+  <p class="small mut">App se khud register kiye installers. Galat ho to Block karein.</p>
 </div>
 <?php endif ?>

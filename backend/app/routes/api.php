@@ -112,6 +112,57 @@ $router->post('/api/auth/otp', function () {
     api_ok(['message' => 'OTP sent to ' . mask_mobile($m), 'resend_in' => 30, 'dev_otp' => $r['dev_otp']]);
 });
 
+// ---- mobile + password login (app). OTP endpoints stay for the website.
+$router->post('/api/auth/login', function () {
+    $m = clean_mobile((string)in('mobile'));
+    $pass = (string)in('password', '');
+    if (!valid_mobile($m) || $pass === '') api_error('Mobile number aur password dono daalein / Enter mobile number and password');
+    if ((int)DB::val('SELECT COUNT(*) FROM login_attempts WHERE mobile = ? AND created_at > NOW() - INTERVAL 15 MINUTE', [$m]) >= 8) {
+        api_error('Bahut baar galat password. 15 minute baad try karein / Too many wrong attempts, try again in 15 minutes', 429);
+    }
+    $u = DB::one('SELECT * FROM users WHERE mobile = ?', [$m]);
+    if (!$u || empty($u['password_hash'])) {
+        if ($u) api_error('Is number ka password set nahi hai. Head office (' . setting('toll_free') . ') se password lein / No password set for this number — contact head office', 401);
+        api_error('Yeh number registered nahi hai. Pehle Register karein / This number is not registered — please register', 404);
+    }
+    if (!password_verify($pass, $u['password_hash'])) {
+        DB::insert('login_attempts', ['mobile' => $m, 'ip' => $_SERVER['REMOTE_ADDR'] ?? null]);
+        api_error('Galat password / Wrong password', 401);
+    }
+    if ($u['status'] !== 'active') api_error('This account is blocked. Please call ' . setting('toll_free'), 403);
+    DB::run('DELETE FROM login_attempts WHERE mobile = ?', [$m]);
+    $token = Auth::issueToken((int)$u['id'], (string)in('device', 'app'));
+    api_ok(['token' => $token, 'user' => Auth::publicUser($u)]);
+});
+
+$router->post('/api/auth/register', function () {
+    $m = clean_mobile((string)in('mobile'));
+    $name = trim((string)in('name', ''));
+    $pass = (string)in('password', '');
+    $role = in_array(in('role'), ['installer', 'dealer', 'customer'], true) ? in('role') : 'customer';
+    if (mb_strlen($name) < 2) api_error('Apna naam daalein / Enter your name');
+    if (!valid_mobile($m)) api_error('10 ank ka mobile number daalein / Enter a valid 10-digit mobile number');
+    if (strlen($pass) < 6) api_error('Password kam se kam 6 akshar ka ho / Password must be at least 6 characters');
+    if (DB::val('SELECT id FROM users WHERE mobile = ?', [$m])) api_error('Yeh number pehle se registered hai. Login karein / This number is already registered — please log in', 409);
+    $did = null;
+    if ($role === 'dealer') {
+        $firm = trim((string)in('business_name', '')) ?: $name;
+        $did = DB::insert('dealers', ['business_name' => $firm, 'owner_name' => $name, 'place' => trim((string)in('city', '')) ?: null, 'city' => trim((string)in('city', '')) ?: null,
+            'pincode' => trim((string)in('pincode', '')) ?: null, 'whatsapp' => $m, 'lang' => in('lang') === 'en' ? 'en' : 'hi', 'status' => 'active']);
+    }
+    $id = DB::insert('users', ['role' => $role, 'name' => $name, 'mobile' => $m, 'password_hash' => password_hash($pass, PASSWORD_DEFAULT), 'dealer_id' => $did,
+        'city' => trim((string)in('city', '')) ?: null, 'pincode' => trim((string)in('pincode', '')) ?: null, 'lang' => in('lang') === 'en' ? 'en' : 'hi']);
+    $u = DB::one('SELECT * FROM users WHERE id = ?', [$id]);
+    $token = Auth::issueToken((int)$id, (string)in('device', 'app'));
+    api_ok(['token' => $token, 'user' => Auth::publicUser($u), 'is_new' => true]);
+});
+
+// Terms & privacy text, editable in CRM → Settings.
+$router->get('/api/pages/{kind}', function ($kind) {
+    $kind = $kind === 'privacy' ? 'privacy' : 'terms';
+    api_ok(['kind' => $kind, 'title' => $kind === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions', 'text' => legal_text($kind)]);
+});
+
 $router->post('/api/auth/verify', function () {
     $m = clean_mobile((string)in('mobile'));
     if (!Otp::verify($m, (string)in('otp'))) api_error('Wrong or expired OTP', 401);

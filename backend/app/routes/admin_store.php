@@ -166,7 +166,7 @@ $router->post('/admin/settings', function () {
     Auth::requireStaff(['admin']);
     csrf_check();
     $allowed = ['company_name', 'company_address', 'toll_free', 'tech_support', 'sales_phones', 'company_email', 'company_whatsapp', 'company_gstin', 'min_video_seconds', 'max_video_mb', 'block_unknown_serial',
-        'wa_provider', 'wa_token', 'wa_phone_number_id', 'wa_verify_token', 'wa_app_secret', 'wa_mode', 'wa_use_templates', 'wa_api_version', 'otp_dev_mode', 'test_otp', 'test_numbers', 'warranty_prefix_rules', 'warranty_sn_strict', 'otp_provider', 'wa_otp_template', 'msg91_authkey', 'msg91_template_id',
+        'wa_provider', 'wa_token', 'wa_phone_number_id', 'wa_verify_token', 'wa_app_secret', 'wa_mode', 'wa_use_templates', 'wa_api_version', 'otp_dev_mode', 'test_otp', 'test_numbers', 'warranty_prefix_rules', 'warranty_sn_strict', 'terms_text', 'privacy_text', 'otp_provider', 'wa_otp_template', 'msg91_authkey', 'msg91_template_id',
         'google_client_id', 'razorpay_key_id', 'razorpay_key_secret', 'delivery_free_above', 'delivery_charge', 'dealer_discount_pct'];
     foreach ($allowed as $k) {
         if (array_key_exists($k, $_POST)) {

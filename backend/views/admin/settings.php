@@ -4,6 +4,11 @@ $secret = fn($k) => !empty($s[$k]) ? '••••••' : '';
 $cb = fn($k, $d = '0') => '<input type="hidden" name="_has_' . $k . '" value="1"><input type="checkbox" name="' . $k . '" value="1" ' . ((($s[$k] ?? $d) === '1') ? 'checked' : '') . '>';
 ?>
 <form method="post" action="/admin/settings" class="form"><?= csrf_field() ?>
+<div class="card"><h3>Terms &amp; conditions / Privacy policy</h3>
+  <p class="small mut">Yeh text app ke login / register page ke link aur website (/terms, /privacy) par dikhta hai. Khali chhodne par default text dikhega. Paragraph ke beech ek khali line chhodein.</p>
+  <label>Terms &amp; conditions</label><textarea class="f" rows="8" name="terms_text"><?= e(legal_text('terms')) ?></textarea>
+  <label>Privacy policy</label><textarea class="f" rows="8" name="privacy_text"><?= e(legal_text('privacy')) ?></textarea>
+</div>
 <div class="grid g2">
   <div class="card"><h3>Company</h3>
     <label>Company name</label><input class="f" name="company_name" value="<?= $v('company_name') ?>">
