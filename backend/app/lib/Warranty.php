@@ -24,9 +24,9 @@ final class Warranty
         return strtoupper(preg_replace('/\s+/', '', trim($sn)));
     }
 
-    public const DEFAULT_SN_RULES = 'JSEHBD1248:60, JSEHBD6548:60, JSEHBD5524:60, JSEHDD5524:60, JSEHBD4224:60, JSEHBD3324:60, JSEHBD2512:60, JSEHBDIP6048:60, JSEINV1248:24, JSEINV6548:24, JSEINV5524:24, JSEINV4224:24, JSEINV3324:24, JSEINV2512:24, JSEINVP6548:24, JSEINVP1248:24, JSEINVIP6048:24, JSESD10:12, JSESD15:12, JSESD25:12, JSESD40:12, JSESD50:12, JSESD100:12';
+    public const DEFAULT_SN_RULES = 'JSEHBD1248:60, JSEHBD6548:60, JSEHBD5524:60, JSEHDD5524:60, JSEHBD4224:60, JSEHBD3324:60, JSEHBD2512:60, JSEHBDIP6048:60, JSEHBDP1248:60, JSEHBDP6548:60, JSEINV1248:24, JSEINV6548:24, JSEINV5524:24, JSEINV4224:24, JSEINV3324:24, JSEINV2512:24, JSEINVP6548:24, JSEINVP1248:24, JSEINVIP6048:24, JSESD10:12, JSESD15:12, JSESD25:12, JSESD30:12, JSESD40:12, JSESD50:12, JSESD100:12';
     /** Earlier defaults — migrate replaces these with the current list. */
-    public const OLD_SN_RULES = ['JSEHBD:60,JSEINV:24,JSESD:12', 'JSEHBD1248:60,JSEHBD6548:60,JSEHBD5524:60,JSEHDD5524:60,JSEHBD4224:60,JSEHBD3324:60,JSEHBD2512:60,JSEINV1248:24,JSEINV6548:24,JSEINV5524:24,JSEINV4224:24,JSEINV3324:24,JSEINV2512:24,JSEINVP6548:24,JSEINVP1248:24,JSEHDDIP6048:60,JSEINVIP6048:24'];
+    public const OLD_SN_RULES = ['JSEHBD:60,JSEINV:24,JSESD:12', 'JSEHBD1248:60,JSEHBD6548:60,JSEHBD5524:60,JSEHDD5524:60,JSEHBD4224:60,JSEHBD3324:60,JSEHBD2512:60,JSEHBDIP6048:60,JSEINV1248:24,JSEINV6548:24,JSEINV5524:24,JSEINV4224:24,JSEINV3324:24,JSEINV2512:24,JSEINVP6548:24,JSEINVP1248:24,JSEINVIP6048:24,JSESD10:12,JSESD15:12,JSESD25:12,JSESD40:12,JSESD50:12,JSESD100:12', 'JSEHBD1248:60,JSEHBD6548:60,JSEHBD5524:60,JSEHDD5524:60,JSEHBD4224:60,JSEHBD3324:60,JSEHBD2512:60,JSEINV1248:24,JSEINV6548:24,JSEINV5524:24,JSEINV4224:24,JSEINV3324:24,JSEINV2512:24,JSEINVP6548:24,JSEINVP1248:24,JSEHDDIP6048:60,JSEINVIP6048:24'];
 
     /**
      * Allowed S.N. model codes and their warranty months (client list, editable in CRM → Settings).
@@ -56,7 +56,7 @@ final class Warranty
 
     /** JSESD solar drive: code → HP and drive rating (client list). */
     public const SOLAR_DRIVES = [
-        '10' => ['10 HP', '5.5G / 7.5P'], '15' => ['15 HP', '7.5G / 11P'], '25' => ['25 HP', '15G / 18.5P'],
+        '10' => ['10 HP', '5.5G / 7.5P'], '15' => ['15 HP', '7.5G / 11P'], '25' => ['25 HP', '15G / 18.5P'], '30' => ['30 HP', ''],
         '40' => ['40 HP', '22G / 30P'], '50' => ['50 HP', '30G / 37P'], '100' => ['100 HP', '55G / 75P'],
     ];
 
@@ -75,8 +75,8 @@ final class Warranty
             $out['volt'] = (int)$m[3] . 'V';
             $ip = str_ends_with($series, 'IP');
             $base = $ip ? substr($series, 0, -2) : $series;
-            // Client: every inverter code (HBD, HDD, INV) is "Jalon Solar Hybrid Inverter"; INVP adds "Parallel", IP codes add "IP65".
-            $out['item_name'] = 'Jalon Solar Hybrid Inverter' . ($base === 'INVP' ? ' Parallel' : '') . ($ip ? ' IP65' : '');
+            // Client: every inverter code (HBD, HDD, INV) is "Jalon Solar Hybrid Inverter"; INVP / HBDP add "Parallel", IP codes add "IP65".
+            $out['item_name'] = 'Jalon Solar Hybrid Inverter' . (in_array($base, ['INVP', 'HBDP'], true) ? ' Parallel' : '') . ($ip ? ' IP65' : '');
         }
         return $out;
     }
