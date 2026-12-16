@@ -257,47 +257,6 @@ function legal_text(string $kind): string
     if ($t !== '') {
         return $t;
     }
-    return $kind === 'privacy'
-        ? 'COMPANY POLICY
-
-IMPORTANT (IP21): Install indoor, in a dry place only. Do not keep a water bottle or cloth on top.
-
-HOW TO CLAIM WARRANTY
-1. Customer sends a video of the serial number and the fault.
-2. Company engineer checks the video and tells if it is in warranty.
-3. If in warranty, customer sends the machine to the service centre.
-4. Transport both ways is paid by the customer.
-5. Repair takes 7 to 30 days. Only parts are free. Service and transport charges are paid by the customer.
-
-YOUR DATA
-We use your name, mobile number, address and product details only for warranty and service. We do not sell your data.
-
-All disputes are subject to Amroha jurisdiction only.'
-        : 'WARRANTY TERMS
-
-WHAT IS COVERED
-• PCB burnt on its own
-• MPPT board failure
-• IGBT failure on its own
-• Cooling fan stopped on its own
-
-WHAT IS NOT COVERED
-• Battery failure
-• Broken display
-• Body rust
-• Burnt wires
-
-WARRANTY IS VOID IF ANY ONE OF THESE HAPPENS
-1. Water damage: this inverter is IP21, for indoor dry place only. No warranty if water, rain, moisture, roof leak or bathroom water goes inside.
-2. Seal broken: customer or local mechanic opened the inverter.
-3. Wrong wiring: AC / DC reversed, no earthing, or no ACDB / DCDB box installed.
-4. Damage from lightning, surge or high voltage.
-5. Damage from rat, lizard or insect inside.
-6. Overload: running more load than the inverter capacity.
-7. Wrong battery voltage used.
-8. Kept in a dusty or damp place (near bathroom, kitchen or open area).
-9. No voltage protector / no stabilizer / no lightning arrester.
-10. No bill or no warranty card, or serial number erased.
-
-All disputes are subject to Amroha jurisdiction only.';
+    // Default text lives in app/legal/*.txt (client's warranty terms and company policy).
+    return trim((string)@file_get_contents(APP_ROOT . '/app/legal/' . ($kind === 'privacy' ? 'policy' : 'terms') . '.txt'));
 }

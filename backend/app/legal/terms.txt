@@ -1,0 +1,43 @@
+TERMS AND CONDITIONS OF LIMITED PRODUCT WARRANTY
+
+1. DEFINITIONS AND INTERPRETATION
+1.1 In these Terms and Conditions, unless the context otherwise requires, the following expressions shall have the meanings assigned to them hereunder: (a) "Company" means Jalon Solar Energy, its proprietors, successors, authorised representatives and permitted assigns; (b) "Customer" means the original purchaser and end user of the Product, together with any person claiming by, through or under such purchaser; (c) "Product" means the solar inverter, hybrid inverter, solar drive or any other equipment manufactured, marketed or supplied by the Company and bearing a valid Serial Number; (d) "Serial Number" means the unique identification number affixed to the Product by the Company at the time of manufacture; (e) "Warranty Period" means the period of warranty applicable to the Product as determined by the Company on the basis of the model code contained in the Serial Number, commencing from the date of verified installation; (f) "Warranty Card" means the E-Warranty Card issued by the Company upon successful verification of the installation; and (g) "Defect" means a failure of a covered component which arises on its own during normal use and which is not attributable to any of the exclusions set out herein.
+1.2 Words importing the singular shall include the plural and vice versa. Headings are for convenience only and shall not affect the interpretation of these Terms and Conditions.
+1.3 These Terms and Conditions shall be read together with the Company Policy, and both documents shall together constitute the entire understanding between the Company and the Customer in relation to the warranty of the Product.
+
+2. SCOPE OF LIMITED WARRANTY
+2.1 Subject always to the terms, conditions, limitations and exclusions contained herein, the Company warrants to the Customer that the following components of the Product shall be repaired or replaced, at the sole discretion of the Company, in the event of a Defect occurring during the Warranty Period: (a) the printed circuit board (PCB), where the same has burnt on its own; (b) the MPPT board, in the event of its failure; (c) the IGBT, where the failure has occurred on its own; and (d) the cooling fan, where the same has stopped functioning on its own.
+2.2 The warranty set out in Clause 2.1 is limited strictly to the components expressly mentioned therein, and nothing contained in these Terms and Conditions shall be construed as extending the warranty to any other component, part, accessory or consequence, whether direct or indirect.
+
+3. EXCLUSIONS FROM WARRANTY
+3.1 Without prejudice to the generality of Clause 2.2, the following are expressly excluded from the scope of the warranty and shall not be covered under any circumstances whatsoever: (a) failure of the battery; (b) broken display; (c) rust on the body of the Product; and (d) burnt wires.
+3.2 For the avoidance of doubt, it is hereby clarified that the items listed in Clause 3.1 are not covered even where they occur during the Warranty Period.
+
+4. VOIDANCE OF WARRANTY
+4.1 The warranty shall stand void, and the Company shall have no obligation whatsoever under these Terms and Conditions, if any one or more of the following events, conditions or circumstances occurs, exists or is found to have occurred or existed, whether before, during or after installation:
+(1) Water damage: The Product is rated IP21 and is intended for installation at an indoor and dry place only. Any entry of water, rain, moisture, roof leakage or bathroom water into the Product shall render the warranty void.
+(2) Seal broken: Where the Product has been opened by the Customer or by any local mechanic or other unauthorised person, or where the seal of the Product is found broken, the warranty shall be void.
+(3) Wrong wiring: Where the AC / DC connections have been reversed, where there is no earthing, or where no ACDB or DCDB box has been installed, the warranty shall be void.
+(4) Lightning or high voltage: Where the Product has suffered damage due to lightning, surge or high voltage, the warranty shall be void.
+(5) Rat, lizard or insect: Where the Product has suffered damage due to rat, lizard or insect inside the Product, the warranty shall be void.
+(6) Overload: Where the Product has been operated with a running load more than its rated capacity, the warranty shall be void.
+(7) Wrong battery: Where a battery of wrong voltage has been used with the Product, the warranty shall be void.
+(8) Dust or damp place: Where the Product has been kept near a bathroom, kitchen, open area or any dusty or damp place, the warranty shall be void.
+(9) No protection: Where no voltage protector, no stabilizer or no lightning arrester has been used with the Product, the warranty shall be void.
+(10) No bill or no card: Where the original bill and the Warranty Card are not both produced, or where the Serial Number has been erased, the warranty shall be void.
+4.2 Each of the events set out in Clause 4.1 is independent and several, and the occurrence of any single event shall by itself be sufficient to render the warranty void, irrespective of whether any other event has occurred.
+4.3 It is reiterated that the Product is rated IP21 and is to be installed only at an indoor and dry place, and that the use of a voltage protector or stabilizer, an ACDB / DCDB box, proper earthing and a battery of correct voltage is a condition of the warranty.
+
+5. CONDITIONS PRECEDENT
+5.1 The warranty shall come into effect only upon registration of the Product by an installer or dealer through the Company's E-Warranty application, completion of the mandatory installation checklist, submission of an installation video of not less than one (1) minute, and verification of the same by the Company.
+5.2 The Warranty Period shall be determined solely on the basis of the model code contained in the Serial Number, and only such Serial Numbers as are recognised by the Company shall be eligible for warranty registration.
+
+6. CHARGES
+6.1 Service charges and transport charges shall be borne by the Customer in accordance with the Company Policy.
+
+7. GOVERNING LAW AND JURISDICTION
+7.1 These Terms and Conditions shall be governed by and construed in accordance with the laws of India.
+7.2 All disputes, differences or claims arising out of or in connection with these Terms and Conditions, the Product or the warranty shall be subject to the exclusive jurisdiction of the courts at Amroha only, and the Customer hereby submits to such jurisdiction.
+
+8. ACCEPTANCE
+8.1 By continuing to use the Company's application, registering the Product, or claiming the warranty, the Customer shall be deemed to have read, understood and accepted these Terms and Conditions in their entirety.
