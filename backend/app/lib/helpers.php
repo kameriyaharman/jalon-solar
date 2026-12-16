@@ -272,7 +272,7 @@ HOW TO CLAIM WARRANTY
 YOUR DATA
 We use your name, mobile number, address and product details only for warranty and service. We do not sell your data.
 
-All disputes are subject to Ambala jurisdiction only.'
+All disputes are subject to Amroha jurisdiction only.'
         : 'WARRANTY TERMS
 
 WHAT IS COVERED
@@ -299,5 +299,5 @@ WARRANTY IS VOID IF ANY ONE OF THESE HAPPENS
 9. No voltage protector / no stabilizer / no lightning arrester.
 10. No bill or no warranty card, or serial number erased.
 
-All disputes are subject to Ambala jurisdiction only.';
+All disputes are subject to Amroha jurisdiction only.';
 }

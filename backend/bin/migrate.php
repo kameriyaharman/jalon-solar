@@ -56,6 +56,7 @@ if (DB::pdo()->exec("UPDATE settings SET value = " . DB::pdo()->quote(Warranty::
 DB::run("UPDATE settings SET value = '919286800954' WHERE `key` = 'company_whatsapp' AND value = '919286800955'");
 // Client's warranty terms / company policy (16 Dec): drop the first placeholder texts if an admin save stored them.
 DB::run("UPDATE settings SET value = '' WHERE (`key` = 'terms_text' AND value LIKE 'Prices include GST unless stated%') OR (`key` = 'privacy_text' AND value LIKE 'Jalon Solar Energy collects your name%')");
+DB::run("UPDATE settings SET value = REPLACE(value, 'Ambala jurisdiction', 'Amroha jurisdiction') WHERE `key` IN ('terms_text', 'privacy_text')");
 // Password login (Dec 2026): give the client's test numbers a known password so testers can log in.
 $testPw = (string)setting('test_password', 'Jalon@123');
 foreach (array_filter(array_map('clean_mobile', explode(',', (string)setting('test_numbers', '')))) as $tn) {

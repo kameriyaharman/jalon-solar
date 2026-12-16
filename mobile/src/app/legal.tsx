@@ -19,8 +19,9 @@ export default function Legal() {
       {!page && !err && <ActivityIndicator color={C.g700} style={{ marginTop: 40 }} />}
       {err ? <Text style={{ color: C.red }}>{err}</Text> : null}
       {page && <>
-        <Text style={{ fontSize: 22, fontWeight: '900', color: C.g800, marginBottom: 12 }}>{page.title}</Text>
-        <Text style={{ fontSize: 15, lineHeight: 23, color: C.ink }}>{page.text}</Text>
+        <Text style={{ fontSize: 14, fontWeight: '800', color: C.g800, marginBottom: 8 }}>{page.title}</Text>
+        {/* Client wants this as fine print (very small text). */}
+        <Text style={{ fontSize: 9, lineHeight: 13, color: C.ink }}>{page.text}</Text>
       </>}
     </Screen>
   );
