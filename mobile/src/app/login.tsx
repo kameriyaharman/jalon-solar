@@ -98,11 +98,11 @@ export default function Login() {
         {!reg && <Mut style={{ marginTop: 10, textAlign: 'center' }}>{L('पासवर्ड भूल गए? हेड ऑफिस को कॉल करें।', 'Forgot password? Call head office.')}</Mut>}
 
         <Text style={{ marginTop: 18, color: C.ink, lineHeight: 21 }}>
-          By continuing, you agree to Jalon Solar's 
+          {"By continuing, you agree to Jalon Solar's "}
           <Text style={{ color: '#1d4ed8', textDecorationLine: 'underline' }} onPress={() => router.push({ pathname: '/legal', params: { kind: 'terms' } })}>Terms & Conditions</Text>
-           and 
+          {' and '}
           <Text style={{ color: '#1d4ed8', textDecorationLine: 'underline' }} onPress={() => router.push({ pathname: '/legal', params: { kind: 'privacy' } })}>Privacy Policy</Text>
-          .
+          {'.'}
         </Text>
       </Screen>
     </KeyboardAvoidingView>
