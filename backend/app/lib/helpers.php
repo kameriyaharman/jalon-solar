@@ -258,6 +258,46 @@ function legal_text(string $kind): string
         return $t;
     }
     return $kind === 'privacy'
-        ? "Jalon Solar Energy collects your name, mobile number, address and product details to process orders, register warranties and provide service. Warranty registrations include an installation video recorded by your installer, which is used only to verify the installation.\n\nWe send order, warranty and service updates on WhatsApp / SMS to the number you provide. We do not sell your data. You can ask us to delete your account by writing to " . setting('company_email') . '.'
-        : "Prices include GST unless stated. Delivery charges depend on pincode. Warranty is as per company warranty policy and starts from the verified installation date. Warranty registration requires the mandatory installation checklist (ACDB, DCDB, voltage protector, DC MCB on battery, earthing kit) and an installation video of at least 1 minute.";
+        ? 'COMPANY POLICY
+
+IMPORTANT (IP21): Install indoor, in a dry place only. Do not keep a water bottle or cloth on top.
+
+HOW TO CLAIM WARRANTY
+1. Customer sends a video of the serial number and the fault.
+2. Company engineer checks the video and tells if it is in warranty.
+3. If in warranty, customer sends the machine to the service centre.
+4. Transport both ways is paid by the customer.
+5. Repair takes 7 to 30 days. Only parts are free. Service and transport charges are paid by the customer.
+
+YOUR DATA
+We use your name, mobile number, address and product details only for warranty and service. We do not sell your data.
+
+All disputes are subject to Ambala jurisdiction only.'
+        : 'WARRANTY TERMS
+
+WHAT IS COVERED
+• PCB burnt on its own
+• MPPT board failure
+• IGBT failure on its own
+• Cooling fan stopped on its own
+
+WHAT IS NOT COVERED
+• Battery failure
+• Broken display
+• Body rust
+• Burnt wires
+
+WARRANTY IS VOID IF ANY ONE OF THESE HAPPENS
+1. Water damage: this inverter is IP21, for indoor dry place only. No warranty if water, rain, moisture, roof leak or bathroom water goes inside.
+2. Seal broken: customer or local mechanic opened the inverter.
+3. Wrong wiring: AC / DC reversed, no earthing, or no ACDB / DCDB box installed.
+4. Damage from lightning, surge or high voltage.
+5. Damage from rat, lizard or insect inside.
+6. Overload: running more load than the inverter capacity.
+7. Wrong battery voltage used.
+8. Kept in a dusty or damp place (near bathroom, kitchen or open area).
+9. No voltage protector / no stabilizer / no lightning arrester.
+10. No bill or no warranty card, or serial number erased.
+
+All disputes are subject to Ambala jurisdiction only.';
 }
