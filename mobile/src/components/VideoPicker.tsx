@@ -74,7 +74,6 @@ export function VideoUploader({ onUploaded }: { onUploaded: (uploadId: string | 
           <Row style={{ marginTop: 10 }}>
             {state === 'paused' && <Btn small title={t('retry')} onPress={() => start(video, uploadId)} />}
             {state === 'uploading' && <Btn small kind="outline" title="⏸" onPress={() => { stop.current = true; }} />}
-            {state !== 'uploading' && <Btn small kind="ghost" title={lang === 'hi' ? 'दूसरा वीडियो' : 'Change video'} onPress={() => { setVideo(null); setState('idle'); onUploaded(null, null); }} />}
           </Row>
         </Card>
       )}
