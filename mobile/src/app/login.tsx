@@ -62,7 +62,7 @@ export default function Login() {
         <Row style={{ backgroundColor: '#fff', borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 4, marginBottom: 6 }}>
           {(['login', 'register'] as const).map(k => (
             <Pressable key={k} onPress={() => setMode(k)} style={{ flex: 1, paddingVertical: 11, borderRadius: 10, alignItems: 'center', backgroundColor: mode === k ? C.g800 : 'transparent' }}>
-              <Text style={{ fontWeight: '800', fontSize: 15, color: mode === k ? '#fff' : C.ink }}>{k === 'login' ? L('लॉगिन', 'Login') : L('रजिस्टर करें', 'Register')}</Text>
+              <Text style={{ fontWeight: '800', fontSize: 15, color: mode === k ? '#fff' : C.ink }}>{k === 'login' ? L('डिटेल भरें', 'Login') : L('रजिस्टर करें', 'Register')}</Text>
             </Pressable>
           ))}
         </Row>

@@ -36,7 +36,6 @@ export default function PartnerHome() {
         <View style={{ backgroundColor: '#fff', borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 }}><Text style={{ color: C.g800, fontSize: 18, fontWeight: '900' }}>✍  {lang === 'hi' ? 'S.N. नंबर डालें — शुरू करें' : 'Enter S.N. to start'}</Text></View>
         <Text style={{ color: '#d1fae5', marginTop: 10 }}>{lang === 'hi' ? 'S.N. → ग्राहक → जाँच → 5 चेक → 1 मिनट वीडियो → भेजें' : 'S.N. → customer → check → 5 checks → 1-min video → send'}</Text>
       </Card>
-      <Btn kind="outline" title={'＋ ' + t('new_reg') + (lang === 'hi' ? ' (भाषा चुनकर)' : ' (choose language)')} onPress={() => router.push('/warranty/new')} style={{ marginBottom: 12 }} />
       <Row style={{ gap: 8 }}>
         {[['pending', s.pending, C.amber], ['verified', s.verified, C.g700], ['invalid', s.invalid, C.red]].map(([k, v, col]) => (
           <Card key={k as string} style={{ flex: 1, alignItems: 'center', paddingVertical: 12 }} onPress={() => router.push({ pathname: '/(partner)/registrations', params: { status: k as string } })}>
