@@ -87,7 +87,7 @@ export default function NewWarranty() {
       {step === 1 && <>
         <H2>① {L('प्रोडक्ट की जानकारी', 'Product details')}</H2>
         <Field label={L('आइटम का S.N. (सीरियल नंबर)', 'Serial no. (S.N.)')} value={sn} onChangeText={v => { setSn(v.toUpperCase()); setLookup(null); }} autoCapitalize="characters" placeholder="JSEHBD1248-…  /  JSEINV…  /  JSESD…" onSubmitEditing={() => doLookup()} autoFocus />
-        {!lookup && <Btn title={t('check_sn')} onPress={() => doLookup()} loading={busy} disabled={!sn.trim()} />}
+        {!lookup && <Btn title={L('क्लिक करें', 'Click')} onPress={() => doLookup()} loading={busy} disabled={!sn.trim()} />}
         {lookup && lookup.blocked && (
           <Card style={{ borderWidth: 2, borderColor: C.red, backgroundColor: C.redBg }}>
             <Text style={{ fontWeight: '800', fontSize: 16, color: C.red }}>✕ {lookup.message}</Text>
