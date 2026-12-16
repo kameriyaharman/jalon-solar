@@ -1,15 +1,16 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle, RefreshControl } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C } from '../lib/theme';
 
 export function Screen({ children, scroll = true, refreshing, onRefresh, style }: { children: React.ReactNode; scroll?: boolean; refreshing?: boolean; onRefresh?: () => void; style?: ViewStyle }) {
+  const insets = useSafeAreaInsets();
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top']}>
       {scroll ? (
-        <ScrollView contentContainerStyle={[{ padding: 16, paddingBottom: 40 }, style]} keyboardShouldPersistTaps="handled"
+        <ScrollView contentContainerStyle={[{ padding: 16, paddingBottom: 40 + insets.bottom }, style]} keyboardShouldPersistTaps="handled"
           refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} colors={[C.g700]} /> : undefined}>{children}</ScrollView>
-      ) : <View style={[{ flex: 1, padding: 16 }, style]}>{children}</View>}
+      ) : <View style={[{ flex: 1, padding: 16, paddingBottom: 16 + insets.bottom }, style]}>{children}</View>}
     </SafeAreaView>
   );
 }
