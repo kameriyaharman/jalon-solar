@@ -22,9 +22,9 @@ export function AccountCommon({ children }: { children?: React.ReactNode }) {
       </Card>
       <Card>
         <Text style={{ fontWeight: '700', marginBottom: 6 }}>{t('support')}</Text>
-        <Pressable onPress={() => Linking.openURL('tel:' + (co.toll_free || '18005704555').replace(/\s/g, ''))}><Text style={{ paddingVertical: 6 }}>☎ Toll free {co.toll_free}</Text></Pressable>
-        <Pressable onPress={() => Linking.openURL('tel:' + (co.tech_support || '').replace(/\s/g, ''))}><Text style={{ paddingVertical: 6 }}>🔧 Tech support {co.tech_support}</Text></Pressable>
-        <Pressable onPress={() => Linking.openURL('https://wa.me/' + (co.whatsapp || '919286800955'))}><Text style={{ paddingVertical: 6 }}>💬 WhatsApp</Text></Pressable>
+        <Pressable onPress={() => Linking.openURL('tel:' + (co.toll_free || '18005704555').replace(/\s/g, ''))}><Text style={{ paddingVertical: 6 }}>☎ {lang === 'hi' ? 'टोल फ्री नंबर' : 'Toll free number'} {co.toll_free}</Text></Pressable>
+        <Pressable onPress={() => Linking.openURL('tel:' + (co.tech_support || '').replace(/\s/g, ''))}><Text style={{ paddingVertical: 6 }}>🔧 {lang === 'hi' ? 'तकनीकी सहायता के लिए' : 'Technical support'} {co.tech_support}</Text></Pressable>
+        <Pressable onPress={() => Linking.openURL('https://wa.me/' + (co.whatsapp || '919286800955'))}><Text style={{ paddingVertical: 6 }}>💬 {lang === 'hi' ? 'व्हाट्सएप' : 'WhatsApp'}</Text></Pressable>
       </Card>
       <Btn kind="outline" title={'↩ ' + t('logout')} onPress={async () => { await signOut(); router.replace('/login'); }} />
     </>
