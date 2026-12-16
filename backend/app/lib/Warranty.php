@@ -14,7 +14,7 @@ final class Warranty
     public const CHECKS = [
         'chk_acdb' => ['ACDB box installed?', 'ACDB बॉक्स लगा हुआ है?'],
         'chk_dcdb' => ['DCDB box installed?', 'DCDB बॉक्स लगा हुआ है?'],
-        'chk_protector' => ['Voltage protector installed?', 'वोल्टेज प्रोटेक्टर लगा हुआ है?'],
+        'chk_protector' => ['Voltage protector or stabilizer installed?', 'वोल्टेज प्रोटेक्टर या स्टेबलाइज़र लगा हुआ है?'],
         'chk_dc_mcb' => ['DC MCB installed on battery?', 'बैटरी पर DC MCB लगा हुआ है?'],
         'chk_earthing' => ['Earthing kit installed?', 'अर्थिंग किट लगा हुआ है?'],
     ];

@@ -38,7 +38,7 @@ export default function NewWarranty() {
   const months = lookup?.product?.warranty_months;
   const checklist: { key: string; hi: string; en: string }[] = config?.checklist || [
     { key: 'chk_acdb', hi: 'ACDB बॉक्स लगा हुआ है?', en: 'ACDB box installed?' }, { key: 'chk_dcdb', hi: 'DCDB बॉक्स लगा हुआ है?', en: 'DCDB box installed?' },
-    { key: 'chk_protector', hi: 'वोल्टेज प्रोटेक्टर लगा हुआ है?', en: 'Voltage protector installed?' }, { key: 'chk_dc_mcb', hi: 'बैटरी पर DC MCB लगा हुआ है?', en: 'DC MCB installed on battery?' }, { key: 'chk_earthing', hi: 'अर्थिंग किट लगा हुआ है?', en: 'Earthing kit installed?' }];
+    { key: 'chk_protector', hi: 'वोल्टेज प्रोटेक्टर या स्टेबलाइज़र लगा हुआ है?', en: 'Voltage protector or stabilizer installed?' }, { key: 'chk_dc_mcb', hi: 'बैटरी पर DC MCB लगा हुआ है?', en: 'DC MCB installed on battery?' }, { key: 'chk_earthing', hi: 'अर्थिंग किट लगा हुआ है?', en: 'Earthing kit installed?' }];
 
   const doLookup = async (val = sn) => {
     const v = val.trim().toUpperCase();

@@ -44,7 +44,7 @@ final class WarrantyCard
         $logo = APP_ROOT . '/public/assets/img/logo.jpg';
         $row = fn($hi, $en, $v) => '<td class="lbl">' . e($hi) . ' / ' . e($en) . '<br><b>' . e($v) . '</b></td>';
         $ok = '<span style="font-family:dejavusans;color:#1f7a3a">✓</span>';
-        $checks = "ACDB $ok &nbsp; DCDB $ok &nbsp; Voltage protector $ok &nbsp; Battery DC MCB $ok &nbsp; Earthing kit $ok &nbsp;·&nbsp; Video verified";
+        $checks = "ACDB $ok &nbsp; DCDB $ok &nbsp; Voltage protector / stabilizer $ok &nbsp; Battery DC MCB $ok &nbsp; Earthing kit $ok &nbsp;·&nbsp; Video verified";
         if ($wr['source'] === 'customer') {
             $checks = 'Bill verified by Jalon Solar Energy';
         }
