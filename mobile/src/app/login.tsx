@@ -46,7 +46,7 @@ export default function Login() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior="height">
-      <Screen>
+      <Screen brand={false}>
         <Row style={{ justifyContent: 'space-between', marginBottom: 20 }}>
           <Image source={require('../../assets/icon.png')} style={{ width: 64, height: 64, borderRadius: 32 }} />
           <Row>
@@ -94,7 +94,7 @@ export default function Login() {
         </Row>
         {reg && <><Label>{L('पासवर्ड दोबारा डालें', 'Confirm password')}</Label><TextInput value={password2} onChangeText={setPassword2} secureTextEntry={!show} autoCapitalize="none" style={input} /></>}
 
-        <Btn title={reg ? L('रजिस्टर करें', 'Register') : L('लॉगिन करें', 'Login')} onPress={go} loading={busy} style={{ marginTop: 18 }} />
+        <Btn title={reg ? L('रजिस्टर करें', 'Register') : L('यहाँ क्लिक करें', 'Login')} onPress={go} loading={busy} style={{ marginTop: 18 }} />
         {!reg && <Mut style={{ marginTop: 10, textAlign: 'center' }}>{L('पासवर्ड भूल गए? हेड ऑफिस को कॉल करें।', 'Forgot password? Call head office.')}</Mut>}
 
         <Text style={{ marginTop: 18, color: C.ink, lineHeight: 21 }}>

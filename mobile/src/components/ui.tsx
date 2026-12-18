@@ -3,14 +3,18 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C } from '../lib/theme';
 
-export function Screen({ children, scroll = true, refreshing, onRefresh, style }: { children: React.ReactNode; scroll?: boolean; refreshing?: boolean; onRefresh?: () => void; style?: ViewStyle }) {
+/** Client: "JALON SOLAR ENERGY INDIA" at the top of every page. Pages with the big E-Warranty banner pass brand={false}. */
+function BrandBar() {
+  return <Text style={{ color: C.g800, fontWeight: '900', fontSize: 15, letterSpacing: 1.5, textAlign: 'center', marginBottom: 10 }}>JALON SOLAR ENERGY INDIA</Text>;
+}
+export function Screen({ children, scroll = true, refreshing, onRefresh, style, brand = true }: { children: React.ReactNode; scroll?: boolean; refreshing?: boolean; onRefresh?: () => void; style?: ViewStyle; brand?: boolean }) {
   const insets = useSafeAreaInsets();
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top']}>
       {scroll ? (
         <ScrollView contentContainerStyle={[{ padding: 16, paddingBottom: 40 + insets.bottom }, style]} keyboardShouldPersistTaps="handled"
-          refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} colors={[C.g700]} /> : undefined}>{children}</ScrollView>
-      ) : <View style={[{ flex: 1, padding: 16, paddingBottom: 16 + insets.bottom }, style]}>{children}</View>}
+          refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} colors={[C.g700]} /> : undefined}>{brand && <BrandBar />}{children}</ScrollView>
+      ) : <View style={[{ flex: 1, padding: 16, paddingBottom: 16 + insets.bottom }, style]}>{brand && <BrandBar />}{children}</View>}
     </SafeAreaView>
   );
 }

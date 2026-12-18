@@ -25,7 +25,7 @@ export default function RegisterDevice() {
     } catch (e: any) { Alert.alert('', e.message); } finally { setBusy(false); }
   };
   return (
-    <Screen>
+    <Screen brand={false}>
       <Stack.Screen options={{ title: 'E-Warranty Card' }} />
       <EwcHeader sub={t('register_product')} />
       <Mut style={{ marginBottom: 12 }}>{lang === 'hi' ? 'आमतौर पर इंस्टॉलर वीडियो के साथ रजिस्टर करता है। अगर नहीं हुआ है तो बिल फोटो से यहाँ करें।' : 'Usually your installer registers it with the video. If not, register here with the bill photo.'}</Mut>

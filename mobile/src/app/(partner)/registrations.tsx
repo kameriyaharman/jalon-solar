@@ -20,7 +20,7 @@ export default function Registrations() {
   }, [status, q]);
   useFocusEffect(useCallback(() => { load(); }, [load]));
   return (
-    <Screen refreshing={loading} onRefresh={load}>
+    <Screen brand={false} refreshing={loading} onRefresh={load}>
       <EwcHeader sub={t('registrations')} />
       <Btn title={'＋  ' + t('new_reg')} onPress={() => router.push({ pathname: '/warranty/new', params: { scan: '1' } })} style={{ marginBottom: 12 }} />
       <Field placeholder={t('search') + ' — S.N. / name / WR no'} value={q} onChangeText={setQ} onSubmitEditing={load} returnKeyType="search" />

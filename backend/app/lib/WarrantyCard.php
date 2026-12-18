@@ -69,7 +69,7 @@ final class WarrantyCard
 <div class="card">
  <table class="head" width="100%"><tr>
   <td width="16%"><img src="' . $logo . '" width="22mm"></td>
-  <td width="54%"><div class="brand" style="font-size:20pt; font-weight:bold; color:#b45309; letter-spacing:1pt">JALON SOLAR ENERGY</div><div class="ewc">E-WARRANTY CARD</div><div class="sub">ई-वारंटी कार्ड</div></td>
+  <td width="54%"><div class="brand" style="font-size:20pt; font-weight:bold; color:#b45309; letter-spacing:1pt">JALON SOLAR ENERGY INDIA</div><div class="ewc">E-WARRANTY CARD</div><div class="sub">ई-वारंटी कार्ड</div></td>
   <td width="30%" align="right"><div class="badge"><span style="font-family:dejavusans">✓</span> VERIFIED<br>' . e($wr['wr_no']) . '</div></td>
  </tr></table>
  <table class="grid">

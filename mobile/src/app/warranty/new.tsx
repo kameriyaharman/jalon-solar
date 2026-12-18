@@ -70,7 +70,7 @@ export default function NewWarranty() {
   const yrs = months ? (months % 12 === 0 ? `${months / 12} ${L('वर्ष', months === 12 ? 'year' : 'years')}` : `${months} ${L('महीने', 'months')}`) : '—';
 
   return (
-    <Screen>
+    <Screen brand={false}>
       <Stack.Screen options={{ title: 'E-Warranty Card' }} />
       <EwcHeader page={STEPS[step].page} sub={`${step + 1}/${STEPS.length} · ${L(STEPS[step].hi, STEPS[step].en)}`} />
       <Row style={{ gap: 4, marginBottom: 14 }}>{STEPS.map((s, i) => <View key={i} style={{ flex: 1, height: 5, borderRadius: 3, backgroundColor: i <= step ? C.g600 : C.line }} />)}</Row>

@@ -24,12 +24,12 @@ export default function PartnerHome() {
   useFocusEffect(useCallback(() => { load(); }, [load]));
   const invalid = (data?.registrations || []).filter((r: any) => r.status === 'invalid' && r.resubmit_allowed);
   return (
-    <Screen refreshing={loading} onRefresh={load}>
+    <Screen brand={false} refreshing={loading} onRefresh={load}>
       <Kicker>{user?.role === 'dealer' ? t('dealer').toUpperCase() : t('installer').toUpperCase()}</Kicker>
       <H1>{lang === 'hi' ? 'नमस्ते' : 'Hello'}, {user?.name || ''} 👋</H1>
       <Mut style={{ marginBottom: 14 }}>{user?.dealer?.business_name}{user?.dealer?.city ? ' · ' + user.dealer.city : ''}</Mut>
       <Card style={{ backgroundColor: C.g800, borderColor: C.g800 }} onPress={() => router.push({ pathname: '/warranty/new', params: { scan: '1' } })}>
-        <Text style={{ color: '#fde68a', fontSize: 22, fontWeight: '900', letterSpacing: 1.5 }}>JALON SOLAR ENERGY</Text>
+        <Text style={{ color: '#fde68a', fontSize: 22, fontWeight: '900', letterSpacing: 1.5 }}>JALON SOLAR ENERGY INDIA</Text>
         <Text style={{ color: '#fff', fontSize: 26, fontWeight: '900', letterSpacing: 1 }}>E-WARRANTY CARD</Text>
         <Text style={{ color: '#bbf7d0', fontWeight: '800', fontSize: 15 }}>ई-वारंटी कार्ड</Text>
         <View style={{ backgroundColor: '#fff', borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 }}><Text style={{ color: C.g800, fontSize: 18, fontWeight: '900' }}>✍  {lang === 'hi' ? 'S.N. नंबर डालें — शुरू करें' : 'Enter S.N. to start'}</Text></View>
@@ -52,7 +52,7 @@ export default function PartnerHome() {
           {dash.installers.map((i: any) => <Row key={i.id} style={{ justifyContent: 'space-between', paddingVertical: 6 }}><Text>{i.name} · {i.mobile}</Text><Mut>{i.regs} reg · {i.invalid} invalid</Mut></Row>)}</Card>}
         <Row style={{ gap: 8 }}><Btn title={'📦 ' + t('bulk_order')} style={{ flex: 1 }} onPress={() => router.push('/bulk-order')} /><Btn kind="outline" title={'📒 ' + t('ledger')} style={{ flex: 1 }} onPress={() => router.push('/ledger')} /></Row>
       </>}
-      <H2 style={{ marginTop: 16 }}>{lang === 'hi' ? 'हाल के रजिस्ट्रेशन' : 'Recent registrations'}</H2>
+      <H2 style={{ marginTop: 16 }}>{lang === 'hi' ? 'वारंटी की प्रक्रिया कहाँ तक पहुँची' : 'Where your warranty process has reached'}</H2>
       {(data?.registrations || []).slice(0, 5).map((r: any) => <WrRow key={r.id} r={r} />)}
     </Screen>
   );
