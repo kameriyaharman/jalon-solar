@@ -147,8 +147,9 @@ final class Warranty
             $result['product'] = ($result['product'] ?? ['product_id' => null, 'item_name' => null, 'model' => null, 'capacity' => null, 'volt' => null, 'batch' => null, 'dealer_id' => null]);
             $result['product']['warranty_months'] = $rule[1];
             $result['product']['model'] = $result['product']['model'] ?: $rule[0];
+            // The model code decides item name / capacity / volt (client names), over the product master's text.
             foreach (self::decodeModel($rule[0]) as $k => $v) {
-                if ($v !== null && empty($result['product'][$k])) {
+                if ($v !== null) {
                     $result['product'][$k] = $v;
                 }
             }
