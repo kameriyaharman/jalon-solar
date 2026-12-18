@@ -14,7 +14,7 @@ function check_count(array $w): int
 }
 function sn_pill(string $c): string
 {
-    $l = ['valid' => 'Valid', 'duplicate' => 'Duplicate', 'not_in_master' => 'Not in master'][$c] ?? $c;
+    $l = ['valid' => 'Valid', 'duplicate' => 'Duplicate', 'not_in_master' => 'Not in master', 'invalid_series' => 'Invalid S.N.'][$c] ?? $c;
     return '<span class="pill p-' . e($c) . '">' . e($l) . '</span>';
 }
 function status_pill(array $w): string

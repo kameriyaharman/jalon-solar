@@ -31,5 +31,5 @@ $q = $_GET; $tabUrl = fn($t) => '/admin/queue?' . http_build_query(array_merge($
 <?php endforeach ?>
 <?php if (!$rows): ?><tr><td colspan="12" class="empty">Nothing here.</td></tr><?php endif ?>
 </table></div></div>
-<p class="small mut">S.N. check: serial number company ke serial master me hai ya nahi, aur pehle kisi aur naam par register to nahi — system khud check karta hai. "Duplicate" wali entry laal dikhegi.</p>
+<p class="small mut">S.N. check: "Valid" = S.N. Products → Model codes (S.N. master) ke kisi code se shuru hota hai. "Not in master" = S.N. kisi model code se match nahi hota. "Duplicate" = yeh S.N. pehle kisi aur naam par register hai (laal dikhegi).</p>
 <?php if ($total > 50): ?><div class="pager"><?php for ($p = 1; $p <= ceil($total / 50); $p++): ?><?php if ($p == $page): ?><span><?= $p ?></span><?php else: ?><a href="<?= e('/admin/queue?' . http_build_query(array_merge($q, ['page' => $p]))) ?>"><?= $p ?></a><?php endif ?><?php endfor ?></div><?php endif ?>

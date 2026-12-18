@@ -52,6 +52,12 @@ $oldRules = implode(',', array_map(fn($r) => DB::pdo()->quote($r), Warranty::OLD
 if (DB::pdo()->exec("UPDATE settings SET value = " . DB::pdo()->quote(Warranty::DEFAULT_SN_RULES) . " WHERE `key` = 'warranty_prefix_rules' AND REPLACE(value, ' ', '') IN ($oldRules)")) {
     migrate_log('S.N. model-code rules updated');
 }
+// Client (18 Dec): an S.N. that starts with a model-code master code is valid — recheck "not in master" entries.
+foreach (DB::all("SELECT id, serial_no FROM warranty_registrations WHERE sn_check = 'not_in_master'") as $w) {
+    if (Warranty::prefixRule($w['serial_no'])) {
+        DB::run("UPDATE warranty_registrations SET sn_check = 'valid' WHERE id = ?", [$w['id']]);
+    }
+}
 // Client: WhatsApp support number is 9286800954 (was 9286800955).
 DB::run("UPDATE settings SET value = '919286800954' WHERE `key` = 'company_whatsapp' AND value = '919286800955'");
 // Client's warranty terms / company policy (16 Dec): drop the first placeholder texts if an admin save stored them.

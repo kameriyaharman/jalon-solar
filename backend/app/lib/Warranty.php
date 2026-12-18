@@ -153,6 +153,10 @@ final class Warranty
                 }
             }
             $result['series'] = $rule[0];
+            // Client (18 Dec): an S.N. that starts with a code from the model-code master is valid, even if the factory serial list doesn't have it.
+            if ($result['check'] === 'not_in_master') {
+                $result['check'] = 'valid';
+            }
         }
 
         if ($existing) {

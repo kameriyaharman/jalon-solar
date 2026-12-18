@@ -10,7 +10,7 @@ $end = date('Y-m-d', strtotime($start . ' +' . (int)$wr['warranty_months'] . ' m
   <div class="row"><?php if ($prev): ?><a class="btn sm" href="/admin/verify/<?= $prev ?>">‹ Prev</a><?php endif ?><?php if ($next): ?><a class="btn sm" href="/admin/verify/<?= $next ?>">Next ›</a><?php endif ?></div>
 </div>
 <?php if ($lookup['check'] === 'duplicate'): ?><div class="flash err">⚠ Duplicate S.N. — already registered as <?= e($lookup['existing']['wr_no']) ?> (<?= e($lookup['existing']['status']) ?>). Check before verifying.</div><?php endif ?>
-<?php if ($lookup['check'] === 'not_in_master'): ?><div class="flash err">⚠ This S.N. is not in the company serial master.</div><?php endif ?>
+<?php if ($lookup['check'] === 'not_in_master'): ?><div class="flash err">⚠ This S.N. does not start with any code in Products → Model codes (S.N. master).</div><?php endif ?>
 
 <div class="grid g32">
   <div>
