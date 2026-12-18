@@ -3,9 +3,9 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { C } from '../lib/theme';
 
-/** Client: "JALON SOLAR ENERGY INDIA" at the top of every page. Pages with the big E-Warranty banner pass brand={false}. */
+/** Client: "JALON SOLAR ENERGY INDIA CO." at the top of every page. Pages with the big E-Warranty banner pass brand={false}. */
 function BrandBar() {
-  return <Text style={{ color: C.g800, fontWeight: '900', fontSize: 15, letterSpacing: 1.5, textAlign: 'center', marginBottom: 10 }}>JALON SOLAR ENERGY INDIA</Text>;
+  return <Text style={{ color: C.g800, fontWeight: '900', fontSize: 15, letterSpacing: 1.5, textAlign: 'center', marginBottom: 10 }}>JALON SOLAR ENERGY INDIA CO.</Text>;
 }
 export function Screen({ children, scroll = true, refreshing, onRefresh, style, brand = true }: { children: React.ReactNode; scroll?: boolean; refreshing?: boolean; onRefresh?: () => void; style?: ViewStyle; brand?: boolean }) {
   const insets = useSafeAreaInsets();

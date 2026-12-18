@@ -29,7 +29,7 @@ export default function PartnerHome() {
       <H1>{lang === 'hi' ? 'नमस्ते' : 'Hello'}, {user?.name || ''} 👋</H1>
       <Mut style={{ marginBottom: 14 }}>{user?.dealer?.business_name}{user?.dealer?.city ? ' · ' + user.dealer.city : ''}</Mut>
       <Card style={{ backgroundColor: C.g800, borderColor: C.g800 }} onPress={() => router.push({ pathname: '/warranty/new', params: { scan: '1' } })}>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={{ color: '#fde68a', fontSize: 20, fontWeight: '900', letterSpacing: 1 }}>JALON SOLAR ENERGY INDIA</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={{ color: '#fde68a', fontSize: 20, fontWeight: '900', letterSpacing: 1 }}>JALON SOLAR ENERGY INDIA CO.</Text>
         <Text style={{ color: '#fff', fontSize: 26, fontWeight: '900', letterSpacing: 1 }}>E-WARRANTY CARD</Text>
         <Text style={{ color: '#bbf7d0', fontWeight: '800', fontSize: 15 }}>ई-वारंटी कार्ड</Text>
         <View style={{ backgroundColor: '#fff', borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 12 }}><Text style={{ color: C.g800, fontSize: 18, fontWeight: '900' }}>✍  {lang === 'hi' ? 'S.N. नंबर डालें — शुरू करें' : 'Enter S.N. to start'}</Text></View>

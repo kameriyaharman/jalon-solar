@@ -1,4 +1,14 @@
 <?php $p = $edit ?? []; $specTxt = ''; if (!empty($p['specs'])) foreach (json_decode($p['specs'], true) as $k => $v) $specTxt .= "$k: $v\n"; ?>
+<div class="card" id="models" style="margin-bottom:16px"><div class="row sb"><h3>Model codes — S.N. master</h3><span class="small mut"><?= count($models) ?> codes · S.N. in codes se shuru hona chahiye, warna "Invalid S.N."</span></div>
+  <div class="tw" style="max-height:640px"><table class="t"><tr><th>Model code</th><th>Item (app / card par)</th><th>Capacity</th><th>Volt</th><th>Warranty</th><th></th></tr>
+  <?php foreach ($models as $code => $months): $dm = Warranty::decodeModel($code); ?><tr>
+    <td class="mono"><b><?= e($code) ?></b></td><td><?= e($dm['item_name'] ?? '—') ?></td><td><?= e($dm['capacity'] ?? '—') ?></td><td><?= e($dm['volt'] ?? '—') ?></td>
+    <td><form method="post" action="/admin/models/save" class="row" style="gap:6px"><?= csrf_field() ?><input type="hidden" name="code" value="<?= e($code) ?>"><input type="hidden" name="old_code" value="<?= e($code) ?>"><input class="f" style="width:70px" type="number" min="1" max="240" name="months" value="<?= (int)$months ?>"> <span class="small mut">months (<?= $months % 12 ? $months . ' m' : ($months / 12) . ' yr' ?>)</span><button class="btn sm">Save</button></form></td>
+    <td><form method="post" action="/admin/models/delete"><?= csrf_field() ?><input type="hidden" name="code" value="<?= e($code) ?>"><button class="btn sm" style="color:#b91c1c">Delete</button></form></td>
+  </tr><?php endforeach ?></table></div>
+  <form method="post" action="/admin/models/save" class="row" style="gap:8px; margin-top:10px; flex-wrap:wrap"><?= csrf_field() ?><input class="f" style="width:200px" name="code" placeholder="New model code e.g. JSEHBD1248" required><input class="f" style="width:120px" type="number" min="1" max="240" name="months" placeholder="Months e.g. 60" required><button class="btn pri sm">+ Add model code</button></form>
+  <p class="small mut">Item name, capacity aur volt code se khud bante hain (HBD/INV = Hybrid Inverter, P = Parallel, IP = IP65, SD = Solar Drive). Ye list CRM → Settings wali S.N. list hi hai.</p>
+</div>
 <div class="grid g2">
   <div class="card"><div class="row sb"><h3>Products — warranty master</h3><a class="btn sm" href="/admin/products?edit=0#pform">+ New product</a></div>
     <div class="tw" style="max-height:480px"><table class="t"><tr><th>Item</th><th>Capacity</th><th>Volt</th><th>Warranty</th><th>Price</th><th>S.N. prefix</th><th></th></tr>

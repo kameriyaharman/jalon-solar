@@ -365,7 +365,39 @@ $router->get('/admin/products', function () {
     $reasons = DB::all('SELECT * FROM invalid_reasons ORDER BY sort');
     $edit = !empty($_GET['edit']) ? DB::one('SELECT * FROM products WHERE id = ?', [(int)$_GET['edit']]) : null;
     $dealers = DB::all("SELECT id, business_name FROM dealers WHERE status='active' ORDER BY business_name");
-    view('admin/products', compact('products', 'cats', 'stats', 'serials', 'templates', 'reasons', 'edit', 'dealers') + ['title' => 'Products, serials & templates'], 'admin/layout');
+    $models = Warranty::rulesList();
+    view('admin/products', compact('products', 'cats', 'stats', 'serials', 'templates', 'reasons', 'edit', 'dealers', 'models') + ['title' => 'Products, serials & templates'], 'admin/layout');
+});
+
+// Model-code (S.N.) master: only S.N.s starting with these codes are valid; months = warranty period.
+$router->post('/admin/models/save', function () {
+    Auth::requireStaff(['admin']);
+    csrf_check();
+    $code = preg_replace('/[^A-Z0-9]/', '', strtoupper($_POST['code'] ?? ''));
+    $months = (int)($_POST['months'] ?? 0);
+    if (strlen($code) < 4 || $months < 1 || $months > 240) {
+        flash('Model code (min 4 letters/digits) and warranty months (1-240) required', 'err');
+        redirect('/admin/products#models');
+    }
+    $rules = Warranty::rulesList();
+    $old = preg_replace('/[^A-Z0-9]/', '', strtoupper($_POST['old_code'] ?? ''));
+    if ($old !== '' && $old !== $code) {
+        unset($rules[$old]);
+    }
+    $rules[$code] = $months;
+    Warranty::saveRules($rules);
+    flash('Model code ' . $code . ' saved');
+    redirect('/admin/products#models');
+});
+
+$router->post('/admin/models/delete', function () {
+    Auth::requireStaff(['admin']);
+    csrf_check();
+    $rules = Warranty::rulesList();
+    unset($rules[strtoupper($_POST['code'] ?? '')]);
+    Warranty::saveRules($rules);
+    flash('Model code removed');
+    redirect('/admin/products#models');
 });
 
 $router->post('/admin/products/save', function () {
