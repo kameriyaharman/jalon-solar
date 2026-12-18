@@ -122,7 +122,8 @@ $router->post('/api/auth/login', function () {
     }
     $u = DB::one('SELECT * FROM users WHERE mobile = ?', [$m]);
     if (!$u || empty($u['password_hash'])) {
-        if ($u) api_error('Is number ka password set nahi hai. Head office (' . setting('toll_free') . ') se password lein / No password set for this number — contact head office', 401);
+        // Client (18 Dec): no head-office line here. Admin can set the password in CRM → Dealers (🔑).
+        if ($u) api_error('Galat mobile number ya password / Wrong mobile number or password', 401);
         api_error('Yeh number registered nahi hai. Pehle Register karein / This number is not registered — please register', 404);
     }
     if (!password_verify($pass, $u['password_hash'])) {
