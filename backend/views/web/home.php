@@ -3,51 +3,59 @@ $all = array_slice($latest, 0, 8);
 $newest = $latest;
 usort($newest, fn($a, $b) => $b['id'] <=> $a['id']);
 $newest = array_slice($newest, 0, 8);
+$invPrices = array_filter(array_map(fn($p) => $p['category_slug'] === 'inverters' ? $p['price'] : null, $latest), fn($v) => $v !== null && $v > 0);
+$from = $invPrices ? money(min($invPrices)) : '';
+// [tag key or null, title, sub-line, link, background, product photo]
 $slides = [
-    ['s1_tag', 's1_t', 's1_d', '/inverters', 'img/hero-house.jpg', 'img/products/inverter-55.jpg'],
-    ['s2_tag', 's2_t', 's2_d', '/vfd', 'img/solar-roof.jpg', 'img/products/vfd.jpg'],
-    ['s3_tag', 's3_t', 's3_d', '/accessories', 'img/solar-roof.jpg', 'img/products/acdb-dcdb.jpg'],
+    [null, $from ? str_replace(':price', $from, t('s1_t')) : t('ct_inv'), t('s1_d'), '/inverters?ip=21', 'img/hero-house.jpg', 'img/products/inverter-55.jpg'],
+    [null, t('s4_t'), t('s4_d'), '/inverters?ip=65', 'img/solar-roof.jpg', 'img/products/inverter-tall.jpg'],
+    ['s2_tag', t('s2_t'), t('s2_d'), '/vfd', 'img/vfd-range.jpg', 'img/products/vfd.jpg'],
+    [null, t('s3_t'), t('s3_d'), '/accessories', 'img/solar-roof.jpg', 'img/products/acdb-dcdb.jpg'],
+    [null, t('s5_t'), t('s5_d'), '/protection', 'img/hero-house.jpg', 'img/products/spd.jpg'],
 ];
 ?>
-<section class="hero-slider" id="heroSlider" aria-roledescription="carousel">
+<section class="hero-slider" id="heroSlider" aria-roledescription="carousel"><div class="track">
   <?php foreach ($slides as $i => [$tag, $tt, $dd, $href, $bg, $prod]): ?>
-  <div class="slide <?= $i === 0 ? 'on' : '' ?>" style="--bg:url('<?= asset($bg) ?>')">
+  <div class="slide" style="--bg:url('<?= asset($bg) ?>')">
     <div class="container">
       <div class="s-txt">
-        <span class="s-tag"><?= t($tag) ?></span>
-        <h1><?= t($tt) ?></h1>
+        <?php if ($tag): ?><span class="s-tag"><?= t($tag) ?></span><?php endif ?>
+        <h<?= $i ? 2 : 1 ?> class="s-h"><?= e($tt) ?></h<?= $i ? 2 : 1 ?>>
         <span class="s-line"></span>
-        <p><?= t($dd) ?></p>
+        <p><?= e($dd) ?></p>
         <div class="s-cta"><a class="btn btn-y" href="<?= e($href) ?>"><?= t('shop_now') ?> <?= ic('arrow', 18) ?></a><a class="btn btn-ghost" href="/solar-calculator"><?= ic('calc', 18) ?> <?= t('which_inverter') ?></a></div>
       </div>
       <div class="s-img"><div class="glow"></div><img src="<?= asset($prod) ?>" alt="" <?= $i ? 'loading="lazy"' : '' ?>></div>
     </div>
   </div>
   <?php endforeach ?>
+  </div>
   <button class="s-nav prev" type="button" aria-label="Previous"><?= ic('left', 22) ?></button>
   <button class="s-nav next" type="button" aria-label="Next"><?= ic('right', 22) ?></button>
   <div class="dots"><?php foreach ($slides as $i => $_): ?><button type="button" class="<?= $i === 0 ? 'on' : '' ?>" aria-label="Slide <?= $i + 1 ?>"></button><?php endforeach ?></div>
 </section>
 
-<div class="trust"><div class="trust-track">
+<div class="badges"><div class="badges-track">
   <?php for ($r = 0; $r < 2; $r++): ?>
-  <div><?= ic('bill', 26) ?><span><b><?= t('tr1') ?></b><small><?= t('tr1d') ?></small></span></div>
-  <div><?= ic('cash', 26) ?><span><b><?= t('tr2') ?></b><small><?= t('tr2d') ?></small></span></div>
-  <div><?= ic('truck', 26) ?><span><b><?= t('tr3') ?></b><small><?= t('tr3d') ?></small></span></div>
-  <div><?= ic('shield', 26) ?><span><b><?= t('tr4') ?></b><small><?= t('tr4d') ?></small></span></div>
-  <div><?= ic('headset', 26) ?><span><b><?= t('tr5') ?> <?= e(setting('toll_free')) ?></b><small><?= t('tr5d') ?></small></span></div>
-  <div><?= ic('flag', 26) ?><span><b><?= t('tr6') ?></b><small><?= t('tr6d') ?></small></span></div>
+  <div class="bdg bd-msme"><b>MSME</b><span><?= t('bd_msme') ?><small><?= t('bd_msme_d') ?></small></span></div>
+  <div class="bdg bd-amz"><span class="top">#1 <?= t('bd_amz') ?></span><b>amazon</b><small><?= t('bd_amz_d') ?></small></div>
+  <div class="bdg bd-cod"><?= ic('cash', 30) ?><span><b><?= t('tr2') ?></b><small><?= t('tr2d') ?></small></span></div>
+  <div class="bdg bd-im"><b>indiamart</b><span><?= t('bd_im') ?><small><?= t('bd_im_d') ?></small></span></div>
+  <div class="bdg bd-fk"><span class="top"><?= t('bd_fk') ?></span><b>Flipkart</b><small><?= t('bd_fk_d') ?></small></div>
+  <div class="bdg bd-ship"><?= ic('truck', 30) ?><span><b><?= t('tr3') ?></b><small><?= t('tr3d') ?></small></span></div>
+  <div class="bdg bd-plain"><?= ic('shield', 30) ?><span><b><?= t('tr4') ?></b><small><?= t('tr4d') ?></small></span></div>
+  <div class="bdg bd-plain"><?= ic('headset', 30) ?><span><b><?= t('tech_support_top') ?></b><small><?= e(setting('tech_support')) ?> · <?= t('toll_free') ?> <?= e(setting('toll_free')) ?></small></span></div>
   <?php endfor ?>
 </div></div>
 
 <section><div class="container">
   <div class="sec-head"><h2 class="h2"><?= t('shop_by_categories') ?></h2><a class="link-all" href="/shop"><?= t('view_all') ?> <?= ic('right', 16) ?></a></div>
   <div class="catgrid">
-    <?php foreach (site_categories() as [$k, $href, $img]): ?>
-    <a class="ctile" href="<?= e($href) ?>">
-      <span class="ct-im"><img src="<?= asset('img/' . $img) ?>" alt="" loading="lazy"></span>
-      <span class="ct-pill"><?= t('view_more') ?> <?= ic('arrow', 15) ?></span>
-      <b><?= t($k) ?></b>
+    <?php foreach (site_categories() as [$k, $href, $img, $sub]): $ext = str_starts_with($href, 'http'); ?>
+    <a class="ctile" href="<?= e($href) ?>"<?= $ext ? ' target="_blank" rel="noopener"' : '' ?>>
+      <span class="ct-im<?= $img ? '' : ' noim' ?>"><?= $img ? '<img src="' . asset('img/' . $img) . '" alt="" loading="lazy">' : ic($k === 'ct_din' ? 'rail' : 'tray', 64) ?></span>
+      <span class="ct-pill"><?= $ext ? t('enquire') : t('view_more') ?> <?= ic('arrow', 15) ?></span>
+      <b><?= t($k) ?></b><?php if ($sub): ?><small><?= t($sub) ?></small><?php endif ?>
     </a>
     <?php endforeach ?>
   </div>

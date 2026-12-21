@@ -97,6 +97,43 @@ if ($n) {
     migrate_log("Trimmed capacity on $n solar drive registrations");
 }
 
+// Website changes from the client's handwritten notes (21 Dec 2026). Runs once, so later CRM edits are kept.
+if (!Settings::get('web_notes_2026_12_21')) {
+    // remove 1.5 KW 12V and the 3 KW 24V IP65 from the website
+    DB::run("UPDATE products SET is_active = 0 WHERE slug IN ('jse-1-5kw-12v', 'jse-mega-eco-3kw-24v-ip65')");
+    // 4.0 KW 24V is sold as 4.2 KW 24V, with the IP21 photo of the 2.5 KW
+    $p = DB::one("SELECT id, specs FROM products WHERE slug = 'jse-4-0kw-24v'");
+    if ($p) {
+        $sp = json_decode((string)$p['specs'], true) ?: [];
+        if (isset($sp['Rated power'])) $sp['Rated power'] = '4.2 KW';
+        DB::run("UPDATE products SET name_en = 'JSE 4.2 KW-24V', name_hi = 'JSE 4.2 KW-24V', model = 'JSE 4.2 KW-24V', capacity = '4.2 KW', image = 'products/inverter-tall-2.jpg', specs = ? WHERE id = ?", [json_encode($sp, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $p['id']]);
+    }
+    // photos: 6.5 KW 48V = IP21 photo of the 5.5 KW, 6 KW 48V IP65 = the other IP65 photo, 12 KW 48V = an IP21 photo
+    DB::run("UPDATE products SET image = 'products/inverter-55.jpg' WHERE slug = 'jse-6-5kw-48v'");
+    DB::run("UPDATE products SET image = 'products/inverter-tall.jpg' WHERE slug = 'jse-mega-eco-6kw-48v-ip65'");
+    DB::run("UPDATE products SET image = 'products/inverter-tall-2.jpg' WHERE slug = 'jse-12kw-48v'");
+    // specifications
+    $addSpecs = [
+        'jse-5-5kw-24v' => ['PV panel support' => '9000 W', 'MPPT' => '27 A MPPT'],
+        'jse-6-5kw-48v' => ['PV panel support' => '9000 W', 'MPPT' => '27 A MPPT'],
+        'jse-12kw-48v' => ['PV panel support' => '15000 W', 'MPPT' => 'Dual MPPT'],
+    ];
+    foreach ($addSpecs as $slug => $extra) {
+        $p = DB::one('SELECT id, specs FROM products WHERE slug = ?', [$slug]);
+        if (!$p) continue;
+        $sp = json_decode((string)$p['specs'], true) ?: [];
+        unset($sp['PV input, efficiency, IP']);
+        DB::run('UPDATE products SET specs = ? WHERE id = ?', [json_encode(array_merge($sp, $extra), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), $p['id']]);
+    }
+    DB::run("UPDATE products SET name_en = 'DC PV fuse holder & fuse', name_hi = 'DC PV फ्यूज़ होल्डर और फ्यूज़' WHERE slug = 'dc-pv-fuse' AND name_en = 'DC PV fuse'");
+    // downloads
+    DB::run("UPDATE downloads SET title_en = 'Warranty policy & Terms and Conditions', title_hi = 'वारंटी पॉलिसी और नियम व शर्तें', subtitle = 'PDF' WHERE title_en = 'Warranty policy'");
+    DB::run("UPDATE downloads SET title_en = 'Error / alarm code guide', title_hi = 'एरर / अलार्म कोड गाइड' WHERE title_en = 'Error code guide'");
+    DB::run("UPDATE downloads SET title_en = 'User manual', title_hi = 'यूज़र मैनुअल' WHERE title_en = 'JSE 5.5 KW user manual'");
+    Settings::set('web_notes_2026_12_21', date('c'));
+    migrate_log('Applied website notes of 21 Dec 2026 (products, photos, specs, downloads)');
+}
+
 // Admin user
 $email = config('admin_email');
 $pass = config('admin_password');

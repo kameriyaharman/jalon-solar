@@ -25,6 +25,6 @@
         <?php elseif (!empty($_GET['ticket'])): ?><p class="small" style="color:var(--red)">Ticket not found</p><?php endif ?></form>
     </div>
   </div>
-  <div class="panel mt" id="downloads"><h3><?= t('downloads') ?></h3><div class="grid4"><?php foreach ($downloads as $d): ?><div class="store"><span>📄</span><div style="flex:1"><b><?= e(I18n::lang() === 'hi' && $d['title_hi'] ? $d['title_hi'] : $d['title_en']) ?></b><div class="small mut"><?= e($d['subtitle']) ?></div></div><?= $d['file'] ? '<a href="/download/' . $d['id'] . '">⬇</a>' : '' ?></div><?php endforeach ?></div>
+  <div class="panel mt" id="downloads"><h3><?= t('downloads') ?></h3><div class="grid4"><?php foreach ($downloads as $d): ?><div class="store"><span>📄</span><div style="flex:1"><b><?= e(I18n::lang() === 'hi' && $d['title_hi'] ? $d['title_hi'] : $d['title_en']) ?></b><div class="small mut"><?= e($d['subtitle']) ?></div></div><?= ($du = download_url($d)) ? '<a href="' . $du . '" target="_blank">⬇</a>' : '' ?></div><?php endforeach ?></div>
     <p class="small"><a href="/warranty-check">🔎 <?= t('check_warranty') ?></a></p></div>
 </div></section>

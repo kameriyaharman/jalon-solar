@@ -25,6 +25,7 @@ $acct = $u ? ($u['role'] === 'dealer' ? '/dealer' : '/account/orders') : '/login
   <div class="tb-l">
     <a href="mailto:<?= e($email) ?>"><?= ic('mail', 15) ?><span><?= e($email) ?></span></a>
     <a href="tel:<?= e(preg_replace('/\D/', '', $tf)) ?>"><?= ic('phone', 15) ?><span><?= t('toll_free') ?> <?= e($tf) ?></span></a>
+    <a class="tb-ts" href="tel:+91<?= e(preg_replace('/\D/', '', (string)setting('tech_support'))) ?>"><?= ic('headset', 15) ?><span><?= t('tech_support_top') ?> <?= e(setting('tech_support')) ?></span></a>
   </div>
   <div class="tb-r">
     <span class="lang"><a class="<?= $lang === 'en' ? 'on' : '' ?>" href="/lang/en">EN</a><a class="<?= $lang === 'hi' ? 'on' : '' ?>" href="/lang/hi">हिंदी</a></span>
@@ -36,10 +37,10 @@ $acct = $u ? ($u['role'] === 'dealer' ? '/dealer' : '/account/orders') : '/login
 
 <header class="hdr" id="hdr"><div class="container">
   <button class="burger" type="button" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')"><?= ic('menu', 24) ?></button>
-  <a class="logo" href="/"><img src="<?= asset('img/logo.jpg') ?>" alt="Jalon"><div><b>JALON</b><small>SOLAR ENERGY</small></div></a>
+  <a class="logo logo-full" href="/"><img src="<?= asset('img/logo.jpg') ?>" alt="Jalon"><div><b>JALON SOLAR ENERGY</b><small>INDIA COMPANY</small></div></a>
   <div class="catmenu">
     <button type="button" class="cm-btn"><?= ic('grid', 18) ?><span><?= t('all_categories') ?></span><?= ic('down', 16) ?></button>
-    <div class="cm-drop"><?php foreach (site_categories() as [$k, $href, $img]): ?><a href="<?= e($href) ?>"><img src="<?= asset('img/' . $img) ?>" alt="" loading="lazy"><span><?= t($k) ?></span></a><?php endforeach ?></div>
+    <div class="cm-drop"><?php foreach (site_categories() as [$k, $href, $img]): $ext = str_starts_with($href, 'http'); ?><a href="<?= e($href) ?>"<?= $ext ? ' target="_blank" rel="noopener"' : '' ?>><?= $img ? '<img src="' . asset('img/' . $img) . '" alt="" loading="lazy">' : '<i class="noimg">' . ic($k === 'ct_din' ? 'rail' : 'tray', 22) . '</i>' ?><span><?= t($k) ?></span></a><?php endforeach ?></div>
   </div>
   <form class="search" method="get" action="/shop" role="search"><?= ic('search', 18) ?><input name="q" value="<?= e($_GET['q'] ?? '') ?>" placeholder="<?= t('search_store') ?>" aria-label="<?= t('search') ?>"><button><?= t('search') ?></button></form>
   <div class="icons">
@@ -76,7 +77,7 @@ $acct = $u ? ($u['role'] === 'dealer' ? '/dealer' : '/account/orders') : '/login
     </div>
     <div class="fgrid">
       <div class="f-brand">
-        <a class="logo" href="/"><img src="<?= asset('img/logo.jpg') ?>" alt=""><div><b>JALON</b><small>SOLAR ENERGY</small></div></a>
+        <a class="logo" href="/"><img src="<?= asset('img/logo.jpg') ?>" alt=""><div><b>JALON SOLAR ENERGY</b><small>INDIA COMPANY</small></div></a>
         <p><?= t('footer_about') ?></p>
         <div class="pay"><b><?= ic('shield', 16) ?> <?= t('secure_pay') ?></b><div><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net banking</span><span>EMI</span><span>COD</span></div></div>
       </div>

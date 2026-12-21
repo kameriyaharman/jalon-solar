@@ -29,6 +29,10 @@ final class Store
                 array_push($args, ...$v);
             }
         }
+        if (!empty($f['ip'])) {
+            // ip=65 → IP65 outdoor models, ip=21 → the rest (indoor IP21)
+            $where[] = ($f['ip'] === '65' ? '' : 'NOT ') . "(p.name_en LIKE '%IP65%' OR p.badge = 'IP65')";
+        }
         if (!empty($f['sub'])) {
             $where[] = 'p.sub_group = ?';
             $args[] = $f['sub'];
