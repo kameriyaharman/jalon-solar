@@ -8,6 +8,12 @@ function lang_label(string $l): string
 {
     return $l === 'en' ? 'English' : 'हिंदी';
 }
+function check_cell(array $w): string
+{
+    if ($w['source'] === 'customer') return '<span class="small mut">Bill photo</span>';
+    if (Warranty::isSolarDrive((string)$w['serial_no'])) return '<span class="small mut">Solar drive · no checklist</span>';
+    return check_count($w) . '/5 ✓';
+}
 function check_count(array $w): int
 {
     return (int)$w['chk_acdb'] + (int)$w['chk_dcdb'] + (int)$w['chk_protector'] + (int)$w['chk_dc_mcb'] + (int)$w['chk_earthing'];

@@ -24,7 +24,7 @@ $rmax = max(1, ...array_map(fn($r) => (int)$r['c'], $reasons ?: [['c' => 1]]));
   <?php foreach ($queue as $w): ?><tr class="<?= $w['sn_check'] === 'duplicate' ? 'dup' : '' ?>">
     <td class="b"><?= e($w['wr_no']) ?></td><td><?= e(trim($w['capacity'] . ' · ' . $w['volt'], ' ·')) ?></td><td class="mono"><?= e(sn_short($w['serial_no'])) ?></td>
     <td><?= e($w['dealer_name_place']) ?></td><td><?= e($w['customer_name']) ?></td>
-    <td><?= $w['source'] === 'customer' ? '<span class="mut small">bill</span>' : check_count($w) . '/5 ✓' ?></td><td><?= $w['video_duration_sec'] ? '▶ ' . duration_fmt((int)$w['video_duration_sec']) : '—' ?></td>
+    <td><?= check_cell($w) ?></td><td><?= $w['video_duration_sec'] ? '▶ ' . duration_fmt((int)$w['video_duration_sec']) : '—' ?></td>
     <td><?= time_ago($w['submitted_at']) ?></td><td><a class="btn sm pri" href="/admin/verify/<?= $w['id'] ?>">Watch &amp; verify</a></td></tr>
   <?php endforeach ?>
   <?php if (!$queue): ?><tr><td colspan="9" class="empty">Queue is empty — all registrations are checked ✓</td></tr><?php endif ?>

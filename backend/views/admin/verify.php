@@ -46,7 +46,9 @@ $end = date('Y-m-d', strtotime($start . ' +' . (int)$wr['warranty_months'] . ' m
       <div class="kv"><div class="k">Name</div><div class="v"><?= e($wr['customer_name']) ?></div><div class="k">Address</div><div class="v"><?= e(trim($wr['customer_address'] . ', ' . $wr['customer_pincode'], ', ')) ?></div>
         <div class="k">WhatsApp</div><div class="v"><?= e($wr['customer_whatsapp']) ?> · <?= lang_label($wr['lang']) ?></div></div>
     </div>
-    <?php if ($wr['source'] !== 'customer'): ?>
+    <?php if ($wr['source'] !== 'customer' && Warranty::isSolarDrive((string)$wr['serial_no'])): ?>
+    <div class="card"><h3>Mandatory checklist (installer)</h3><p class="small mut">Solar drive (JSESD) — checklist lagu nahi hota.</p></div>
+    <?php elseif ($wr['source'] !== 'customer'): ?>
     <div class="card"><h3>Mandatory checklist (installer)</h3>
       <?php foreach (Warranty::CHECKS as $k => [$en, $hi]): ?><div class="chk"><span><?= e($hi) ?> <span class="mut small">/ <?= e($en) ?></span></span><span class="pill <?= $wr[$k] ? 'p-verified' : 'p-invalid' ?>"><?= $wr[$k] ? 'Yes' : 'No' ?></span></div><?php endforeach ?>
     </div>

@@ -54,6 +54,13 @@ final class Warranty
         return $best ? [$best[0], $best[1]] : null;
     }
 
+    /** Client (21 Dec): JSESD solar drives skip the mandatory checklist (ACDB / DCDB / protector / DC MCB / earthing are inverter checks). */
+    public static function isSolarDrive(string $sn): bool
+    {
+        $rule = self::prefixRule($sn);
+        return $rule !== null && str_starts_with($rule[0], 'JSESD');
+    }
+
     /** Model-code master (CRM → Products): code => warranty months, in saved order. */
     public static function rulesList(): array
     {
@@ -239,7 +246,12 @@ final class Warranty
             'submitted_at' => date('Y-m-d H:i:s'),
         ];
 
-        if ($needsVideo) {
+        if ($needsVideo && self::isSolarDrive($row['serial_no'])) {
+            // Client (21 Dec): JSESD solar drive — no mandatory checklist and no installation video.
+            if ($row['dealer_whatsapp'] && !valid_mobile($row['dealer_whatsapp'])) {
+                throw new InvalidArgumentException('Dealer WhatsApp number is not valid');
+            }
+        } elseif ($needsVideo) {
             foreach (array_keys(self::CHECKS) as $c) {
                 if ((int)($d[$c] ?? 0) !== 1) {
                     throw new InvalidArgumentException('Paanchon mandatory check "Yes" hone chahiye / All 5 mandatory checks must be Yes');
@@ -255,15 +267,20 @@ final class Warranty
             throw new InvalidArgumentException('Bill photo is required');
         }
 
-        return DB::tx(function () use ($row, $user, $lookup) {
+        $wr = DB::tx(function () use ($row, $user, $lookup) {
             $row['wr_no'] = next_number('WR', 'warranty_registrations', 'wr_no');
             $id = DB::insert('warranty_registrations', $row);
-            self::event($id, $row['serial_no'], 'registered', 'Installed + registered · ' . ($row['video_duration_sec'] ?? null ? 'video ' . duration_fmt((int)$row['video_duration_sec']) : 'bill photo'), $user['id']);
+            self::event($id, $row['serial_no'], 'registered', 'Installed + registered · ' . ($row['video_duration_sec'] ?? null ? 'video ' . duration_fmt((int)$row['video_duration_sec']) : (empty($row['bill_photo']) ? 'solar drive (no video)' : 'bill photo')), $user['id']);
             if ($lookup['check'] === 'not_in_master') {
                 self::event($id, $row['serial_no'], 'sn_warning', 'S.N. not found in serial master', null);
             }
             return self::find($id);
         });
+        // Client (21 Dec): JSESD solar drive needs no checklist / video, so the warranty is registered (verified) straight away.
+        if ($needsVideo && self::isSolarDrive($row['serial_no'])) {
+            $wr = self::verify((int)$wr['id'], ['id' => $user['id'], 'name' => 'Auto · solar drive']);
+        }
+        return $wr;
     }
 
     /** Validates and attaches a finished upload (video ≥ min seconds). */

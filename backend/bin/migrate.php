@@ -62,6 +62,16 @@ foreach (DB::all("SELECT id, serial_no FROM warranty_registrations WHERE sn_chec
 foreach (['jse-2-5kw-12v' => ['JSE25', 'JSEHBD2512'], 'jse-4-0kw-24v' => ['JSE40', 'JSEHBD4224'], 'jse-5-5kw-24v' => ['JSE55', 'JSEHBD5524'], 'jse-6-5kw-48v' => ['JSE65', 'JSEHBD6548'], 'jse-6-5kw-48v-p' => ['JSE65P', 'JSEHBDP6548'], 'jse-mega-eco-6kw-48v-ip65' => ['JSEM6', 'JSEHBDIP6048'], 'jse-12kw-48v' => ['JSE120', 'JSEHBD1248']] as $slug => [$old, $new]) {
     DB::run('UPDATE products SET serial_prefix = ? WHERE slug = ? AND serial_prefix = ?', [$new, $slug, $old]);
 }
+// Client (21 Dec): solar drive (JSESD) warranties need no company verification — register pending ones now.
+foreach (DB::all("SELECT id, serial_no FROM warranty_registrations WHERE status = 'pending' AND source IN ('installer','dealer') AND serial_no LIKE 'JSESD%'") as $w) {
+    if (Warranty::isSolarDrive($w['serial_no'])) {
+        try {
+            Warranty::verify((int)$w['id'], ['id' => null, 'name' => 'Auto · solar drive']);
+        } catch (Throwable $e) {
+            migrate_log('Solar drive auto-verify failed: ' . $e->getMessage());
+        }
+    }
+}
 // Client: WhatsApp support number is 9286800954 (was 9286800955).
 DB::run("UPDATE settings SET value = '919286800954' WHERE `key` = 'company_whatsapp' AND value = '919286800955'");
 // Client's warranty terms / company policy (16 Dec): drop the first placeholder texts if an admin save stored them.

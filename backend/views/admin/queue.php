@@ -23,7 +23,7 @@ $q = $_GET; $tabUrl = fn($t) => '/admin/queue?' . http_build_query(array_merge($
   <td><?= e(explode(',', (string)$w['dealer_name_place'])[0]) ?><div class="small mut"><?= e($w['dealer_pincode']) ?></div></td>
   <td><?= e($w['customer_name']) ?><div class="small mut"><?= e($w['customer_pincode']) ?></div></td>
   <td><?= lang_label($w['lang']) ?></td>
-  <td><?= $w['source'] === 'customer' ? '<span class="small mut">Bill photo</span>' : check_count($w) . '/5 ✓' ?></td>
+  <td><?= check_cell($w) ?></td>
   <td><?= $w['video_duration_sec'] ? '▶ ' . duration_fmt((int)$w['video_duration_sec']) : '—' ?></td>
   <td><?= sn_pill($w['sn_check']) ?></td><td><?= status_pill($w) ?></td>
   <td><a class="btn sm <?= $w['status'] === 'pending' ? 'pri' : '' ?>" href="/admin/verify/<?= $w['id'] ?>"><?= $w['status'] === 'pending' ? 'Watch &amp; verify' : 'Open' ?></a></td>

@@ -8,6 +8,7 @@ import { C, dur, fmtDate } from '../../lib/theme';
 import { Btn, Card, H2, KV, Loading, Mut, Pill, Row, Screen } from '../../components/ui';
 import { VideoUploader } from '../../components/VideoPicker';
 import { EwcHeader } from '../../components/EwcHeader';
+import { Congrats } from '../../components/WrRow';
 
 export default function WarrantyDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -22,7 +23,8 @@ export default function WarrantyDetail() {
   if (!data) return <Screen brand={false}><Loading /></Screen>;
   const w = data.warranty;
   const L = (hi: string, en: string) => (lang === 'hi' ? hi : en);
-  const checklist: any[] = config?.checklist || [];
+  // JSESD solar drive: no mandatory checklist (client, 21 Dec).
+  const checklist: any[] = /^JSESD/.test(String(w.serial_no || '').toUpperCase()) ? [] : config?.checklist || [];
   const allYes = checklist.length === 0 || checklist.every(c => checks[c.key]);
 
   const doResubmit = async () => {
@@ -50,6 +52,7 @@ export default function WarrantyDetail() {
             <View><Text style={{ color: '#bbf7d0', fontSize: 11 }}>{t('customer').toUpperCase()}</Text><Text style={{ color: '#fff', fontWeight: '700' }}>{w.customer_name}</Text></View>
             <View style={{ alignItems: 'flex-end' }}><Text style={{ color: '#bbf7d0', fontSize: 11 }}>{t('valid_till').toUpperCase()}</Text><Text style={{ color: '#fff', fontWeight: '700' }}>{fmtDate(w.warranty_end)}</Text></View>
           </Row>
+          <Congrats wrNo={w.wr_no} hi={lang === 'hi'} />
         </View>
       ) : (
         <Card style={{ borderWidth: 2, borderColor: w.status === 'invalid' ? C.red : C.amber, backgroundColor: w.status === 'invalid' ? C.redBg : C.amberBg }}>
