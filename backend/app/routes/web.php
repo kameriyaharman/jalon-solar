@@ -18,22 +18,29 @@ function cart_lines(?array $user): array
     $delivery = $lines ? Store::deliveryCharge($subtotal, ($user['role'] ?? '') === 'dealer') : 0;
     return ['lines' => $lines, 'subtotal' => $subtotal, 'delivery' => $delivery, 'total' => $subtotal + $delivery];
 }
-/** Category tiles used by the header menu and the home page ("Shop by categories"). */
+/**
+ * Category tiles used by the header "All categories" menu and the home page.
+ * [label key, link, image (null = icon tile), sub-line key or null]. Items with no product yet open a WhatsApp enquiry.
+ */
 function site_categories(): array
 {
+    $ask = fn(string $what) => wa_link(setting('company_whatsapp', '919286800954'), 'Hello Jalon, please share price for ' . $what);
     return [
-        ['ct_inv', '/inverters', 'products/inverter-55.jpg'],
-        ['ct_ip65', '/shop?q=IP65', 'products/inverter-wide.jpg'],
-        ['ct_48', '/inverters?volt[]=48V', 'products/inverter-tall-3.jpg'],
-        ['ct_12', '/inverters?volt[]=12V&volt[]=24V', 'products/inverter-tall-2.jpg'],
-        ['ct_vfd', '/vfd', 'products/vfd.jpg'],
-        ['ct_acdb', '/accessories?sub=distribution', 'products/acdb-dcdb.jpg'],
-        ['ct_mccb', '/accessories?sub=dc_protection', 'products/dc-mccb.jpg'],
-        ['ct_spd', '/protection?sub=dc_protection', 'products/spd.jpg'],
-        ['ct_earth', '/accessories?sub=earthing', 'products/earthing-kit.jpg'],
-        ['ct_wire', '/accessories?sub=wiring', 'products/dc-wire.jpg'],
-        ['ct_fuse', '/shop?q=fuse', 'products/pv-fuse.jpg'],
-        ['ct_ovp', '/protection?sub=protection', 'products/voltage-protector.jpg'],
+        ['ct_ip21_12', '/inverters?volt[]=12V&ip=21', 'products/inverter-tall-2.jpg', null],
+        ['ct_ip21_24', '/inverters?volt[]=24V&ip=21', 'products/inverter-55.jpg', null],
+        ['ct_ip21_48', '/inverters?volt[]=48V&ip=21', 'products/inverter-tall-2.jpg', null],
+        ['ct_ip65_48', '/inverters?volt[]=48V&ip=65', 'products/inverter-tall.jpg', null],
+        ['ct_vfd', '/vfd', 'products/vfd.jpg', null],
+        ['ct_acdb', '/accessories?sub=distribution', 'products/acdb-dcdb.jpg', null],
+        ['ct_mcb', '/shop?q=MCB', 'products/dc-mcb.jpg', null],
+        ['ct_fuse_h', '/shop?q=fuse', 'products/pv-fuse.jpg', null],
+        ['ct_spd_acdc', '/shop?q=SPD', 'products/spd.jpg', null],
+        ['ct_wire_acdc', '/shop?q=wire', 'products/dc-wire.jpg', null],
+        ['ct_mc4', '/shop?q=MC4', 'products/mc4.jpg', null],
+        ['ct_tray', $ask('cable tray'), null, null],
+        ['ct_ovp', '/protection?sub=protection', 'products/voltage-protector.jpg', null],
+        ['ct_earth_la', '/accessories?sub=earthing', 'products/earthing-kit.jpg', 'ct_earth_d'],
+        ['ct_din', $ask('DIN rail'), null, null],
     ];
 }
 function page(string $view, array $data = []): void { view('web/' . $view, $data, 'web/layout'); }
@@ -54,7 +61,7 @@ $router->get('/', function () {
 foreach (['inverters', 'accessories', 'protection', 'vfd'] as $cat) {
     $router->get('/' . $cat, function () use ($cat) {
         $c = DB::one('SELECT * FROM categories WHERE slug = ?', [$cat]);
-        $f = ['category' => $cat, 'volt' => $_GET['volt'] ?? null, 'cap' => $_GET['cap'] ?? null, 'sub' => $_GET['sub'] ?? null, 'min' => $_GET['min'] ?? null, 'max' => $_GET['max'] ?? null, 'sort' => $_GET['sort'] ?? null, 'q' => $_GET['q'] ?? null];
+        $f = ['category' => $cat, 'volt' => $_GET['volt'] ?? null, 'cap' => $_GET['cap'] ?? null, 'sub' => $_GET['sub'] ?? null, 'ip' => in_array($_GET['ip'] ?? '', ['21', '65'], true) ? $_GET['ip'] : null, 'min' => $_GET['min'] ?? null, 'max' => $_GET['max'] ?? null, 'sort' => $_GET['sort'] ?? null, 'q' => $_GET['q'] ?? null];
         page($cat === 'vfd' ? 'vfd' : ($cat === 'inverters' ? 'listing' : 'accessories'), ['title' => tr($c, 'name'), 'cat' => $c, 'products' => Store::products($f), 'user' => Auth::user()]);
     });
 }
@@ -400,6 +407,20 @@ $router->get('/warranty/card/{file}', function ($file) {
     header('Content-Disposition: inline; filename="' . WarrantyCard::filename($wr) . '"');
     header('Content-Length: ' . filesize($f));
     readfile($f);
+    exit;
+});
+$router->get('/warranty-policy.pdf', function () {
+    if (!class_exists(\Mpdf\Mpdf::class)) { redirect('/terms'); }
+    $tmp = STORAGE . '/pdf/tmp';
+    if (!is_dir($tmp)) @mkdir($tmp, 0775, true);
+    $mpdf = new \Mpdf\Mpdf(['mode' => 'utf-8', 'format' => 'A4', 'tempDir' => $tmp, 'autoScriptToLang' => true, 'autoLangToFont' => true, 'default_font' => 'freesans', 'margin_top' => 16, 'margin_bottom' => 16]);
+    $block = fn(string $title, string $body) => '<h2 style="color:#1a5a33;font-size:15pt;margin:14pt 0 6pt">' . e($title) . '</h2><div style="font-size:10pt;line-height:1.5">' . nl2br(e($body)) . '</div>';
+    $html = '<div style="text-align:center"><h1 style="color:#0f2f1c;font-size:18pt;margin:0">JALON SOLAR ENERGY INDIA COMPANY</h1><div style="font-size:10pt;color:#555">' . e(setting('company_address')) . ' · Toll free ' . e(setting('toll_free')) . '</div></div>'
+        . $block('Warranty Policy & Terms and Conditions', legal_text('terms'))
+        . '<pagebreak />' . $block('Company Policy', legal_text('privacy'));
+    $mpdf->SetTitle('Jalon Solar Energy - Warranty Policy and Terms');
+    $mpdf->WriteHTML($html);
+    $mpdf->Output('Jalon-Warranty-Policy-and-Terms.pdf', \Mpdf\Output\Destination::INLINE);
     exit;
 });
 $router->get('/download/{id}', function ($id) {

@@ -291,6 +291,16 @@ function ic(string $name, int $size = 20): string
         'wa' => '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>',
         'calc' => '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
         'x' => '<path d="M6 6l12 12M18 6 6 18"/>',
+        'tray' => '<path d="M3 8h18v8H3z"/><path d="M7 8v8M11 8v8M15 8v8M19 8v8"/>',
+        'rail' => '<path d="M3 9h18v6H3z"/><path d="M3 11h18M3 13h18"/><circle cx="7" cy="12" r=".6"/><circle cx="17" cy="12" r=".6"/>',
     ];
     return '<svg class="ic" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($p[$name] ?? '') . '</svg>';
+}
+
+/** Link for a downloads row: the uploaded file, or the built-in warranty policy & T&C PDF. */
+function download_url(array $d): ?string
+{
+    if (!empty($d['file'])) return '/download/' . (int)$d['id'];
+    if (stripos((string)$d['title_en'], 'warranty policy') === 0) return '/warranty-policy.pdf';
+    return null;
 }
