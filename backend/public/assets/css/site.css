@@ -177,3 +177,5 @@ footer .bottom{border-top:1px solid #313b35;margin-top:36px;padding:18px 0 20px;
 @media(max-width:1100px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
 @media(max-width:900px){body.nav-open .nav-shade{z-index:49}}
 @media(max-width:800px){.slide .container{padding-top:34px}.s-img img{max-height:150px}}
+@media(max-width:1300px){.mainnav a{padding:7px 9px;font-size:13.5px}.mainnav .nav-cta{padding:7px 14px}.s-nav{display:none}}
+@media(max-width:1100px) and (min-width:901px){.mainnav a{padding:7px 7px;font-size:13px}}
