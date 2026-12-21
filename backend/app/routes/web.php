@@ -18,6 +18,24 @@ function cart_lines(?array $user): array
     $delivery = $lines ? Store::deliveryCharge($subtotal, ($user['role'] ?? '') === 'dealer') : 0;
     return ['lines' => $lines, 'subtotal' => $subtotal, 'delivery' => $delivery, 'total' => $subtotal + $delivery];
 }
+/** Category tiles used by the header menu and the home page ("Shop by categories"). */
+function site_categories(): array
+{
+    return [
+        ['ct_inv', '/inverters', 'products/inverter-55.jpg'],
+        ['ct_ip65', '/shop?q=IP65', 'products/inverter-wide.jpg'],
+        ['ct_48', '/inverters?volt[]=48V', 'products/inverter-tall-3.jpg'],
+        ['ct_12', '/inverters?volt[]=12V&volt[]=24V', 'products/inverter-tall-2.jpg'],
+        ['ct_vfd', '/vfd', 'products/vfd.jpg'],
+        ['ct_acdb', '/accessories?sub=distribution', 'products/acdb-dcdb.jpg'],
+        ['ct_mccb', '/accessories?sub=dc_protection', 'products/dc-mccb.jpg'],
+        ['ct_spd', '/protection?sub=dc_protection', 'products/spd.jpg'],
+        ['ct_earth', '/accessories?sub=earthing', 'products/earthing-kit.jpg'],
+        ['ct_wire', '/accessories?sub=wiring', 'products/dc-wire.jpg'],
+        ['ct_fuse', '/shop?q=fuse', 'products/pv-fuse.jpg'],
+        ['ct_ovp', '/protection?sub=protection', 'products/voltage-protector.jpg'],
+    ];
+}
 function page(string $view, array $data = []): void { view('web/' . $view, $data, 'web/layout'); }
 
 // ---------------- language
@@ -31,7 +49,7 @@ $router->get('/hi', function () { I18n::set('hi'); redirect('/'); });
 
 // ---------------- pages
 $router->get('/', function () {
-    page('home', ['title' => t('meta_title'), 'cats' => DB::all('SELECT * FROM categories ORDER BY sort'), 'best' => Store::products(['category' => 'inverters', 'bestseller' => 1, 'limit' => 4]), 'hero' => Store::product('jse-5-5kw-24v')]);
+    page('home', ['title' => t('meta_title'), 'cats' => DB::all('SELECT * FROM categories ORDER BY sort'), 'best' => Store::products(['category' => 'inverters', 'bestseller' => 1, 'limit' => 4]), 'hero' => Store::product('jse-5-5kw-24v'), 'latest' => Store::products(['limit' => 40])]);
 });
 foreach (['inverters', 'accessories', 'protection', 'vfd'] as $cat) {
     $router->get('/' . $cat, function () use ($cat) {
