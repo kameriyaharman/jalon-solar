@@ -69,7 +69,7 @@ export default function NewWarranty() {
       if (!isDrive) checklist.forEach(c => { body[c.key] = 1; });
       const r = await api('/api/warranty', { body });
       const done = r.warranty.status === 'verified';
-      Alert.alert(done ? '🎉 ' + L('बधाई हो!', 'Congratulations!') : '✓ ' + L('भेज दिया गया!', 'Sent!'), done
+      Alert.alert(done ? '🌹 ' + L('बधाई हो!', 'Congratulations!') : '✓ ' + L('भेज दिया गया!', 'Sent!'), done
         ? `${L('आपका वारंटी कार्ड कंपनी में अपलोड हो गया है।', 'Your registration is done and your warranty card has started.')}\n${L('आपका वारंटी कार्ड नंबर है:', 'Your warranty card number is:')} ${r.warranty.wr_no}\n\n${L('धन्यवाद', 'Thank you')}`
         : `${r.warranty.wr_no} · ${L('वेरिफिकेशन बाकी', 'verification pending')}`, [{ text: 'OK', onPress: () => router.replace(`/warranty/${r.warranty.id}`) }]);
     } catch (e: any) { Alert.alert('', e.message); } finally { setBusy(false); }

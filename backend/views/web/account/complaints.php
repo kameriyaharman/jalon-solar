@@ -1,6 +1,6 @@
 <div class="container acct"><?php partial('web/account/_nav', ['user' => $user]) ?>
 <div><div style="display:flex;justify-content:space-between;align-items:center"><h1 class="h2" style="font-size:28px"><?= t('complaints') ?></h1><a class="btn btn-d btn-sm" href="/support#complaint">+ <?= t('raise_complaint') ?></a></div>
-<?php if (!$complaints): ?><div class="panel mut">No complaints. 🎉</div><?php endif ?>
+<?php if (!$complaints): ?><div class="panel mut">No complaints. 🌹</div><?php endif ?>
 <?php foreach ($complaints as $c): ?><div class="panel" style="margin-bottom:14px">
   <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b><?= e($c['ticket_no']) ?></b> · <?= e($c['problem']) ?><?= $c['error_code'] ? ' · ' . e($c['error_code']) : '' ?><div class="small mut">SN <?= e($c['serial_no'] ?: '—') ?> · <?= fmt_date($c['created_at']) ?></div></div><span class="pill <?= in_array($c['status'], ['resolved', 'closed']) ? 'p-ok' : 'p-wait' ?>"><?= e(ucwords(str_replace('_', ' ', $c['status']))) ?></span></div>
   <?php if ($c['technician_name']): ?><p class="small">👷 <?= e($c['technician_name']) ?> <?= $c['technician_mobile'] ? '· <a href="tel:' . e($c['technician_mobile']) . '">' . e($c['technician_mobile']) . '</a>' : '' ?><?= $c['visit_at'] ? ' · ' . fmt_date($c['visit_at'], 'd M, h:i A') : '' ?></p><?php endif ?>

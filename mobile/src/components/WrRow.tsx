@@ -31,7 +31,7 @@ function Progress({ status, hi }: { status: string; hi: boolean }) {
 export function Congrats({ wrNo, hi }: { wrNo: string; hi: boolean }) {
   return (
     <View style={{ marginTop: 10, padding: 12, borderRadius: 12, backgroundColor: C.g100, borderWidth: 1, borderColor: C.g600 }}>
-      <Text style={{ fontWeight: '900', fontSize: 16, color: C.g800 }}>🎉 {hi ? 'बधाई हो!' : 'Congratulations!'}</Text>
+      <Text style={{ fontWeight: '900', fontSize: 16, color: C.g800 }}>🌹 {hi ? 'बधाई हो!' : 'Congratulations!'}</Text>
       <Text style={{ marginTop: 4, color: C.ink, lineHeight: 21 }}>{hi ? 'आपका वारंटी कार्ड कंपनी में अपलोड हो गया है।' : 'Your registration is done and your warranty card has started.'}</Text>
       <Text style={{ marginTop: 6, color: C.ink }}>{hi ? 'आपका वारंटी कार्ड नंबर है: ' : 'Your warranty card number is: '}<Text style={{ fontWeight: '900' }}>{wrNo}</Text></Text>
       <Text style={{ marginTop: 6, fontWeight: '800', color: C.g700 }}>{hi ? 'धन्यवाद' : 'Thank you'}</Text>
