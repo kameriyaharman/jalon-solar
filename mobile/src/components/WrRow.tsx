@@ -27,6 +27,18 @@ function Progress({ status, hi }: { status: string; hi: boolean }) {
   );
 }
 
+/** Client (21 Dec): shown once the warranty is registered — inverter (after company check) and solar drive (straight away). */
+export function Congrats({ wrNo, hi }: { wrNo: string; hi: boolean }) {
+  return (
+    <View style={{ marginTop: 10, padding: 12, borderRadius: 12, backgroundColor: C.g100, borderWidth: 1, borderColor: C.g600 }}>
+      <Text style={{ fontWeight: '900', fontSize: 16, color: C.g800 }}>🎉 {hi ? 'बधाई हो!' : 'Congratulations!'}</Text>
+      <Text style={{ marginTop: 4, color: C.ink, lineHeight: 21 }}>{hi ? 'आपका वारंटी कार्ड कंपनी में अपलोड हो गया है।' : 'Your registration is done and your warranty card has started.'}</Text>
+      <Text style={{ marginTop: 6, color: C.ink }}>{hi ? 'आपका वारंटी कार्ड नंबर है: ' : 'Your warranty card number is: '}<Text style={{ fontWeight: '900' }}>{wrNo}</Text></Text>
+      <Text style={{ marginTop: 6, fontWeight: '800', color: C.g700 }}>{hi ? 'धन्यवाद' : 'Thank you'}</Text>
+    </View>
+  );
+}
+
 export function WrRow({ r }: { r: any }) {
   const { t, lang } = useSession();
   return (
@@ -37,7 +49,7 @@ export function WrRow({ r }: { r: any }) {
       </Row>
       <Text style={{ marginTop: 4, fontWeight: '600' }}>{r.customer_name} · {r.capacity} {r.volt}</Text>
       <Mut>S.N. {r.serial_no} · {fmtDate(r.submitted_at)}</Mut>
-      <Progress status={r.status} hi={lang === 'hi'} />
+      {r.status === 'verified' ? <Congrats wrNo={r.wr_no} hi={lang === 'hi'} /> : <Progress status={r.status} hi={lang === 'hi'} />}
       {r.status === 'invalid' && <Text style={{ color: C.red, marginTop: 4 }}>{t('reason')}: {lang === 'hi' ? r.invalid_reason_hi || r.invalid_reason_en : r.invalid_reason_en}</Text>}
       {r.status === 'verified' && r.warranty_end && <Text style={{ color: C.g700, marginTop: 4 }}>{t('valid_till')} {fmtDate(r.warranty_end)}</Text>}
     </Card>

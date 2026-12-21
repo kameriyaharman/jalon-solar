@@ -52,6 +52,11 @@ export default function NewWarranty() {
     } catch (e: any) { Alert.alert('', e.message); } finally { setBusy(false); }
   };
 
+  // Client (21 Dec): JSESD solar drive skips the mandatory-check page; it shows only for inverters.
+  const isDrive = /^JSESD/.test(String(lookup?.series || ''));
+  // Client (21 Dec): solar drive has no checklist / video pages — after "Check" the warranty is registered directly.
+  const shown = STEPS.map((_, i) => i).filter(i => !(isDrive && i >= 4));
+  const go = (dir: 1 | -1) => setStep(s => s + dir);
   const allYes = checklist.every(c => checks[c.key] === true);
   const noItem = checklist.find(c => checks[c.key] === false);
   const custOk = f.customer_name.trim().length > 1 && f.customer_whatsapp.replace(/\D/g, '').length >= 10 && f.customer_pincode.replace(/\D/g, '').length === 6;
@@ -61,9 +66,12 @@ export default function NewWarranty() {
     setBusy(true);
     try {
       const body: any = { ...f, serial_no: sn, lang, upload_id: uploadId };
-      checklist.forEach(c => { body[c.key] = 1; });
+      if (!isDrive) checklist.forEach(c => { body[c.key] = 1; });
       const r = await api('/api/warranty', { body });
-      Alert.alert('✓ ' + L('भेज दिया गया!', 'Sent!'), `${r.warranty.wr_no} · ${L('वेरिफिकेशन बाकी', 'verification pending')}`, [{ text: 'OK', onPress: () => router.replace(`/warranty/${r.warranty.id}`) }]);
+      const done = r.warranty.status === 'verified';
+      Alert.alert(done ? '🎉 ' + L('बधाई हो!', 'Congratulations!') : '✓ ' + L('भेज दिया गया!', 'Sent!'), done
+        ? `${L('आपका वारंटी कार्ड कंपनी में अपलोड हो गया है।', 'Your registration is done and your warranty card has started.')}\n${L('आपका वारंटी कार्ड नंबर है:', 'Your warranty card number is:')} ${r.warranty.wr_no}\n\n${L('धन्यवाद', 'Thank you')}`
+        : `${r.warranty.wr_no} · ${L('वेरिफिकेशन बाकी', 'verification pending')}`, [{ text: 'OK', onPress: () => router.replace(`/warranty/${r.warranty.id}`) }]);
     } catch (e: any) { Alert.alert('', e.message); } finally { setBusy(false); }
   };
 
@@ -72,8 +80,8 @@ export default function NewWarranty() {
   return (
     <Screen brand={false}>
       <Stack.Screen options={{ title: 'E-Warranty Card' }} />
-      <EwcHeader page={STEPS[step].page} sub={`${step + 1}/${STEPS.length} · ${L(STEPS[step].hi, STEPS[step].en)}`} />
-      <Row style={{ gap: 4, marginBottom: 14 }}>{STEPS.map((s, i) => <View key={i} style={{ flex: 1, height: 5, borderRadius: 3, backgroundColor: i <= step ? C.g600 : C.line }} />)}</Row>
+      <EwcHeader page={STEPS[step].page} sub={`${shown.indexOf(step) + 1}/${shown.length} · ${L(STEPS[step].hi, STEPS[step].en)}`} />
+      <Row style={{ gap: 4, marginBottom: 14 }}>{shown.map((i) => <View key={i} style={{ flex: 1, height: 5, borderRadius: 3, backgroundColor: i <= step ? C.g600 : C.line }} />)}</Row>
 
       {step === 0 && <>
         <H2>भाषा चुनें / Choose language</H2>
@@ -130,7 +138,7 @@ export default function NewWarranty() {
           <KV k={L('नाम', 'Name')} v={f.customer_name} /><KV k={L('पिन', 'Pin')} v={f.customer_pincode} /><KV k="WhatsApp" v={f.customer_whatsapp} />
           <KV k={L('भाषा', 'Language')} v={lang === 'hi' ? 'हिंदी' : 'English'} />
         </Card>
-        <Mut style={{ marginBottom: 6 }}>{L('सब सही है? OK दबाने पर अगला पेज खुलेगा।', 'All correct? Press OK to open the next page.')}</Mut>
+        <Mut style={{ marginBottom: 6 }}>{isDrive ? L('सब सही है? नीचे दबाते ही वारंटी रजिस्टर हो जाएगी।', 'All correct? Press below to register the warranty.') : L('सब सही है? OK दबाने पर अगला पेज खुलेगा।', 'All correct? Press OK to open the next page.')}</Mut>
       </>}
 
       {step === 4 && <>
@@ -161,8 +169,9 @@ export default function NewWarranty() {
       </>}
 
       <Row style={{ marginTop: 18, gap: 10 }}>
-        {step > 0 && <Btn kind="outline" title={step === 3 ? '✎ ' + L('बदलें', 'Edit') : '← ' + t('back')} onPress={() => setStep(step - 1)} style={{ flex: 1 }} />}
-        {step < 5 && <Btn title={step === 3 ? '✓ OK — ' + L('अगला पेज', 'next page') : step === 4 ? L('आगे — पेज 2 →', 'Next — page 2 →') : t('next') + ' →'} onPress={() => setStep(step + 1)} disabled={!canNext} style={{ flex: 2 }} />}
+        {step > 0 && <Btn kind="outline" title={step === 3 ? '✎ ' + L('बदलें', 'Edit') : '← ' + t('back')} onPress={() => go(-1)} style={{ flex: 1 }} />}
+        {isDrive && step === 3 && <Btn title={'✓ ' + L('वारंटी रजिस्टर करें', 'Register warranty')} onPress={submit} loading={busy} style={{ flex: 2 }} />}
+        {step < 5 && !(isDrive && step === 3) && <Btn title={step === 3 ? '✓ OK — ' + L('अगला पेज', 'next page') : step === 4 ? L('आगे — पेज 2 →', 'Next — page 2 →') : t('next') + ' →'} onPress={() => go(1)} disabled={!canNext} style={{ flex: 2 }} />}
       </Row>
     </Screen>
   );
