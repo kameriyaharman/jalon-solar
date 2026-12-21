@@ -15,7 +15,7 @@ $rmax = max(1, ...array_map(fn($r) => (int)$r['c'], $reasons ?: [['c' => 1]]));
     <div class="bars"><?php for ($d = 1; $d <= $days; $d++): $c = (int)($map[$d] ?? 0); ?><div class="bar" title="<?= $d ?> <?= date('M') ?>: <?= $c ?>" style="height:<?= max(2, round($c / $max * 100)) ?>%;<?= $d > (int)date('j') ? 'background:#e6eee8' : '' ?>"><?php if ($d % 3 === 1): ?><span><?= $d ?></span><?php endif ?></div><?php endfor ?></div>
   </div>
   <div class="card"><h3>Invalid reasons (<?= date('M') ?>)</h3>
-    <?php if (!$reasons): ?><div class="empty">No invalid registrations this month 🌹</div><?php endif ?>
+    <?php if (!$reasons): ?><div class="empty">No invalid registrations this month 🎉</div><?php endif ?>
     <?php foreach ($reasons as $r): ?><div class="hbar"><div class="lbl"><?= e($r['r']) ?></div><div class="track"><div class="fill" style="width:<?= round($r['c'] / $rmax * 100) ?>%"></div></div><b><?= (int)$r['c'] ?></b></div><?php endforeach ?>
   </div>
 </div>
