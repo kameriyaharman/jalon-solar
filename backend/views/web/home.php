@@ -5,34 +5,33 @@ usort($newest, fn($a, $b) => $b['id'] <=> $a['id']);
 $newest = array_slice($newest, 0, 8);
 $invPrices = array_filter(array_map(fn($p) => $p['category_slug'] === 'inverters' ? $p['price'] : null, $latest), fn($v) => $v !== null && $v > 0);
 $from = $invPrices ? money(min($invPrices)) : '';
-// [tag key or null, title, sub-line, link, background, product photo]
-$slides = [
-    [null, $from ? str_replace(':price', $from, t('s1_t')) : t('ct_inv'), t('s1_d'), '/inverters?ip=21', 'img/hero-house.jpg', 'img/products/inverter-55.jpg'],
-    [null, t('s4_t'), t('s4_d'), '/inverters?ip=65', 'img/solar-roof.jpg', 'img/products/inverter-tall.jpg'],
-    ['s2_tag', t('s2_t'), t('s2_d'), '/vfd', 'img/vfd-range.jpg', 'img/products/vfd.jpg'],
-    [null, t('s3_t'), t('s3_d'), '/accessories', 'img/solar-roof.jpg', 'img/products/acdb-dcdb.jpg'],
-    [null, t('s5_t'), t('s5_d'), '/protection', 'img/hero-house.jpg', 'img/products/spd.jpg'],
+// Product photos that change on the right of the banner (cut-out PNGs), like the reference site.
+$heroProducts = [
+    ['hero/inverter-ip21.png', t('ct_ip21_24'), '/inverters?ip=21'],
+    ['hero/solar-drive.png', t('ct_vfd'), '/vfd'],
+    ['hero/acdb-dcdb.png', t('ct_acdb'), '/accessories?sub=distribution'],
+    ['hero/inverter-ip21-b.png', t('ct_ip21_48'), '/inverters?volt[]=48V&ip=21'],
+    ['hero/dc-mcb.png', t('ct_mcb'), '/shop?q=MCB'],
+    ['hero/solar-drive-b.png', t('ct_vfd'), '/vfd'],
 ];
 ?>
-<section class="hero-slider" id="heroSlider" aria-roledescription="carousel"><div class="track">
-  <?php foreach ($slides as $i => [$tag, $tt, $dd, $href, $bg, $prod]): ?>
-  <div class="slide" style="--bg:url('<?= asset($bg) ?>')">
-    <div class="container">
-      <div class="s-txt">
-        <?php if ($tag): ?><span class="s-tag"><?= t($tag) ?></span><?php endif ?>
-        <h<?= $i ? 2 : 1 ?> class="s-h"><?= e($tt) ?></h<?= $i ? 2 : 1 ?>>
-        <span class="s-line"></span>
-        <p><?= e($dd) ?></p>
-        <div class="s-cta"><a class="btn btn-y" href="<?= e($href) ?>"><?= t('shop_now') ?> <?= ic('arrow', 18) ?></a><a class="btn btn-ghost" href="/solar-calculator"><?= ic('calc', 18) ?> <?= t('which_inverter') ?></a></div>
+<section class="hero-banner">
+  <div class="container">
+    <div class="s-txt">
+      <h1 class="s-h"><?= e($from ? str_replace(':price', $from, t('s1_t')) : t('ct_inv')) ?></h1>
+      <span class="s-line"></span>
+      <p><?= e(t('s1_d')) ?></p>
+      <div class="s-cta"><a class="btn btn-y" href="/inverters"><?= t('shop_now') ?> <?= ic('arrow', 18) ?></a><a class="btn btn-ghost" href="/solar-calculator"><?= ic('calc', 18) ?> <?= t('which_inverter') ?></a></div>
+    </div>
+    <div class="hp-stage">
+      <div class="hp-items" id="heroProducts">
+        <?php foreach ($heroProducts as $i => [$img, $label, $href]): ?>
+        <a class="hp-item<?= $i === 0 ? ' on' : '' ?>" href="<?= e($href) ?>" title="<?= e($label) ?>"><img src="<?= asset('img/' . $img) ?>" alt="<?= e($label) ?>" <?= $i > 1 ? 'loading="lazy"' : '' ?>></a>
+        <?php endforeach ?>
       </div>
-      <div class="s-img"><div class="glow"></div><img src="<?= asset($prod) ?>" alt="" <?= $i ? 'loading="lazy"' : '' ?>></div>
+      <div class="podium" aria-hidden="true"><span></span></div>
     </div>
   </div>
-  <?php endforeach ?>
-  </div>
-  <button class="s-nav prev" type="button" aria-label="Previous"><?= ic('left', 22) ?></button>
-  <button class="s-nav next" type="button" aria-label="Next"><?= ic('right', 22) ?></button>
-  <div class="dots"><?php foreach ($slides as $i => $_): ?><button type="button" class="<?= $i === 0 ? 'on' : '' ?>" aria-label="Slide <?= $i + 1 ?>"></button><?php endforeach ?></div>
 </section>
 
 <div class="badges"><div class="badges-track">
