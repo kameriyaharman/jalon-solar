@@ -85,27 +85,25 @@
   if (pc) pc.addEventListener('click', () => { const v = $('#pin').value.replace(/\D/g, ''); $('#pinRes').textContent = v.length === 6 ? '✓ ' + v + ' — delivery in 3–5 days · charges shown at checkout' : 'Enter a 6-digit pincode'; });
 })();
 
-// home hero slider: slides left every 5 s (same as the reference site)
+// home banner: product photo changes like the reference site —
+// the current photo slides out to the left while the next slides in from the right (0.6 s, ease-out), then waits 2 s.
 (function () {
-  const s = document.getElementById('heroSlider');
-  if (!s) return;
-  const track = s.querySelector('.track');
-  const n = track.children.length;
-  const dots = Array.from(s.querySelectorAll('.dots button'));
-  let i = 0, timer;
-  const go = (k) => {
-    i = (k + n) % n;
-    track.style.transform = 'translateX(' + (-100 * i) + '%)';
-    dots.forEach((x, j) => x.classList.toggle('on', j === i));
+  const box = document.getElementById('heroProducts');
+  if (!box) return;
+  const items = Array.from(box.children);
+  if (items.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const INTERVAL = 2000, ANIM = 600;
+  let i = 0, timer = null, paused = false;
+  const next = () => {
+    const cur = items[i];
+    i = (i + 1) % items.length;
+    const nxt = items[i];
+    cur.classList.remove('on', 'in'); cur.classList.add('out');
+    nxt.classList.remove('out'); nxt.classList.add('in', 'on');
+    setTimeout(() => cur.classList.remove('out'), ANIM);
+    schedule();
   };
-  const play = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(i + 1), 5000); };
-  s.querySelector('.prev').addEventListener('click', () => { go(i - 1); play(); });
-  s.querySelector('.next').addEventListener('click', () => { go(i + 1); play(); });
-  dots.forEach((d, k) => d.addEventListener('click', () => { go(k); play(); }));
-  s.addEventListener('mouseenter', () => clearInterval(timer));
-  s.addEventListener('mouseleave', play);
-  let x0 = null;
-  s.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  s.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
-  play();
+  const schedule = () => { clearTimeout(timer); if (!paused) timer = setTimeout(next, ANIM + INTERVAL); };
+  document.addEventListener('visibilitychange', () => { paused = document.hidden; schedule(); });
+  schedule();
 })();
