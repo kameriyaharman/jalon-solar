@@ -94,6 +94,7 @@ $acct = $u ? ($u['role'] === 'dealer' ? '/dealer' : '/account/orders') : '/login
     </div>
     <div class="bottom">
       <span>© <?= date('Y') ?> Jalon Solar Energy India Co. · <a href="/privacy"><?= t('privacy') ?></a> · <a href="/terms"><?= t('terms') ?></a></span>
+      <span class="dev-by">Developed by <b>Custom E Solution</b></span>
       <span class="soc"><a href="mailto:<?= e($email) ?>" title="<?= t('email') ?>"><?= ic('mail', 18) ?></a><a href="https://maps.google.com/?q=<?= rawurlencode($addr) ?>" target="_blank" rel="noopener" title="<?= t('location') ?>"><?= ic('pin', 18) ?></a><a href="<?= e(wa_link($wa, 'Hello Jalon Solar Energy')) ?>" target="_blank" rel="noopener" title="WhatsApp"><?= ic('wa', 18) ?></a><a href="tel:<?= e(preg_replace('/\D/', '', $tf)) ?>" title="<?= t('phone') ?>"><?= ic('phone', 18) ?></a></span>
     </div>
   </div>

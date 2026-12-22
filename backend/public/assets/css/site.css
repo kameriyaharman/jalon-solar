@@ -233,3 +233,4 @@ footer .bottom{border-top:1px solid #313b35;margin-top:36px;padding:18px 0 20px;
   .hero-banner .s-h{font-size:22px;margin-top:0}.hero-banner .s-txt p{font-size:12px}.hero-banner .s-line{margin:12px 0 8px;width:120px}
   .hero-banner .s-cta{margin-top:14px;gap:8px}.hero-banner .s-cta .btn{padding:9px 14px;font-size:13px}.hero-banner .s-cta .btn-ghost{display:none}
   .hp-stage{height:210px}.hp-items{bottom:44px}.podium{height:48px;bottom:10px;width:92%}.podium:before{height:24px}.podium:after{top:12px;height:28px}}
+footer .dev-by{color:#8fa197}footer .dev-by b{color:var(--y);font-weight:600}@media(max-width:700px){footer .bottom{flex-direction:column;align-items:flex-start}}
