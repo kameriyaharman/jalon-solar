@@ -161,4 +161,26 @@ if ($wantDemo && !Settings::get('demo_seeded')) {
     Settings::set('demo_seeded', date('c'));
     migrate_log('Demo data loaded');
 }
+// Client's PDFs (23 Dec 2026): catalogue + installation guide go into the website Downloads box once.
+// Copied to the volume so a later upload in CRM → Content → Downloads replaces them as usual.
+if (!Settings::get('docs_2026_12_23')) {
+    $docs = [
+        ['jalon-hybrid-inverter-catalogue.pdf', "title_en LIKE 'Product catalogue%'", null],
+        ['jalon-inverter-installation-guide.pdf', "title_en = 'User manual'", ['Installation guide (for warranty)', 'इंस्टॉलेशन गाइड (वारंटी के लिए)']],
+    ];
+    foreach ($docs as [$file, $where, $rename]) {
+        $src = APP_ROOT . '/resources/docs/' . $file;
+        $row = DB::one("SELECT * FROM downloads WHERE $where ORDER BY id LIMIT 1");
+        if (!$row || !is_file($src) || !empty($row['file'])) continue;
+        $dir = STORAGE . '/uploads/files/docs';
+        if (!is_dir($dir)) mkdir($dir, 0775, true);
+        if (!copy($src, $dir . '/' . $file)) continue;
+        $set = ['file' => 'files/docs/' . $file, 'subtitle' => 'PDF'];
+        if ($rename) { $set['title_en'] = $rename[0]; $set['title_hi'] = $rename[1]; }
+        DB::update('downloads', $set, 'id = ?', [$row['id']]);
+        migrate_log("Download '{$row['title_en']}' now has $file");
+    }
+    Settings::set('docs_2026_12_23', date('c'));
+}
+
 migrate_log('Done.');
