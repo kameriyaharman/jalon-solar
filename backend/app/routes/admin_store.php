@@ -157,6 +157,65 @@ $router->post('/admin/content/{kind}', function ($kind) {
     redirect('/admin/content');
 });
 
+$router->get('/admin/website', function () {
+    Auth::requireStaff(['admin']);
+    view('admin/website', [
+        'slides' => hero_slides(), 'groups' => editable_texts(),
+        'defEn' => I18n::defaults('en'), 'defHi' => I18n::defaults('hi'),
+        'ovEn' => json_decode((string)setting('txt_en', ''), true) ?: [], 'ovHi' => json_decode((string)setting('txt_hi', ''), true) ?: [],
+        'title' => 'Website content',
+    ], 'admin/layout');
+});
+$router->post('/admin/website/text', function () {
+    Auth::requireStaff(['admin']);
+    csrf_check();
+    $keys = array_merge(...array_values(editable_texts()));
+    foreach (['en', 'hi'] as $l) {
+        $def = I18n::defaults($l);
+        $ov = json_decode((string)setting('txt_' . $l, ''), true) ?: [];
+        foreach ($keys as $k) {
+            if (!isset($_POST[$l][$k])) continue;
+            $v = trim((string)$_POST[$l][$k]);
+            if ($v === '' || $v === ($def[$k] ?? null)) unset($ov[$k]); else $ov[$k] = $v;
+        }
+        Settings::set('txt_' . $l, $ov ? json_encode($ov, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '');
+    }
+    flash('Website text saved');
+    redirect('/admin/website#texts');
+});
+$router->post('/admin/website/hero', function () {
+    Auth::requireStaff(['admin']);
+    csrf_check();
+    $old = hero_slides();
+    $rows = [];
+    foreach ($old as $i => $r) {
+        if (!empty($_POST['remove'][$i])) continue;
+        $r['href'] = trim((string)($_POST['href'][$i] ?? $r['href'] ?? ''));
+        $r['label'] = trim((string)($_POST['label'][$i] ?? $r['label'] ?? ''));
+        $r['_sort'] = (int)($_POST['sort'][$i] ?? $i + 1);
+        $rows[] = $r;
+    }
+    $files = $_FILES['photos'] ?? null;
+    if ($files && is_array($files['name'])) {
+        foreach ($files['name'] as $j => $n) {
+            if ($n === '' || count($rows) >= 12) continue;
+            $f = ['name' => $n, 'tmp_name' => $files['tmp_name'][$j], 'error' => $files['error'][$j], 'size' => $files['size'][$j]];
+            if ($p = save_uploaded_file($f, 'pimg', ['jpg', 'jpeg', 'png', 'webp'])) {
+                $rows[] = ['img' => $p, 'href' => trim((string)($_POST['new_href'] ?? '')) ?: '/shop', 'label' => trim((string)($_POST['new_label'] ?? '')), '_sort' => 100 + $j];
+            }
+        }
+    }
+    usort($rows, fn($a, $b) => $a['_sort'] <=> $b['_sort']);
+    $rows = array_map(function ($r) { unset($r['_sort']); return $r; }, $rows);
+    if (!$rows) {
+        flash('Keep at least one banner photo');
+        redirect('/admin/website');
+    }
+    Settings::set('hero_slides', json_encode($rows, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    flash('Banner photos saved');
+    redirect('/admin/website');
+});
+
 $router->get('/admin/settings', function () {
     Auth::requireStaff(['admin']);
     $staff = DB::all("SELECT * FROM users WHERE role IN ('admin','verifier') ORDER BY role, id");

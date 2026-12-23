@@ -33,6 +33,7 @@ $f = flash();
     <a class="<?= $on('/admin/surveys') ?>" href="/admin/surveys">🧮 Surveys &amp; quotations</a>
     <a class="<?= $on('/admin/leads') ?>" href="/admin/leads">📨 Enquiries &amp; dealer leads <?php if ($newLeads): ?><span class="cnt"><?= $newLeads ?></span><?php endif ?></a>
     <a class="<?= $on('/admin/customers') ?>" href="/admin/customers">👥 Customers</a>
+    <a class="<?= $on('/admin/website') ?>" href="/admin/website">🖼 Website content</a>
     <a class="<?= $on('/admin/content') ?>" href="/admin/content">🗂 Stores, downloads, schemes</a>
     <div class="grp">System</div>
     <a class="<?= $on('/admin/settings') ?>" href="/admin/settings">⚙ Settings &amp; users</a>

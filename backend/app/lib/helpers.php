@@ -322,3 +322,34 @@ function product_photos(array $p): array
     $list = array_merge([$p['image'] ?? null], json_decode((string)($p['gallery'] ?? ''), true) ?: []);
     return array_values(array_unique(array_filter($list, fn($v) => is_string($v) && $v !== '')));
 }
+
+
+/** Photos that change on the right of the home banner: edited in CRM → Website content. */
+function hero_slides(): array
+{
+    $rows = json_decode((string)setting('hero_slides', ''), true);
+    if (is_array($rows) && $rows) {
+        return array_values(array_filter($rows, fn($r) => !empty($r['img'])));
+    }
+    return [
+        ['img' => 'hero/inverter-ip21.png', 'href' => '/inverters?ip=21', 'label' => 'Hybrid solar inverter'],
+        ['img' => 'hero/solar-drive.png', 'href' => '/vfd', 'label' => 'Solar drive'],
+        ['img' => 'hero/acdb-dcdb.png', 'href' => '/accessories?sub=distribution', 'label' => 'ACDB / DCDB'],
+        ['img' => 'hero/inverter-ip21-b.png', 'href' => '/inverters?volt[]=48V&ip=21', 'label' => 'Hybrid solar inverter 48V'],
+        ['img' => 'hero/dc-mcb.png', 'href' => '/shop?q=MCB', 'label' => 'DC MCB'],
+        ['img' => 'hero/solar-drive-b.png', 'href' => '/vfd', 'label' => 'Solar drive'],
+    ];
+}
+
+/** Website texts that can be edited in CRM → Website content, grouped for the form. */
+function editable_texts(): array
+{
+    return [
+        'Home banner' => ['s1_t', 's1_d', 'shop_now', 'which_inverter'],
+        'Badges strip' => ['bd_msme', 'bd_msme_d', 'bd_amz', 'bd_amz_d', 'tr2', 'tr2d', 'bd_im', 'bd_im_d', 'bd_fk', 'bd_fk_d', 'tr3', 'tr3d', 'tr4', 'tr4d', 'tech_support_top'],
+        'Category tiles' => ['shop_by_categories', 'ct_ip21_12', 'ct_ip21_24', 'ct_ip21_48', 'ct_ip65_48', 'ct_vfd', 'ct_acdb', 'ct_mcb', 'ct_fuse_h', 'ct_spd_acdc', 'ct_wire_acdc', 'ct_mc4', 'ct_tray', 'ct_ovp', 'ct_earth_la', 'ct_earth_d', 'ct_din'],
+        'Home sections' => ['all_products', 'latest_products', 'p1_k', 'p1_t', 'p1_d', 'p2_k', 'p2_t', 'p2_d', 'ew_k', 'ew_t', 'ew_d', 'ew_s1', 'ew_s2', 'ew_s3', 'g1', 'g1d', 'g2', 'g2d', 'g3', 'g3d'],
+        'Product page' => ['incl_gst', 'gst_incl', 'delivery_days', 'charges_pin', 'wty_policy_terms', 'add_to_cart', 'buy_now'],
+        'Footer & SEO' => ['footer_about', 'support_hours', 'tr6', 'tr6d', 'meta_title', 'meta_desc'],
+    ];
+}
