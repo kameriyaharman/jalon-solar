@@ -31,7 +31,7 @@ final class Store
         }
         if (!empty($f['ip'])) {
             // ip=65 → IP65 outdoor models, ip=21 → the rest (indoor IP21)
-            $where[] = ($f['ip'] === '65' ? '' : 'NOT ') . "(p.name_en LIKE '%IP65%' OR p.badge = 'IP65')";
+            $where[] = ($f['ip'] === '65' ? '' : 'NOT ') . "(p.name_en LIKE '%IP65%' OR COALESCE(p.badge, '') = 'IP65')";
         }
         if (!empty($f['sub'])) {
             $where[] = 'p.sub_group = ?';
@@ -108,7 +108,8 @@ final class Store
             'best_for' => $p['best_for'],
             'badge' => $p['badge'],
             'is_bestseller' => (bool)$p['is_bestseller'],
-            'image' => $p['image'] ? url('/assets/img/' . $p['image']) : null,
+            'image' => $p['image'] ? product_img($p['image'], true) : null,
+            'photos' => array_map(fn($x) => product_img($x, true), product_photos($p)),
             'specs' => $p['specs'] ? json_decode($p['specs'], true) : new stdClass(),
             'features' => $p['features'] ? json_decode($p['features'], true) : [],
             'in_stock' => (int)$p['stock'] > 0,

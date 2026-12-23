@@ -79,7 +79,7 @@ $acct = $u ? ($u['role'] === 'dealer' ? '/dealer' : '/account/orders') : '/login
       <div class="f-brand">
         <a class="logo" href="/"><img src="<?= asset('img/logo.jpg') ?>" alt=""><div><b>JALON SOLAR ENERGY</b><small>INDIA COMPANY</small></div></a>
         <p><?= t('footer_about') ?></p>
-        <div class="pay"><b><?= ic('shield', 16) ?> <?= t('secure_pay') ?></b><div><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net banking</span><span>EMI</span><span>COD</span></div></div>
+        <div class="pay"><b><?= ic('shield', 16) ?> <?= t('secure_pay') ?></b><div><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net banking</span><span>COD</span></div></div>
       </div>
       <div><h4><?= t('shop') ?></h4><a href="/inverters"><?= t('nav_inverters') ?></a><a href="/vfd"><?= t('nav_drives') ?></a><a href="/accessories"><?= t('nav_accessories') ?></a><a href="/protection"><?= t('protection') ?></a><a href="/shop"><?= t('all_products') ?></a></div>
       <div><h4><?= t('help') ?></h4><a href="/warranty-check"><?= t('warranty_check') ?></a><a href="/support#warranty"><?= t('warranty_reg') ?></a><a href="/support#complaint"><?= t('raise_complaint') ?></a><a href="/support#downloads"><?= t('downloads') ?></a><a href="/app"><?= t('get_app') ?></a></div>

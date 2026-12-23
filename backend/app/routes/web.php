@@ -434,6 +434,17 @@ $router->get('/download/{id}', function ($id) {
     exit;
 });
 // Protected uploads: videos & bills only for staff (or the owner); range requests for video seeking.
+// Product photos uploaded from the CRM (stored on the persistent volume, public)
+$router->get('/pimg/{a}/{b}', function ($a, $b) {
+    if (!preg_match('/^\d{6}$/', $a) || !preg_match('/^[a-f0-9]+\.(jpg|jpeg|png|webp)$/', $b)) { http_response_code(404); exit; }
+    $path = STORAGE . '/uploads/pimg/' . $a . '/' . $b;
+    if (!is_file($path)) { http_response_code(404); exit; }
+    header('Content-Type: ' . (mime_content_type($path) ?: 'image/jpeg'));
+    header('Content-Length: ' . filesize($path));
+    header('Cache-Control: public, max-age=2592000, immutable');
+    readfile($path);
+    exit;
+});
 $router->get('/media/{a}/{b}/{c}', function ($a, $b, $c) {
     $rel = "$a/$b/$c";
     if (str_contains($rel, '..')) { http_response_code(400); exit; }

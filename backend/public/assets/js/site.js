@@ -107,3 +107,28 @@
   document.addEventListener('visibilitychange', () => { paused = document.hidden; schedule(); });
   schedule();
 })();
+
+// product page photo gallery: thumbnails, arrows, swipe
+(function () {
+  const g = document.getElementById('pgal');
+  if (!g) return;
+  const imgs = Array.from(g.querySelectorAll('.pgal-main img'));
+  const thumbs = Array.from(g.querySelectorAll('.pgal-thumbs button'));
+  const cnt = g.querySelector('.pg-count b');
+  if (imgs.length < 2) return;
+  let i = 0;
+  const show = (k) => {
+    i = (k + imgs.length) % imgs.length;
+    imgs.forEach((x, j) => x.classList.toggle('on', j === i));
+    thumbs.forEach((x, j) => x.classList.toggle('on', j === i));
+    if (cnt) cnt.textContent = i + 1;
+    if (thumbs[i]) thumbs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  thumbs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+  g.querySelector('.pg-nav.prev').addEventListener('click', () => show(i - 1));
+  g.querySelector('.pg-nav.next').addEventListener('click', () => show(i + 1));
+  const main = g.querySelector('.pgal-main');
+  let x0 = null;
+  main.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  main.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+})();

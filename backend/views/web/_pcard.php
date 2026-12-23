@@ -13,7 +13,7 @@ $wm = (int)($p['warranty_months'] ?? 0);
 <div class="pcard">
   <?php if ($off): ?><span class="tag sale"><?= $off ?>% <?= t('off') ?></span><?php elseif ($p['badge']): ?><span class="tag <?= $p['badge'] === 'IP65' ? 'amb' : '' ?>"><?= e($p['badge'] === 'Bestseller' ? t('bestseller') : $p['badge']) ?></span><?php endif ?>
   <button class="wl <?= $isOn ? 'on' : '' ?>" data-id="<?= $p['id'] ?>" title="<?= t('wishlist') ?>"><?= $isOn ? '♥' : '♡' ?></button>
-  <a href="/product/<?= e($p['slug']) ?>" class="im"><img loading="lazy" src="<?= asset('img/' . ($p['image'] ?: 'logo.jpg')) ?>" alt="<?= e($p['name_en']) ?>"></a>
+  <a href="/product/<?= e($p['slug']) ?>" class="im"><img loading="lazy" src="<?= product_img($p['image']) ?>" alt="<?= e($p['name_en']) ?>"></a>
   <div class="body">
     <?php if (empty($compact)): ?><div class="cat-l"><?= $catLabel ?></div><?php endif ?>
     <a href="/product/<?= e($p['slug']) ?>"><h3><?= e(tr($p, 'name')) ?></h3></a>

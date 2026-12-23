@@ -304,3 +304,21 @@ function download_url(array $d): ?string
     if (stripos((string)$d['title_en'], 'warranty policy') === 0) return '/warranty-policy.pdf';
     return null;
 }
+
+/**
+ * URL of a product photo. Photos uploaded from the CRM live in STORAGE/uploads/pimg (kept across deploys);
+ * the built-in ones are under public/assets/img.
+ */
+function product_img(?string $path, bool $absolute = false): string
+{
+    $path = $path ?: 'logo.jpg';
+    $u = str_starts_with($path, 'pimg/') ? '/' . $path : asset('img/' . $path);
+    return $absolute ? url($u) : $u;
+}
+
+/** All photos of a product: main image first, then the gallery (JSON list), without duplicates. */
+function product_photos(array $p): array
+{
+    $list = array_merge([$p['image'] ?? null], json_decode((string)($p['gallery'] ?? ''), true) ?: []);
+    return array_values(array_unique(array_filter($list, fn($v) => is_string($v) && $v !== '')));
+}

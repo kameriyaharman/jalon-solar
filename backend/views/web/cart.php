@@ -6,7 +6,7 @@
   <div>
     <form class="panel" method="post" action="/cart/update">
       <?php foreach ($cart['lines'] as $l): $p = $l['p']; ?>
-      <div class="store" style="align-items:center"><img src="<?= asset('img/' . ($p['image'] ?: 'logo.jpg')) ?>" alt="" style="width:70px;height:70px;object-fit:contain;border-radius:12px;background:var(--g50)">
+      <div class="store" style="align-items:center"><img src="<?= product_img($p['image']) ?>" alt="" style="width:70px;height:70px;object-fit:contain;border-radius:12px;background:var(--g50)">
         <div style="flex:1"><a href="/product/<?= e($p['slug']) ?>"><b><?= e(tr($p, 'name')) ?></b></a><div class="small mut"><?= e($p['capacity'] ?? '') ?> <?= e($p['volt'] ?? '') ?> · <span style="color:var(--g600)">● <?= t('in_stock') ?></span></div></div>
         <div class="qty"><button data-d="-">−</button><input name="qty[<?= $p['id'] ?>]" value="<?= $l['qty'] ?>" min="0"><button data-d="+">+</button></div>
         <b style="min-width:90px;text-align:right"><?= money($l['total']) ?></b></div>
