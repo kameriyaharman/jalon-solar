@@ -423,13 +423,22 @@ $router->post('/admin/products/save', function () {
         'specs' => $specs ? json_encode($specs, JSON_UNESCAPED_UNICODE) : null, 'features' => $features ? json_encode($features, JSON_UNESCAPED_UNICODE) : null,
         'description_en' => trim($d['description_en'] ?? '') ?: null, 'battery_type' => trim($d['battery_type'] ?? '') ?: null, 'best_for' => trim($d['best_for'] ?? '') ?: null,
     ];
-    if (!empty($_FILES['image']['name'])) {
-        $ext = strtolower(pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION));
-        if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {
-            $name = 'products/u_' . random_token(6) . '.' . $ext;
-            if (move_uploaded_file($_FILES['image']['tmp_name'], APP_ROOT . '/public/assets/img/' . $name)) $row['image'] = $name;
+    // photos go to the persistent storage volume (public/assets is rebuilt on every deploy)
+    if (!empty($_FILES['image']['name']) && ($img = save_uploaded_file($_FILES['image'], 'pimg', ['jpg', 'jpeg', 'png', 'webp']))) {
+        $row['image'] = $img;
+    }
+    // gallery: keep the ticked old photos, add new uploads (main photo + up to 8 more)
+    $old = !empty($d['id']) ? (json_decode((string)DB::val('SELECT gallery FROM products WHERE id = ?', [(int)$d['id']]), true) ?: []) : [];
+    $remove = (array)($d['gallery_remove'] ?? []);
+    $gallery = array_values(array_filter($old, fn($g) => !in_array($g, $remove, true)));
+    if (!empty($_FILES['gallery']['name']) && is_array($_FILES['gallery']['name'])) {
+        foreach ($_FILES['gallery']['name'] as $k => $n) {
+            if ($n === '' || count($gallery) >= 8) continue;
+            $f = ['name' => $n, 'tmp_name' => $_FILES['gallery']['tmp_name'][$k], 'error' => $_FILES['gallery']['error'][$k]];
+            if ($g = save_uploaded_file($f, 'pimg', ['jpg', 'jpeg', 'png', 'webp'])) $gallery[] = $g;
         }
     }
+    $row['gallery'] = $gallery ? json_encode($gallery, JSON_UNESCAPED_SLASHES) : null;
     if (!empty($d['id'])) {
         DB::update('products', $row, 'id = ?', [(int)$d['id']]);
     } else {

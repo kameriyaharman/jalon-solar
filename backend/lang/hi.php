@@ -20,7 +20,7 @@ return [
     'filters' => 'फ़िल्टर', 'sort' => 'क्रम', 'sort_popular' => 'लोकप्रिय', 'sort_low' => 'कीमत: कम → ज़्यादा', 'sort_high' => 'कीमत: ज़्यादा → कम', 'products' => 'प्रोडक्ट',
     'battery_voltage' => 'बैटरी वोल्टेज', 'capacity' => 'कैपेसिटी', 'upto4' => '4 KW तक', '4to7' => '4 – 7 KW', 'above7' => '7 KW से ऊपर', 'battery_type' => 'बैटरी टाइप', 'price' => 'कीमत', 'apply' => 'लागू करें', 'clear' => 'हटाएँ',
     'not_sure' => 'तय नहीं कर पा रहे?', 'calc_1min' => 'सोलर कैलकुलेटर 1 मिनट में बताएगा', 'use_calc' => 'कैलकुलेटर खोलें',
-    'incl_gst' => 'GST सहित · EMI उपलब्ध', 'buy_now' => 'अभी खरीदें', 'whatsapp' => 'WhatsApp', 'delivery' => 'डिलीवरी', 'delivery_days' => 'डिलीवरी 3–5 दिन', 'charges_pin' => 'चार्ज पिनकोड के हिसाब से',
+    'incl_gst' => 'GST सहित', 'buy_now' => 'अभी खरीदें', 'whatsapp' => 'WhatsApp', 'delivery' => 'डिलीवरी', 'delivery_days' => 'डिलीवरी 3–5 दिन', 'charges_pin' => 'चार्ज पिनकोड के हिसाब से',
     'installation' => 'इंस्टॉलेशन', 'book_after' => 'ऑर्डर के बाद बुक करें', 'warranty' => 'वारंटी', 'as_policy' => 'पॉलिसी के अनुसार', 'check_delivery' => 'डिलीवरी चेक करें', 'enter_pin' => 'पिनकोड डालें', 'check' => 'चेक',
     'specs' => 'स्पेसिफिकेशन', 'overview' => 'जानकारी', 'faqs' => 'सवाल-जवाब', 'mrp' => 'MRP', 'you_save' => 'आपकी बचत', 'get_bulk' => 'बल्क कोटेशन', 'same_series' => 'इसी सीरीज़ में — पावर चुनें', 'applications' => 'उपयोग', 'related' => 'ये भी ज़रूरी हो सकते हैं',
     'acc_kicker' => 'एक्सेसरीज़ और प्रोटेक्शन', 'acc_title' => 'अपना सोलर इंस्टॉलेशन पूरा करें', 'acc_sub' => 'वायरिंग, अर्थिंग, DC प्रोटेक्शन और डिस्ट्रीब्यूशन बॉक्स — सब एक जगह।',

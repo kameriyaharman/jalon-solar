@@ -9,7 +9,14 @@ $downloads = DB::all('SELECT * FROM downloads WHERE dealer_only = 0 ORDER BY sor
 ?>
 <div class="container"><div class="crumb"><a href="/"><?= t('nav_home') ?></a> / <a href="<?= $catUrl ?>"><?= e(tr(['name_en' => $p['category_en'], 'name_hi' => $p['category_hi']], 'name')) ?></a> / <?= e($p['name_en']) ?></div>
 <div class="pd">
-  <div class="gallery"><img src="<?= asset('img/' . ($p['image'] ?: 'logo.jpg')) ?>" alt="<?= e($p['name_en']) ?>"></div>
+  <?php $photos = product_photos($p) ?: ['logo.jpg']; ?>
+  <div class="pgal" id="pgal">
+    <div class="pgal-main">
+      <?php foreach ($photos as $i => $ph): ?><img class="<?= $i === 0 ? 'on' : '' ?>" src="<?= e(product_img($ph)) ?>" alt="<?= e($p['name_en']) ?> — <?= $i + 1 ?>" <?= $i ? 'loading="lazy"' : '' ?>><?php endforeach ?>
+      <?php if (count($photos) > 1): ?><button type="button" class="pg-nav prev" aria-label="Previous photo"><?= ic('left', 20) ?></button><button type="button" class="pg-nav next" aria-label="Next photo"><?= ic('right', 20) ?></button><span class="pg-count"><b>1</b> / <?= count($photos) ?></span><?php endif ?>
+    </div>
+    <?php if (count($photos) > 1): ?><div class="pgal-thumbs"><?php foreach ($photos as $i => $ph): ?><button type="button" class="<?= $i === 0 ? 'on' : '' ?>" aria-label="Photo <?= $i + 1 ?>"><img src="<?= e(product_img($ph)) ?>" alt="" loading="lazy"></button><?php endforeach ?></div><?php endif ?>
+  </div>
   <div>
     <?php if ($p['badge']): ?><span class="pill p-ok"><?= e($p['badge']) ?></span><?php endif ?>
     <h1 class="h2" style="margin:10px 0"><?= $isVfd ? 'Jalon VFD ' : 'Jalon Hybrid Solar Inverter ' ?><?= e($p['category_slug'] === 'inverters' || $isVfd ? $p['name_en'] : '') ?><?= in_array($p['category_slug'], ['inverters', 'vfd'], true) ? '' : e(tr($p, 'name')) ?></h1>

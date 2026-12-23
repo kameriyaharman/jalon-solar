@@ -20,7 +20,7 @@ return [
     'filters' => 'Filters', 'sort' => 'Sort', 'sort_popular' => 'Popular', 'sort_low' => 'Price: low → high', 'sort_high' => 'Price: high → low', 'products' => 'products',
     'battery_voltage' => 'Battery voltage', 'capacity' => 'Capacity', 'upto4' => 'Up to 4 KW', '4to7' => '4 – 7 KW', 'above7' => 'Above 7 KW', 'battery_type' => 'Battery type', 'price' => 'Price', 'apply' => 'Apply', 'clear' => 'Clear',
     'not_sure' => 'Not sure which one?', 'calc_1min' => 'The solar calculator tells you in 1 minute', 'use_calc' => 'Use calculator',
-    'incl_gst' => 'Inclusive of GST · EMI available', 'buy_now' => 'Buy now', 'whatsapp' => 'WhatsApp', 'delivery' => 'Delivery', 'delivery_days' => 'Delivery 3–5 days', 'charges_pin' => 'Charges as per pincode',
+    'incl_gst' => 'Inclusive of GST', 'buy_now' => 'Buy now', 'whatsapp' => 'WhatsApp', 'delivery' => 'Delivery', 'delivery_days' => 'Delivery 3–5 days', 'charges_pin' => 'Charges as per pincode',
     'installation' => 'Installation', 'book_after' => 'Book after order', 'warranty' => 'Warranty', 'as_policy' => 'As per policy', 'check_delivery' => 'Check delivery', 'enter_pin' => 'Enter pincode', 'check' => 'Check',
     'specs' => 'Specifications', 'overview' => 'Overview', 'faqs' => 'FAQs', 'mrp' => 'MRP', 'you_save' => 'You save', 'get_bulk' => 'Get bulk quote', 'same_series' => 'Same series — choose power', 'applications' => 'Applications', 'related' => 'You may also need',
     'acc_kicker' => 'ACCESSORIES & PROTECTION', 'acc_title' => 'Complete your solar installation', 'acc_sub' => 'Wiring, earthing, DC protection and distribution boxes — all in one place.',
