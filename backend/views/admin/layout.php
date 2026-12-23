@@ -5,7 +5,7 @@ $newTickets = (int)DB::val("SELECT COUNT(*) FROM complaints WHERE status IN ('re
 $newLeads = (int)DB::val("SELECT COUNT(*) FROM dealers WHERE status = 'pending'") + (int)DB::val('SELECT COUNT(*) FROM contact_messages WHERE is_read = 0');
 $isAdmin = ($u['role'] ?? '') === 'admin';
 $cur = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$on = fn($p) => ($p === '/admin' ? $cur === '/admin' || $cur === '/admin/' : str_starts_with($cur, $p)) ? 'on' : '';
+$on = fn($p) => ($p === '/admin' ? $cur === '/admin' || $cur === '/admin/' : ($cur === $p || str_starts_with($cur, $p . '/'))) ? 'on' : '';
 $f = flash();
 ?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,7 +25,8 @@ $f = flash();
     <a class="<?= $on('/admin/whatsapp') ?>" href="/admin/whatsapp">💬 WhatsApp log</a>
     <?php if ($isAdmin): ?>
     <a class="<?= $on('/admin/dealers') ?>" href="/admin/dealers">🏪 Dealers &amp; installers</a>
-    <a class="<?= $on('/admin/products') ?>" href="/admin/products">📦 Products &amp; serials</a>
+    <a class="<?= $on('/admin/website-products') ?>" href="/admin/website-products">🛍 Website products</a>
+    <a class="<?= $on('/admin/products') ?>" href="/admin/products">📦 Model codes &amp; serials</a>
     <a class="<?= $on('/admin/reports') ?>" href="/admin/reports">📈 Reports</a>
     <div class="grp">Store &amp; service</div>
     <a class="<?= $on('/admin/orders') ?>" href="/admin/orders">🛒 Orders</a>

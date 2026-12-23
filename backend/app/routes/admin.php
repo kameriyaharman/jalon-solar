@@ -370,6 +370,20 @@ $router->get('/admin/products', function () {
 });
 
 // Model-code (S.N.) master: only S.N.s starting with these codes are valid; months = warranty period.
+// Website products: one clear list with photo, price and an Edit button (the edit form opens on top).
+$router->get('/admin/website-products', function () {
+    Auth::requireStaff(['admin']);
+    $q = trim($_GET['q'] ?? '');
+    $cat = (int)($_GET['cat'] ?? 0);
+    $where = []; $args = [];
+    if ($q !== '') { $where[] = '(p.name_en LIKE ? OR p.capacity LIKE ? OR p.model LIKE ?)'; array_push($args, "%$q%", "%$q%", "%$q%"); }
+    if ($cat) { $where[] = 'p.category_id = ?'; $args[] = $cat; }
+    $products = DB::all('SELECT p.*, c.name_en cat FROM products p JOIN categories c ON c.id = p.category_id ' . ($where ? 'WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY c.sort, p.sort, p.id', $args);
+    $cats = DB::all('SELECT * FROM categories ORDER BY sort');
+    $edit = isset($_GET['edit']) ? ((int)$_GET['edit'] ? DB::one('SELECT * FROM products WHERE id = ?', [(int)$_GET['edit']]) : []) : null;
+    view('admin/website_products', compact('products', 'cats', 'edit', 'q', 'cat') + ['title' => 'Website products'], 'admin/layout');
+});
+
 $router->post('/admin/models/save', function () {
     Auth::requireStaff(['admin']);
     csrf_check();
@@ -443,10 +457,10 @@ $router->post('/admin/products/save', function () {
         DB::update('products', $row, 'id = ?', [(int)$d['id']]);
     } else {
         $row['slug'] = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($row['name_en'])), '-') . '-' . substr(random_token(2), 0, 3);
-        DB::insert('products', $row);
+        $d['id'] = DB::insert('products', $row);
     }
-    flash('Product saved');
-    redirect('/admin/products');
+    flash('Product saved: ' . $row['name_en']);
+    redirect('/admin/website-products#p' . (int)$d['id']);
 });
 
 $router->post('/admin/serials/import', function () {
