@@ -5,15 +5,8 @@ usort($newest, fn($a, $b) => $b['id'] <=> $a['id']);
 $newest = array_slice($newest, 0, 8);
 $invPrices = array_filter(array_map(fn($p) => $p['category_slug'] === 'inverters' ? $p['price'] : null, $latest), fn($v) => $v !== null && $v > 0);
 $from = $invPrices ? money(min($invPrices)) : '';
-// Product photos that change on the right of the banner (cut-out PNGs), like the reference site.
-$heroProducts = [
-    ['hero/inverter-ip21.png', t('ct_ip21_24'), '/inverters?ip=21'],
-    ['hero/solar-drive.png', t('ct_vfd'), '/vfd'],
-    ['hero/acdb-dcdb.png', t('ct_acdb'), '/accessories?sub=distribution'],
-    ['hero/inverter-ip21-b.png', t('ct_ip21_48'), '/inverters?volt[]=48V&ip=21'],
-    ['hero/dc-mcb.png', t('ct_mcb'), '/shop?q=MCB'],
-    ['hero/solar-drive-b.png', t('ct_vfd'), '/vfd'],
-];
+// Product photos that change on the right of the banner (CRM → Website content).
+$heroProducts = hero_slides();
 ?>
 <section class="hero-banner">
   <div class="container">
@@ -25,8 +18,8 @@ $heroProducts = [
     </div>
     <div class="hp-stage">
       <div class="hp-items" id="heroProducts">
-        <?php foreach ($heroProducts as $i => [$img, $label, $href]): ?>
-        <a class="hp-item<?= $i === 0 ? ' on' : '' ?>" href="<?= e($href) ?>" title="<?= e($label) ?>"><img src="<?= asset('img/' . $img) ?>" alt="<?= e($label) ?>" <?= $i > 1 ? 'loading="lazy"' : '' ?>></a>
+        <?php foreach ($heroProducts as $i => $hs): $label = $hs['label'] ?? ''; ?>
+        <a class="hp-item<?= $i === 0 ? ' on' : '' ?>" href="<?= e(($hs['href'] ?? '') ?: '/shop') ?>" title="<?= e($label) ?>"><img src="<?= e(product_img($hs['img'])) ?>" alt="<?= e($label) ?>" <?= $i > 1 ? 'loading="lazy"' : '' ?>></a>
         <?php endforeach ?>
       </div>
       <div class="podium" aria-hidden="true"><span></span></div>
