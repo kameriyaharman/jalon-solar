@@ -1,12 +1,12 @@
 <?php
 return [
     'meta_title' => 'Jalon Solar Energy — Hybrid solar inverters, accessories & VFD',
-    'meta_desc' => 'Jalon hybrid solar inverters with inbuilt MPPT — solar by day, battery by night, grid when needed. 1.5 KW to 12 KW for homes, shops and industry.',
+    'meta_desc' => 'Jalon hybrid solar inverters with inbuilt MPPT — solar by day, battery by night, grid when needed. 2.5 KW to 12 KW for homes, shops and industry.',
     'toll_free' => 'Toll free', 'language' => 'Language', 'gst_invoice' => 'GST invoice', 'dealer_welcome' => 'Dealer enquiries welcome', 'tech_support' => 'Tech support',
     'nav_home' => 'Home', 'nav_inverters' => 'Inverters', 'nav_accessories' => 'Accessories', 'nav_vfd' => 'VFD', 'nav_calc' => 'Solar Calculator', 'nav_dealers' => 'Dealers', 'nav_support' => 'Support', 'nav_about' => 'About',
     'get_quote' => 'Get a quote', 'search' => 'Search', 'search_ph' => 'Inverter, MCB, DC wire…',
     'hero_kicker' => 'SOLAR + BATTERY + GRID', 'hero_t1' => 'Power that never', 'hero_t2' => 'switches off.',
-    'hero_sub' => 'Jalon hybrid solar inverters with inbuilt MPPT — solar by day, battery by night, grid when needed. For homes, shops and industry from 1.5 KW to 12 KW — and Jalon VFD for industry.',
+    'hero_sub' => 'Jalon hybrid solar inverters with inbuilt MPPT — solar by day, battery by night, grid when needed. For homes, shops and industry from 2.5 KW to 12 KW — and Jalon VFD for industry.',
     'shop_inverters' => 'Shop inverters →', 'which_inverter' => 'Which inverter do I need?', 'models' => 'inverter models', 'battery_support' => 'battery support', 'tf_support' => 'toll free support',
     'solar_charging' => 'Solar charging', 'mppt_inbuilt' => 'MPPT inbuilt', 'bestseller' => 'Bestseller',
     'shop_by_cat' => 'SHOP BY CATEGORY', 'everything' => 'Everything for your solar system', 'view_all' => 'View all →',
@@ -66,7 +66,7 @@ return [
     'nav_warranty' => 'E-Warranty',
     's1_tag' => '2026 Year End Special',
     's1_t' => 'Hybrid solar inverters from :price',
-    's1_d' => 'Inbuilt MPPT · Lithium & lead-acid · 1.5 to 12 KW',
+    's1_d' => 'Inbuilt MPPT · Lithium & lead-acid support · 2.5 KW to 12 KW',
     's2_tag' => 'Made for Indian farms & industry',
     's2_t' => 'Jalon Solar Drives & VFD',
     's2_d' => '2.2 to 22 KW · 3-phase 415V · motor & pump control',
