@@ -9,6 +9,7 @@
         <label>Order</label><input class="f" type="number" name="sort[<?= $i ?>]" value="<?= $i + 1 ?>" min="1" style="width:80px">
         <label>Name (shown on hover)</label><input class="f" name="label[<?= $i ?>]" value="<?= e($s['label'] ?? '') ?>">
         <label>Opens page (link)</label><input class="f" name="href[<?= $i ?>]" value="<?= e($s['href'] ?? '') ?>" placeholder="/product/jse-5-5kw-24v">
+        <label>Tag on photo (e.g. IP65)</label><input class="f" name="tag[<?= $i ?>]" value="<?= e($s['tag'] ?? '') ?>" placeholder="optional">
         <label style="color:#b42318"><input type="checkbox" name="remove[<?= $i ?>]" value="1"> Remove this photo</label>
       </div>
       <?php endforeach ?>

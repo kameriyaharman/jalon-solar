@@ -332,12 +332,16 @@ function hero_slides(): array
         return array_values(array_filter($rows, fn($r) => !empty($r['img'])));
     }
     return [
-        ['img' => 'hero/inverter-ip21.png', 'href' => '/inverters?ip=21', 'label' => 'Hybrid solar inverter'],
-        ['img' => 'hero/solar-drive.png', 'href' => '/vfd', 'label' => 'Solar drive'],
-        ['img' => 'hero/acdb-dcdb.png', 'href' => '/accessories?sub=distribution', 'label' => 'ACDB / DCDB'],
-        ['img' => 'hero/inverter-ip21-b.png', 'href' => '/inverters?volt[]=48V&ip=21', 'label' => 'Hybrid solar inverter 48V'],
-        ['img' => 'hero/dc-mcb.png', 'href' => '/shop?q=MCB', 'label' => 'DC MCB'],
-        ['img' => 'hero/solar-drive-b.png', 'href' => '/vfd', 'label' => 'Solar drive'],
+        ['img' => 'hero/s01-inverter-ip65.png', 'href' => '/inverters?ip=65', 'label' => 'Hybrid solar inverter IP65', 'tag' => 'IP65'],
+        ['img' => 'hero/s02-inverter-gen10.png', 'href' => '/inverters?ip=21', 'label' => 'Hybrid solar inverter'],
+        ['img' => 'hero/s03-inverter-lcd.png', 'href' => '/inverters?ip=21', 'label' => 'Hybrid solar inverter'],
+        ['img' => 'hero/s04-solar-drive.png', 'href' => '/vfd', 'label' => 'Solar drive / VFD'],
+        ['img' => 'hero/s05-acdb-dcdb.png', 'href' => '/accessories?sub=distribution', 'label' => 'ACDB / DCDB'],
+        ['img' => 'hero/s06-solar-wire.png', 'href' => '/shop?q=wire', 'label' => 'Solar wire AC & DC'],
+        ['img' => 'hero/s07-voltage-protector.png', 'href' => '/shop?q=protector', 'label' => 'Voltage protector'],
+        ['img' => 'hero/s08-mc4.png', 'href' => '/shop?q=MC4', 'label' => 'MC4 connectors'],
+        ['img' => 'hero/s09-spd.png', 'href' => '/shop?q=SPD', 'label' => 'SPD AC & DC'],
+        ['img' => 'hero/s10-dc-mcb.png', 'href' => '/shop?q=MCB', 'label' => 'DC MCB'],
     ];
 }
 

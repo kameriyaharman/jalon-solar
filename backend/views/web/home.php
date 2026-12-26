@@ -19,7 +19,7 @@ $heroProducts = hero_slides();
     <div class="hp-stage">
       <div class="hp-items" id="heroProducts">
         <?php foreach ($heroProducts as $i => $hs): $label = $hs['label'] ?? ''; ?>
-        <a class="hp-item<?= $i === 0 ? ' on' : '' ?>" href="<?= e(($hs['href'] ?? '') ?: '/shop') ?>" title="<?= e($label) ?>"><img src="<?= e(product_img($hs['img'])) ?>" alt="<?= e($label) ?>" <?= $i > 1 ? 'loading="lazy"' : '' ?>></a>
+        <a class="hp-item<?= $i === 0 ? ' on' : '' ?>" href="<?= e(($hs['href'] ?? '') ?: '/shop') ?>" title="<?= e($label) ?>"><?php if (!empty($hs['tag'])): ?><span class="hp-tag"><?= e($hs['tag']) ?></span><?php endif ?><img src="<?= e(product_img($hs['img'])) ?>" alt="<?= e($label) ?>" <?= $i > 1 ? 'loading="lazy"' : '' ?>></a>
         <?php endforeach ?>
       </div>
       <div class="podium" aria-hidden="true"><span></span></div>
