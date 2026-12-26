@@ -191,4 +191,11 @@ if (!Settings::get('hero_2026_12_26')) {
     migrate_log('Banner photos reset to the 26 Dec set');
 }
 
+// Two banner photos that were missing (26 Dec 2026, later): reset once so the full 12-photo order shows.
+if (!Settings::get('hero_2026_12_26b')) {
+    Settings::set('hero_slides', '');
+    Settings::set('hero_2026_12_26b', date('c'));
+    migrate_log('Banner photos reset to the 12-photo set');
+}
+
 migrate_log('Done.');
