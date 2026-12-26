@@ -183,4 +183,12 @@ if (!Settings::get('docs_2026_12_23')) {
     Settings::set('docs_2026_12_23', date('c'));
 }
 
+// New banner photos from the client (26 Dec 2026), in the order they were sent; the first one is tagged IP65.
+// Replaces the banner list once; after this the list is edited in CRM → Website content.
+if (!Settings::get('hero_2026_12_26')) {
+    Settings::set('hero_slides', '');
+    Settings::set('hero_2026_12_26', date('c'));
+    migrate_log('Banner photos reset to the 26 Dec set');
+}
+
 migrate_log('Done.');

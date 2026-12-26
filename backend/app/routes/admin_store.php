@@ -192,6 +192,7 @@ $router->post('/admin/website/hero', function () {
         if (!empty($_POST['remove'][$i])) continue;
         $r['href'] = trim((string)($_POST['href'][$i] ?? $r['href'] ?? ''));
         $r['label'] = trim((string)($_POST['label'][$i] ?? $r['label'] ?? ''));
+        $r['tag'] = trim((string)($_POST['tag'][$i] ?? $r['tag'] ?? ''));
         $r['_sort'] = (int)($_POST['sort'][$i] ?? $i + 1);
         $rows[] = $r;
     }
