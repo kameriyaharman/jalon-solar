@@ -198,4 +198,48 @@ if (!Settings::get('hero_2026_12_26b')) {
     migrate_log('Banner photos reset to the 12-photo set');
 }
 
+// Client's website list of 28 Dec 2026: new inverter models, solar drives by HP and accessories as products
+// (price on request, photos to be added in CRM → Website products), and the new banner texts.
+if (!Settings::get('web_2026_12_28')) {
+    $cat = fn(string $slug) => (int)DB::val('SELECT id FROM categories WHERE slug = ?', [$slug]);
+    $exists = fn(string $slug) => (bool)DB::val('SELECT 1 FROM products WHERE slug = ?', [$slug]);
+    $copy = function (string $from, array $over) use ($exists) {
+        if ($exists($over['slug'])) return;
+        $src = DB::one('SELECT * FROM products WHERE slug = ?', [$from]);
+        if (!$src) return;
+        unset($src['id'], $src['created_at']);
+        DB::insert('products', array_merge($src, ['price' => null, 'mrp' => null, 'dealer_price' => null, 'price_on_request' => 1, 'specs' => null, 'gallery' => null, 'is_bestseller' => 0, 'badge' => null], $over));
+    };
+    $copy('jse-4-0kw-24v', ['slug' => 'jse-3-3kw-24v', 'name_en' => 'JSE 3.3 KW-24V', 'name_hi' => 'JSE 3.3 KW-24V', 'model' => 'JSE 3.3 KW-24V', 'capacity' => '3.3 KW', 'serial_prefix' => 'JSEHBD3324', 'sort' => 2]);
+    $copy('jse-12kw-48v', ['slug' => 'jse-12kw-48v-p', 'name_en' => 'JSE 12 KW-48V/P', 'name_hi' => 'JSE 12 KW-48V/P', 'model' => 'JSE 12 KW-48V/P', 'serial_prefix' => 'JSEHBDP1248']);
+    $vfd = $cat('vfd');
+    foreach ([10, 15, 25, 40, 50, 100] as $i => $hp) {
+        $slug = "solar-drive-{$hp}hp";
+        if ($vfd && !$exists($slug)) DB::insert('products', [
+            'category_id' => $vfd, 'slug' => $slug, 'name_en' => "Jalon Solar Drive $hp HP", 'name_hi' => "जालोन सोलर ड्राइव $hp HP",
+            'sub_group' => $hp <= 15 ? '7_15hp' : ($hp <= 25 ? '20_25hp' : '30hp_plus'), 'item_type' => 'Solar Drive', 'model' => "JSESD$hp",
+            'capacity' => "$hp HP", 'volt' => '415V', 'serial_prefix' => "JSESD$hp", 'warranty_months' => 12, 'price_on_request' => 1,
+            'image' => $i % 2 ? 'hero/s04b-solar-drive-2.png' : 'hero/s04-solar-drive.png', 'sort' => 100 + $hp, 'gst_rate' => 18,
+        ]);
+    }
+    $acc = $cat('accessories');
+    foreach ([
+        ['cable-tray-din-rail', 'Cable tray & DIN rail', 'केबल ट्रे और DIN रेल', 'mounting'],
+        ['copper-lugs-fasteners', 'Copper lugs & fasteners', 'कॉपर लग्स और फास्टनर', 'wiring'],
+        ['hdpe-pvc-spring-pipe', 'HDPE PVC pipe & spring pipe', 'HDPE PVC पाइप और स्प्रिंग पाइप', 'wiring'],
+        ['cable-ties', 'Cable ties', 'केबल टाई', 'wiring'],
+        ['vfd-box', 'VFD box', 'VFD बॉक्स', 'distribution'],
+    ] as $k => [$slug, $en, $hi, $sub]) {
+        if ($acc && !$exists($slug)) DB::insert('products', ['category_id' => $acc, 'slug' => $slug, 'name_en' => $en, 'name_hi' => $hi, 'sub_group' => $sub, 'price_on_request' => 1, 'sort' => 200 + $k, 'gst_rate' => 18]);
+    }
+    // the new banner heading, line and warranty badge replace any older text saved in CRM → Website content
+    foreach (['en', 'hi'] as $l) {
+        $ov = json_decode((string)Settings::get('txt_' . $l, ''), true) ?: [];
+        unset($ov['s1_t'], $ov['s1_d'], $ov['tr4']);
+        Settings::set('txt_' . $l, $ov ? json_encode($ov, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '');
+    }
+    Settings::set('web_2026_12_28', date('c'));
+    migrate_log('Applied website list of 28 Dec 2026 (models, drives, accessories, banner text)');
+}
+
 migrate_log('Done.');

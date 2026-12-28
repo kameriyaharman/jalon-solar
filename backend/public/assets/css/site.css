@@ -245,3 +245,8 @@ footer .dev-by{color:#8fa197}footer .dev-by b{color:var(--y);font-weight:600}@me
 .pgal-thumbs button{flex:none;width:78px;height:78px;border-radius:14px;border:2px solid transparent;background:#f6f8f7;padding:6px;cursor:pointer}.pgal-thumbs button.on{border-color:var(--g600)}
 .pgal-thumbs img{width:100%;height:100%;object-fit:contain}
 @media(max-width:640px){.pgal-thumbs button{width:62px;height:62px}.pgal-main img{padding:16px}}
+
+/* 28 Dec: every banner photo sits inside the bowl */
+.hp-items{bottom:62px}
+.hp-item img{max-width:min(70%,330px);max-height:92%}
+@media(max-width:800px){.hp-items{bottom:30px}.hp-item img{max-width:82%;max-height:90%}}
