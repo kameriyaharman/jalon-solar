@@ -242,4 +242,30 @@ if (!Settings::get('web_2026_12_28')) {
     migrate_log('Applied website list of 28 Dec 2026 (models, drives, accessories, banner text)');
 }
 
+// 28 Dec 2026: the client's own banner photos are real photos of these products, so add them to each
+// product's gallery once (the product page slides through its photos by itself).
+if (!Settings::get('gallery_2026_12_28')) {
+    $add = [
+        'jse-mega-eco-6kw-48v-ip65' => ['hero/s01-inverter-ip65.png'],
+        'acdb-dcdb' => ['hero/s05-acdb-dcdb.png', 'hero/s06b-acdb-meter.png'],
+        'dc-wire' => ['hero/s06-solar-wire.png'],
+        'voltage-protector' => ['hero/s07-voltage-protector.png'],
+        'mc4-connector' => ['hero/s08-mc4.png'],
+        'spd-ac-dc' => ['hero/s09-spd.png'],
+        'dc-mcb' => ['hero/s10-dc-mcb.png'],
+    ];
+    foreach (['solar-drive-10hp', 'solar-drive-15hp', 'solar-drive-25hp', 'solar-drive-40hp', 'solar-drive-50hp', 'solar-drive-100hp'] as $d) {
+        $add[$d] = ['hero/s04-solar-drive.png', 'hero/s04b-solar-drive-2.png'];
+    }
+    foreach ($add as $slug => $imgs) {
+        $p = DB::one('SELECT id, image, gallery FROM products WHERE slug = ?', [$slug]);
+        if (!$p) continue;
+        $gal = json_decode((string)$p['gallery'], true) ?: [];
+        foreach ($imgs as $img) if ($img !== $p['image'] && !in_array($img, $gal, true)) $gal[] = $img;
+        DB::update('products', ['gallery' => json_encode(array_slice($gal, 0, 8), JSON_UNESCAPED_SLASHES)], 'id = ?', [$p['id']]);
+    }
+    Settings::set('gallery_2026_12_28', date('c'));
+    migrate_log('Added client banner photos to product galleries');
+}
+
 migrate_log('Done.');
