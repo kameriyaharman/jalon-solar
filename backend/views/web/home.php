@@ -53,24 +53,6 @@ $heroProducts = hero_slides();
   </div>
 </div></section>
 
-<section class="soft-bg"><div class="container">
-  <div class="sec-head"><h2 class="h2"><?= t('all_products') ?></h2><a class="link-all" href="/shop"><?= t('view_all') ?> <?= ic('right', 16) ?></a></div>
-  <div class="pgrid"><?php foreach ($all as $p): partial('web/_pcard', ['p' => $p]); endforeach ?></div>
-</div></section>
-
-<section class="banners"><div class="container">
-  <a class="banner" href="/shop?q=IP65" style="--bg:url('<?= asset('img/hero-house.jpg') ?>')"><img class="b-prod" src="<?= asset('img/products/inverter-wide.jpg') ?>" alt="" loading="lazy"><div><span class="btn btn-g btn-sm"><?= t('shop_now') ?></span><p><?= t('b1') ?></p></div></a>
-  <div class="banner-2">
-    <a class="banner" href="/vfd" style="--bg:url('<?= asset('img/vfd-range.jpg') ?>')"><div><span class="btn btn-g btn-sm"><?= t('shop_now') ?></span><p><?= t('b2') ?></p></div></a>
-    <a class="banner" href="/accessories" style="--bg:url('<?= asset('img/solar-roof.jpg') ?>')"><img class="b-prod" src="<?= asset('img/products/earthing-kit.jpg') ?>" alt="" loading="lazy"><div><span class="btn btn-g btn-sm"><?= t('shop_now') ?></span><p><?= t('b3') ?></p></div></a>
-  </div>
-</div></section>
-
-<section><div class="container">
-  <div class="sec-head"><h2 class="h2"><?= t('latest_products') ?></h2><a class="link-all" href="/shop"><?= t('view_all') ?> <?= ic('right', 16) ?></a></div>
-  <div class="pgrid"><?php foreach ($newest as $p): partial('web/_pcard', ['p' => $p]); endforeach ?></div>
-</div></section>
-
 <section style="padding-top:0"><div class="container promo2">
   <a class="promo" href="/solar-calculator" style="--bg:url('<?= asset('img/hero-house.jpg') ?>')">
     <small><?= t('p1_k') ?></small><h3><?= t('p1_t') ?></h3><span class="ln"></span><p><?= t('p1_d') ?></p><span class="btn btn-y"><?= t('calc_now') ?></span>

@@ -131,4 +131,13 @@
   let x0 = null;
   main.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   main.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  // photos change by themselves every 3 s; pause while the mouse is over the gallery or the tab is hidden
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let hold = false;
+  g.addEventListener('mouseenter', () => { hold = true; });
+  g.addEventListener('mouseleave', () => { hold = false; });
+  let last = Date.now();
+  g.addEventListener('click', () => { last = Date.now(); });
+  main.addEventListener('touchstart', () => { last = Date.now(); }, { passive: true });
+  setInterval(() => { if (!hold && !document.hidden && Date.now() - last > 2900) { show(i + 1); last = Date.now(); } }, 3000);
 })();

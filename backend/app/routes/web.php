@@ -50,9 +50,9 @@ function site_categories(): array
 function site_tiles(): array
 {
     $tiles = [
+        ['tl_i9', 'jse-mega-eco-6kw-48v-ip65'],
         ['tl_i1', 'jse-2-5kw-12v'], ['tl_i2', 'jse-3-3kw-24v'], ['tl_i3', 'jse-4-0kw-24v'], ['tl_i4', 'jse-5-5kw-24v'],
         ['tl_i5', 'jse-6-5kw-48v'], ['tl_i6', 'jse-6-5kw-48v-p'], ['tl_i7', 'jse-12kw-48v'], ['tl_i8', 'jse-12kw-48v-p'],
-        ['tl_i9', 'jse-mega-eco-6kw-48v-ip65'],
         ['tl_d10', 'solar-drive-10hp'], ['tl_d15', 'solar-drive-15hp'], ['tl_d25', 'solar-drive-25hp'],
         ['tl_d40', 'solar-drive-40hp'], ['tl_d50', 'solar-drive-50hp'], ['tl_d100', 'solar-drive-100hp'],
         ['ct_acdb', '/accessories?sub=distribution', 'products/acdb-dcdb.jpg'],

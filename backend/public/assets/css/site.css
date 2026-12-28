@@ -246,7 +246,9 @@ footer .dev-by{color:#8fa197}footer .dev-by b{color:var(--y);font-weight:600}@me
 .pgal-thumbs img{width:100%;height:100%;object-fit:contain}
 @media(max-width:640px){.pgal-thumbs button{width:62px;height:62px}.pgal-main img{padding:16px}}
 
-/* 28 Dec: every banner photo sits inside the bowl */
-.hp-items{bottom:62px}
-.hp-item img{max-width:min(70%,330px);max-height:92%}
-@media(max-width:800px){.hp-items{bottom:30px}.hp-item img{max-width:82%;max-height:90%}}
+/* 28 Dec: every banner photo stands inside the bowl: base on the middle of the bowl's opening, in front of it, never wider than it */
+.hp-items{bottom:72px;z-index:2}
+.hp-item img{max-width:min(68%,320px);max-height:100%}
+.podium{z-index:1}
+@media(max-width:800px){.hp-items{bottom:45px}.hp-item img{max-width:78%}
+  .hero-banner .s-txt{min-width:0}.hero-banner .s-txt p{font-size:11px;letter-spacing:.02em;overflow-wrap:anywhere;line-height:1.5}}
