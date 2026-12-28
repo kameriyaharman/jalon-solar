@@ -71,9 +71,8 @@ $acct = $u ? ($u['role'] === 'dealer' ? '/dealer' : '/account/orders') : '/login
   <div class="container">
     <div class="f-trust">
       <div><?= ic('flag', 22) ?><span><b><?= t('tr6') ?></b><small><?= t('tr6d') ?></small></span></div>
-      <div><?= ic('cash', 22) ?><span><b><?= t('tr2') ?></b><small><?= t('tr2d') ?></small></span></div>
       <div><?= ic('truck', 22) ?><span><b><?= t('tr3') ?></b><small><?= t('tr3d') ?></small></span></div>
-      <div><?= ic('shield', 22) ?><span><b><?= t('tr4') ?></b><small><?= t('tr4d') ?></small></span></div>
+      <div><?= ic('star', 22) ?><span><b><?= t('tr4') ?></b><small><?= t('tr4d') ?></small></span></div>
     </div>
     <div class="fgrid">
       <div class="f-brand">
