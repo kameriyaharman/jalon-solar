@@ -281,6 +281,7 @@ function ic(string $name, int $size = 20): string
         'bill' => '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
         'cash' => '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
         'truck' => '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+        'star' => '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor"/>',
         'shield' => '<path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
         'headset' => '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
         'flag' => '<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',
@@ -352,8 +353,9 @@ function editable_texts(): array
 {
     return [
         'Home banner' => ['s1_t', 's1_d', 'shop_now', 'which_inverter'],
-        'Badges strip' => ['bd_msme', 'bd_msme_d', 'bd_amz', 'bd_amz_d', 'tr2', 'tr2d', 'bd_im', 'bd_im_d', 'bd_fk', 'bd_fk_d', 'tr3', 'tr3d', 'tr4', 'tr4d', 'tech_support_top'],
-        'Category tiles' => ['shop_by_categories', 'ct_ip21_12', 'ct_ip21_24', 'ct_ip21_48', 'ct_ip65_48', 'ct_vfd', 'ct_acdb', 'ct_mcb', 'ct_fuse_h', 'ct_spd_acdc', 'ct_wire_acdc', 'ct_mc4', 'ct_tray', 'ct_ovp', 'ct_earth_la', 'ct_earth_d', 'ct_din'],
+        'Badges strip' => ['bd_msme', 'bd_msme_d', 'bd_amz', 'bd_amz_d', 'bd_im', 'bd_im_d', 'bd_fk', 'bd_fk_d', 'tr3', 'tr3d', 'tr4', 'tr4d', 'tech_support_top'],
+        'Category tiles' => ['shop_by_categories', 'tl_i1', 'tl_i2', 'tl_i3', 'tl_i4', 'tl_i5', 'tl_i6', 'tl_i7', 'tl_i8', 'tl_i9', 'tl_d10', 'tl_d15', 'tl_d25', 'tl_d40', 'tl_d50', 'tl_d100', 'ct_acdb', 'ct_mcb', 'ct_fuse_h', 'ct_spd_acdc', 'ct_wire_acdc', 'ct_mc4', 'ct_tray_din', 'ct_ovp', 'ct_earth_la', 'ct_earth_d', 'tl_earth_wire', 'tl_lugs', 'tl_pipe', 'tl_ties', 'tl_vfdbox'],
+        'All categories menu' => ['ct_ip21_12', 'ct_ip21_24', 'ct_ip21_48', 'ct_ip65_48', 'ct_vfd'],
         'Home sections' => ['all_products', 'latest_products', 'p1_k', 'p1_t', 'p1_d', 'p2_k', 'p2_t', 'p2_d', 'ew_k', 'ew_t', 'ew_d', 'ew_s1', 'ew_s2', 'ew_s3', 'g1', 'g1d', 'g2', 'g2d', 'g3', 'g3d'],
         'Product page' => ['incl_gst', 'gst_incl', 'delivery_days', 'charges_pin', 'wty_policy_terms', 'add_to_cart', 'buy_now'],
         'Footer & SEO' => ['footer_about', 'support_hours', 'tr6', 'tr6d', 'meta_title', 'meta_desc'],

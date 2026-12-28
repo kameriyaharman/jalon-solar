@@ -1,4 +1,5 @@
 <?php
+$latest = array_values(array_filter($latest, fn($p) => !empty($p['image']))); // products without a photo stay out of the home lists
 $all = array_slice($latest, 0, 8);
 $newest = $latest;
 usort($newest, fn($a, $b) => $b['id'] <=> $a['id']);
@@ -31,11 +32,10 @@ $heroProducts = hero_slides();
   <?php for ($r = 0; $r < 2; $r++): ?>
   <div class="bdg bd-msme"><b>MSME</b><span><?= t('bd_msme') ?><small><?= t('bd_msme_d') ?></small></span></div>
   <div class="bdg bd-amz"><span class="top">#1 <?= t('bd_amz') ?></span><b>amazon</b><small><?= t('bd_amz_d') ?></small></div>
-  <div class="bdg bd-cod"><?= ic('cash', 30) ?><span><b><?= t('tr2') ?></b><small><?= t('tr2d') ?></small></span></div>
   <div class="bdg bd-im"><b>indiamart</b><span><?= t('bd_im') ?><small><?= t('bd_im_d') ?></small></span></div>
   <div class="bdg bd-fk"><span class="top"><?= t('bd_fk') ?></span><b>Flipkart</b><small><?= t('bd_fk_d') ?></small></div>
   <div class="bdg bd-ship"><?= ic('truck', 30) ?><span><b><?= t('tr3') ?></b><small><?= t('tr3d') ?></small></span></div>
-  <div class="bdg bd-plain"><?= ic('shield', 30) ?><span><b><?= t('tr4') ?></b><small><?= t('tr4d') ?></small></span></div>
+  <div class="bdg bd-plain bd-wty"><?= ic('star', 30) ?><span><b><?= t('tr4') ?></b><small><?= t('tr4d') ?></small></span></div>
   <div class="bdg bd-plain"><?= ic('headset', 30) ?><span><b><?= t('tech_support_top') ?></b><small><?= e(setting('tech_support')) ?> · <?= t('toll_free') ?> <?= e(setting('toll_free')) ?></small></span></div>
   <?php endfor ?>
 </div></div>
@@ -43,9 +43,9 @@ $heroProducts = hero_slides();
 <section><div class="container">
   <div class="sec-head"><h2 class="h2"><?= t('shop_by_categories') ?></h2><a class="link-all" href="/shop"><?= t('view_all') ?> <?= ic('right', 16) ?></a></div>
   <div class="catgrid">
-    <?php foreach (site_categories() as [$k, $href, $img, $sub]): $ext = str_starts_with($href, 'http'); ?>
+    <?php foreach (site_tiles() as [$k, $href, $img, $sub]): $ext = str_starts_with($href, 'http'); ?>
     <a class="ctile" href="<?= e($href) ?>"<?= $ext ? ' target="_blank" rel="noopener"' : '' ?>>
-      <span class="ct-im<?= $img ? '' : ' noim' ?>"><?= $img ? '<img src="' . asset('img/' . $img) . '" alt="" loading="lazy">' : ic($k === 'ct_din' ? 'rail' : 'tray', 64) ?></span>
+      <span class="ct-im<?= $img ? '' : ' noim' ?>"><?= $img ? '<img src="' . e(product_img($img)) . '" alt="" loading="lazy">' : ic(in_array($k, ['ct_tray_din', 'tl_ties'], true) ? 'tray' : ($k === 'tl_vfdbox' ? 'grid' : 'rail'), 64) ?></span>
       <span class="ct-pill"><?= $ext ? t('enquire') : t('view_more') ?> <?= ic('arrow', 15) ?></span>
       <b><?= t($k) ?></b><?php if ($sub): ?><small><?= t($sub) ?></small><?php endif ?>
     </a>

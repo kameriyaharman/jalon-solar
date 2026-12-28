@@ -40,7 +40,7 @@ $acct = $u ? ($u['role'] === 'dealer' ? '/dealer' : '/account/orders') : '/login
   <a class="logo logo-full" href="/"><img src="<?= asset('img/logo.jpg') ?>" alt="Jalon"><div><b>JALON SOLAR ENERGY</b><small>INDIA COMPANY</small></div></a>
   <div class="catmenu">
     <button type="button" class="cm-btn"><?= ic('grid', 18) ?><span><?= t('all_categories') ?></span><?= ic('down', 16) ?></button>
-    <div class="cm-drop"><?php foreach (site_categories() as [$k, $href, $img]): $ext = str_starts_with($href, 'http'); ?><a href="<?= e($href) ?>"<?= $ext ? ' target="_blank" rel="noopener"' : '' ?>><?= $img ? '<img src="' . asset('img/' . $img) . '" alt="" loading="lazy">' : '<i class="noimg">' . ic($k === 'ct_din' ? 'rail' : 'tray', 22) . '</i>' ?><span><?= t($k) ?></span></a><?php endforeach ?></div>
+    <div class="cm-drop"><?php foreach (site_categories() as [$k, $href, $img]): $ext = str_starts_with($href, 'http'); ?><a href="<?= e($href) ?>"<?= $ext ? ' target="_blank" rel="noopener"' : '' ?>><?= $img ? '<img src="' . e(product_img($img)) . '" alt="" loading="lazy">' : '<i class="noimg">' . ic('tray', 22) . '</i>' ?><span><?= t($k) ?></span></a><?php endforeach ?></div>
   </div>
   <form class="search" method="get" action="/shop" role="search"><?= ic('search', 18) ?><input name="q" value="<?= e($_GET['q'] ?? '') ?>" placeholder="<?= t('search_store') ?>" aria-label="<?= t('search') ?>"><button><?= t('search') ?></button></form>
   <div class="icons">

@@ -37,12 +37,50 @@ function site_categories(): array
         ['ct_spd_acdc', '/shop?q=SPD', 'products/spd.jpg', null],
         ['ct_wire_acdc', '/shop?q=wire', 'products/dc-wire.jpg', null],
         ['ct_mc4', '/shop?q=MC4', 'products/mc4.jpg', null],
-        ['ct_tray', $ask('cable tray'), null, null],
+        ['ct_tray_din', '/product/cable-tray-din-rail', null, null],
         ['ct_ovp', '/protection?sub=protection', 'products/voltage-protector.jpg', null],
         ['ct_earth_la', '/accessories?sub=earthing', 'products/earthing-kit.jpg', 'ct_earth_d'],
-        ['ct_din', $ask('DIN rail'), null, null],
     ];
 }
+/**
+ * Tiles of "Shop by categories" on the home page (client's list, 28 Dec 2026).
+ * A tile that names a product slug opens that product and shows its main photo, so a photo changed in
+ * CRM → Website products shows here too. Tiles whose product is missing or hidden are left out.
+ */
+function site_tiles(): array
+{
+    $tiles = [
+        ['tl_i1', 'jse-2-5kw-12v'], ['tl_i2', 'jse-3-3kw-24v'], ['tl_i3', 'jse-4-0kw-24v'], ['tl_i4', 'jse-5-5kw-24v'],
+        ['tl_i5', 'jse-6-5kw-48v'], ['tl_i6', 'jse-6-5kw-48v-p'], ['tl_i7', 'jse-12kw-48v'], ['tl_i8', 'jse-12kw-48v-p'],
+        ['tl_i9', 'jse-mega-eco-6kw-48v-ip65'],
+        ['tl_d10', 'solar-drive-10hp'], ['tl_d15', 'solar-drive-15hp'], ['tl_d25', 'solar-drive-25hp'],
+        ['tl_d40', 'solar-drive-40hp'], ['tl_d50', 'solar-drive-50hp'], ['tl_d100', 'solar-drive-100hp'],
+        ['ct_acdb', '/accessories?sub=distribution', 'products/acdb-dcdb.jpg'],
+        ['ct_mcb', '/shop?q=MCB', 'products/dc-mcb.jpg'],
+        ['ct_fuse_h', '/shop?q=fuse', 'products/pv-fuse.jpg'],
+        ['ct_spd_acdc', '/shop?q=SPD', 'products/spd.jpg'],
+        ['ct_wire_acdc', '/shop?q=wire', 'products/dc-wire.jpg'],
+        ['ct_mc4', '/shop?q=MC4', 'products/mc4.jpg'],
+        ['ct_tray_din', 'cable-tray-din-rail'],
+        ['ct_ovp', '/protection?sub=protection', 'products/voltage-protector.jpg'],
+        ['ct_earth_la', '/accessories?sub=earthing', 'products/earthing-kit.jpg', 'ct_earth_d'],
+        ['tl_earth_wire', 'earthing-wire'],
+        ['tl_lugs', 'copper-lugs-fasteners'], ['tl_pipe', 'hdpe-pvc-spring-pipe'], ['tl_ties', 'cable-ties'], ['tl_vfdbox', 'vfd-box'],
+    ];
+    $slugs = array_values(array_filter(array_map(fn($t) => $t[1][0] === '/' ? null : $t[1], $tiles)));
+    $ph = implode(',', array_fill(0, count($slugs), '?'));
+    $byslug = [];
+    foreach (DB::all("SELECT slug, image FROM products WHERE is_active = 1 AND slug IN ($ph)", $slugs) as $r) $byslug[$r['slug']] = $r;
+    $out = [];
+    foreach ($tiles as $t) {
+        [$key, $target] = $t;
+        if ($target[0] === '/') { $out[] = [$key, $target, $t[2] ?? null, $t[3] ?? null]; continue; }
+        if (!isset($byslug[$target])) continue;
+        $out[] = [$key, '/product/' . $target, $byslug[$target]['image'] ?: null, $t[3] ?? null];
+    }
+    return $out;
+}
+
 function page(string $view, array $data = []): void { view('web/' . $view, $data, 'web/layout'); }
 
 // ---------------- language
