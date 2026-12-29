@@ -286,4 +286,38 @@ if (!Settings::get('ip65_2026_12_29')) {
     migrate_log('IP65 gallery: front photo first, ports photo third');
 }
 
+// 29 Dec 2026: the client's own inverter photos, each sent with its place in the gallery
+// ("first photo", "second photo" ...). Photos they sent go to those places; the photos already on the
+// product fill any place they skipped and stay after them, so nothing is lost (max 8 per product).
+if (!Settings::get('inv_photos_2026_12_29')) {
+    $sets = [
+        'jse-mega-eco-6kw-48v-ip65' => [1 => 'hero/s01-inverter-ip65.png', 3 => 'products/ip65-ports.jpg', 4 => 'products/g/jse-mega-eco-6kw-48v-ip65-4.jpg', 5 => 'products/g/jse-mega-eco-6kw-48v-ip65-5.jpg'],
+        'jse-2-5kw-12v' => [1 => 'products/g/jse-2-5kw-12v-1.jpg', 2 => 'products/g/jse-2-5kw-12v-2.jpg', 3 => 'products/g/jse-2-5kw-12v-3.jpg', 4 => 'products/g/jse-2-5kw-12v-4.jpg'],
+        'jse-3-3kw-24v' => [1 => 'products/g/jse-3-3kw-24v-1.jpg', 2 => 'products/g/jse-3-3kw-24v-2.jpg', 3 => 'products/g/jse-3-3kw-24v-3.jpg', 4 => 'products/g/jse-3-3kw-24v-4.jpg'],
+        'jse-4-0kw-24v' => [1 => 'products/g/jse-4-0kw-24v-1.jpg', 2 => 'products/g/jse-4-0kw-24v-2.jpg', 3 => 'products/g/jse-4-0kw-24v-3.jpg', 4 => 'products/g/jse-4-0kw-24v-4.jpg'],
+        'jse-5-5kw-24v' => [1 => 'products/g/jse-5-5kw-24v-1.jpg', 2 => 'products/g/jse-5-5kw-24v-2.jpg', 3 => 'products/g/jse-5-5kw-24v-3.jpg', 4 => 'products/g/jse-5-5kw-24v-4.jpg'],
+        'jse-6-5kw-48v' => [1 => 'products/g/jse-6-5kw-48v-1.jpg', 3 => 'products/g/jse-6-5kw-48v-3.jpg', 4 => 'products/g/jse-6-5kw-48v-4.jpg'],
+        'jse-6-5kw-48v-p' => [1 => 'products/g/jse-6-5kw-48v-p-1.jpg', 2 => 'products/g/jse-6-5kw-48v-p-2.jpg', 3 => 'products/g/jse-6-5kw-48v-p-3.jpg', 4 => 'products/g/jse-6-5kw-48v-p-4.jpg'],
+        'jse-12kw-48v' => [1 => 'products/g/jse-12kw-48v-1.jpg', 2 => 'products/g/jse-12kw-48v-2.jpg', 3 => 'products/g/jse-12kw-48v-3.jpg', 4 => 'products/g/jse-12kw-48v-4.jpg'],
+        'jse-12kw-48v-p' => [1 => 'products/g/jse-12kw-48v-p-1.jpg', 2 => 'products/g/jse-12kw-48v-p-2.jpg', 3 => 'products/g/jse-12kw-48v-p-3.jpg', 4 => 'products/g/jse-12kw-48v-p-4.jpg'],
+    ];
+    foreach ($sets as $slug => $pos) {
+        $p = DB::one('SELECT id, image, gallery FROM products WHERE slug = ?', [$slug]);
+        if (!$p) continue;
+        $old = [];
+        foreach (array_merge([(string)$p['image']], json_decode((string)$p['gallery'], true) ?: []) as $img) {
+            if ($img !== '' && !in_array($img, $pos, true) && !in_array($img, $old, true)) $old[] = $img;
+        }
+        $all = [];
+        for ($i = 1, $max = max(array_keys($pos)); $i <= $max; $i++) {
+            if (isset($pos[$i])) $all[] = $pos[$i];
+            elseif ($old) $all[] = array_shift($old);
+        }
+        $all = array_slice(array_merge($all, $old), 0, 9);
+        DB::update('products', ['image' => array_shift($all), 'gallery' => json_encode($all, JSON_UNESCAPED_SLASHES)], 'id = ?', [$p['id']]);
+    }
+    Settings::set('inv_photos_2026_12_29', date('c'));
+    migrate_log('Client inverter photos placed in product galleries');
+}
+
 migrate_log('Done.');
