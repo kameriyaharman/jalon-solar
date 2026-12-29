@@ -358,6 +358,6 @@ function editable_texts(): array
         'All categories menu' => ['ct_ip21_12', 'ct_ip21_24', 'ct_ip21_48', 'ct_ip65_48', 'ct_vfd'],
         'Home sections' => ['all_products', 'latest_products', 'p1_k', 'p1_t', 'p1_d', 'p2_k', 'p2_t', 'p2_d', 'ew_k', 'ew_t', 'ew_d', 'ew_s1', 'ew_s2', 'ew_s3', 'g1', 'g1d', 'g2', 'g2d', 'g3', 'g3d'],
         'Product page' => ['incl_gst', 'gst_incl', 'delivery_days', 'charges_pin', 'wty_policy_terms', 'add_to_cart', 'buy_now'],
-        'Footer & SEO' => ['footer_about', 'support_hours', 'tr6', 'tr6d', 'meta_title', 'meta_desc'],
+        'Footer & SEO' => ['footer_about', 'support_hours', 'sh', 'tr6', 'tr6d', 'meta_title', 'meta_desc'],
     ];
 }

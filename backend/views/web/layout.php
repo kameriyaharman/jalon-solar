@@ -85,7 +85,7 @@ $acct = $u ? ($u['role'] === 'dealer' ? '/dealer' : '/account/orders') : '/login
       <div><h4><?= t('for_business') ?></h4><a href="/dealers"><?= t('become_dealer') ?></a><a href="/dealers#stores"><?= t('find_store') ?></a><a href="/solar-calculator"><?= t('nav_calc') ?></a><a href="/about"><?= t('nav_about') ?></a><a href="/terms"><?= t('terms') ?></a><a href="/privacy"><?= t('privacy') ?></a></div>
       <div class="f-contact"><h4><?= t('contact') ?></h4>
         <p><?= ic('pin', 16) ?><span><?= e($addr) ?></span></p>
-        <p><?= ic('phone', 16) ?><span><a href="tel:<?= e(preg_replace('/\D/', '', $tf)) ?>"><?= t('toll_free') ?> <?= e($tf) ?></a><?= t('sales') ?> 92868 00952 · <?= t('support') ?> <?= e(setting('tech_support')) ?></span></p>
+        <p><?= ic('phone', 16) ?><span><a href="tel:<?= e(preg_replace('/\D/', '', $tf)) ?>"><?= t('toll_free') ?> <?= e($tf) ?></a><?= t('sales') ?> 92868 00952 · <?= t('support') ?> <?= e(setting('tech_support')) ?><small class="ph-time"><?= t('sh') ?></small></span></p>
         <p><?= ic('mail', 16) ?><span><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></span></p>
         <p><?= ic('headset', 16) ?><span><b><?= t('support_hours') ?>:</b> <?= t('sh') ?></span></p>
       </div>
