@@ -268,4 +268,22 @@ if (!Settings::get('gallery_2026_12_28')) {
     migrate_log('Added client banner photos to product galleries');
 }
 
+// 29 Dec 2026: IP65 gallery order from the client: the front photo first, the photo of the ports
+// underneath third, and the existing photos keep their places after the first one. Nothing is removed.
+if (!Settings::get('ip65_2026_12_29')) {
+    $p = DB::one('SELECT id, image, gallery FROM products WHERE slug = ?', ['jse-mega-eco-6kw-48v-ip65']);
+    if ($p) {
+        $front = 'hero/s01-inverter-ip65.png';
+        $ports = 'products/ip65-ports.jpg';
+        $rest = [];
+        foreach (array_merge([(string)$p['image']], json_decode((string)$p['gallery'], true) ?: []) as $img) {
+            if ($img !== '' && $img !== $front && $img !== $ports && !in_array($img, $rest, true)) $rest[] = $img;
+        }
+        array_splice($rest, 1, 0, [$ports]);   // photo 2 = first existing photo, photo 3 = ports
+        DB::update('products', ['image' => $front, 'gallery' => json_encode(array_slice($rest, 0, 8), JSON_UNESCAPED_SLASHES)], 'id = ?', [$p['id']]);
+    }
+    Settings::set('ip65_2026_12_29', date('c'));
+    migrate_log('IP65 gallery: front photo first, ports photo third');
+}
+
 migrate_log('Done.');
