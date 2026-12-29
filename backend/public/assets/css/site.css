@@ -252,3 +252,4 @@ footer .dev-by{color:#8fa197}footer .dev-by b{color:var(--y);font-weight:600}@me
 .podium{z-index:1}
 @media(max-width:800px){.hp-items{bottom:45px}.hp-item img{max-width:78%}
   .hero-banner .s-txt{min-width:0}.hero-banner .s-txt p{font-size:11px;letter-spacing:.02em;overflow-wrap:anywhere;line-height:1.5}}
+footer .f-contact .ph-time{display:block;margin-top:2px;color:var(--y);font-size:12.5px}

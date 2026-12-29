@@ -134,7 +134,7 @@ return [
     'for_business' => 'For business',
     'company' => 'Company',
     'support_hours' => 'Support hours',
-    'sh' => 'Mon–Sat, 9:00 AM – 6:00 PM',
+    'sh' => 'Mon–Sat, 10:00 AM – 7:00 PM',
     'secure_pay' => '100% secure payments',
     'chat_with' => 'Chat with Jalon',
     'location' => 'Location',
