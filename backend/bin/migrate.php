@@ -320,4 +320,32 @@ if (!Settings::get('inv_photos_2026_12_29')) {
     migrate_log('Client inverter photos placed in product galleries');
 }
 
+// 31 Dec 2026 (client): inverter names written "(IP 21)" / "(IP 65)" with a space and brackets;
+// the old blurry stock photos removed from every inverter gallery; the 6.5 KW 48V gets the ports photo
+// of the 4.2 KW as its photo 2.
+if (!Settings::get('web_2026_12_31')) {
+    $ip = fn($s) => preg_replace('/\(?\bIP ?(21|65)\b\)?/i', '(IP $1)', (string)$s);
+    foreach (DB::all("SELECT id, name_en, name_hi FROM products WHERE name_en REGEXP 'IP ?(21|65)' OR name_hi REGEXP 'IP ?(21|65)'") as $p) {
+        DB::update('products', ['name_en' => $ip($p['name_en']), 'name_hi' => $ip($p['name_hi'])], 'id = ?', [$p['id']]);
+    }
+    foreach (['txt_en', 'txt_hi'] as $k) {
+        $ov = json_decode((string)Settings::get($k), true);
+        if (!is_array($ov)) continue;
+        foreach ($ov as $key => $v) if (preg_match('/^(tl_i\d|ct_ip)/', $key)) $ov[$key] = $ip($v);
+        Settings::set($k, json_encode($ov, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    }
+    $inv = ['jse-mega-eco-6kw-48v-ip65', 'jse-2-5kw-12v', 'jse-3-3kw-24v', 'jse-4-0kw-24v', 'jse-5-5kw-24v', 'jse-6-5kw-48v', 'jse-6-5kw-48v-p', 'jse-12kw-48v', 'jse-12kw-48v-p'];
+    foreach ($inv as $slug) {
+        $p = DB::one('SELECT id, image, gallery FROM products WHERE slug = ?', [$slug]);
+        if (!$p) continue;
+        $all = array_values(array_filter(array_merge([(string)$p['image']], json_decode((string)$p['gallery'], true) ?: []),
+            fn($img) => $img !== '' && !preg_match('#^products/inverter-[^/]*\.jpg$#', $img)));
+        if ($slug === 'jse-6-5kw-48v' && !in_array('products/g/jse-4-0kw-24v-2.jpg', $all, true)) array_splice($all, 1, 0, ['products/g/jse-4-0kw-24v-2.jpg']);
+        if (!$all) continue;
+        DB::update('products', ['image' => array_shift($all), 'gallery' => json_encode(array_slice($all, 0, 8), JSON_UNESCAPED_SLASHES)], 'id = ?', [$p['id']]);
+    }
+    Settings::set('web_2026_12_31', date('c'));
+    migrate_log('31 Dec: (IP 21)/(IP 65) names, stock photos out of inverter galleries');
+}
+
 migrate_log('Done.');

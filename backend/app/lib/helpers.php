@@ -333,7 +333,7 @@ function hero_slides(): array
         return array_values(array_filter($rows, fn($r) => !empty($r['img'])));
     }
     return [
-        ['img' => 'hero/s01-inverter-ip65.png', 'href' => '/inverters?ip=65', 'label' => 'Hybrid solar inverter IP65', 'tag' => 'IP65'],
+        ['img' => 'hero/s01-inverter-ip65.png', 'href' => '/inverters?ip=65', 'label' => 'Hybrid solar inverter (IP 65)', 'tag' => 'IP65'],
         ['img' => 'hero/s02-inverter-gen10.png', 'href' => '/inverters?ip=21', 'label' => 'Hybrid solar inverter'],
         ['img' => 'hero/s03-inverter-lcd.png', 'href' => '/inverters?ip=21', 'label' => 'Hybrid solar inverter'],
         ['img' => 'hero/s04b-solar-drive-2.png', 'href' => '/vfd', 'label' => 'Solar drive / VFD'],
